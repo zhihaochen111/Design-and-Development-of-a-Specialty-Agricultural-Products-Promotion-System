@@ -24,7 +24,7 @@ public class TradeOrder {
     private String contactPhone;
     private String address;
     private String remark;
-    /** PENDING 待确认 / ACCEPTED 已接单 / COMPLETED 已完成 / REJECTED 已拒绝 / CANCELLED 已取消 */
+    /** PENDING 待确认 / ACCEPTED 已接单 / COMPLETED 已完成 / REJECTED 已拒绝 */
     private String status;
     private String rejectReason;
     private LocalDateTime createdAt;

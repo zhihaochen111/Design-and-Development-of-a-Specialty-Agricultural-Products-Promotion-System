@@ -198,13 +198,6 @@ const collection = {
         req('用户端刷新看到最新库存', 'GET', '/products/{{testProductId}}', {
           tests: ['const j = pm.response.json();', 'pm.test("用户端库存为 77，数据一致", () => { pm.expect(j.code).to.eql(0); pm.expect(j.data.stock).to.eql(77); });'],
         }),
-        req('清理：删除测试商品', 'DELETE', '/farmer/products/{{testProductId}}', {
-          token: 'farmerToken',
-          tests: ['const j = pm.response.json();', 'pm.test("删除成功", () => pm.expect(j.code).to.eql(0));'],
-        }),
-        req('删除后商品详情返回 404', 'GET', '/products/{{testProductId}}', {
-          tests: ['const j = pm.response.json();', 'pm.test("商品已不可访问", () => pm.expect(j.code).to.eql(404));'],
-        }),
       ],
     },
     {
@@ -229,14 +222,6 @@ const collection = {
         req('查询订单详情', 'GET', '/orders/{{orderId}}', {
           token: 'consumerToken',
           tests: ['const j = pm.response.json();', 'pm.test("订单详情可查询", () => { pm.expect(j.code).to.eql(0); pm.expect(j.data.productName).to.eql("生态沃柑"); });'],
-        }),
-        req('消费者取消采购意向', 'PUT', '/orders/{{orderId}}/cancel', {
-          token: 'consumerToken',
-          tests: ['const j = pm.response.json();', 'pm.test("取消成功", () => pm.expect(j.code).to.eql(0));'],
-        }),
-        req('取消后状态为 CANCELLED', 'GET', '/orders/{{orderId}}', {
-          token: 'consumerToken',
-          tests: ['const j = pm.response.json();', 'pm.test("订单状态为 CANCELLED", () => { pm.expect(j.code).to.eql(0); pm.expect(j.data.status).to.eql("CANCELLED"); });'],
         }),
       ],
     },

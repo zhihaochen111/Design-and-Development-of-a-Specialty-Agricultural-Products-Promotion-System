@@ -14,14 +14,12 @@ import com.shanwei.agri.dto.Requests;
 import com.shanwei.agri.entity.Banner;
 import com.shanwei.agri.entity.Category;
 import com.shanwei.agri.entity.Feedback;
-import com.shanwei.agri.entity.News;
 import com.shanwei.agri.entity.Product;
 import com.shanwei.agri.entity.Review;
 import com.shanwei.agri.entity.User;
 import com.shanwei.agri.mapper.BannerMapper;
 import com.shanwei.agri.mapper.CategoryMapper;
 import com.shanwei.agri.mapper.FeedbackMapper;
-import com.shanwei.agri.mapper.NewsMapper;
 import com.shanwei.agri.mapper.ProductMapper;
 import com.shanwei.agri.mapper.ReviewMapper;
 import com.shanwei.agri.mapper.UserMapper;
@@ -63,7 +61,6 @@ public class AdminController {
     private final FeedbackMapper feedbackMapper;
     private final CategoryMapper categoryMapper;
     private final BannerMapper bannerMapper;
-    private final NewsMapper newsMapper;
     private final ProductService productService;
     private final ObjectMapper objectMapper;
     private final JdbcTemplate jdbc;
@@ -382,67 +379,6 @@ public class AdminController {
         b.setLink(req.getLink());
         b.setSort(req.getSort() == null ? 0 : req.getSort());
         b.setStatus(req.getStatus() == null ? 1 : req.getStatus());
-    }
-
-    /* ======================= 新闻资讯管理 ======================= */
-
-    @GetMapping("/news")
-    public Result<Map<String, Object>> news(@RequestParam(defaultValue = "1") long page,
-                                            @RequestParam(defaultValue = "10") long size,
-                                            @RequestParam(required = false) String category,
-                                            @RequestParam(required = false) String keyword) {
-        QueryWrapper<News> qw = new QueryWrapper<>();
-        if (StringUtils.hasText(category)) {
-            qw.eq("category", category);
-        }
-        if (StringUtils.hasText(keyword)) {
-            qw.like("title", keyword.trim());
-        }
-        qw.orderByDesc("created_at");
-        Page<News> p = newsMapper.selectPage(new Page<>(page, Math.min(size, 50)), qw);
-        return Result.ok(PageData.of(p));
-    }
-
-    @PostMapping("/news")
-    public Result<News> createNews(@Valid @RequestBody Requests.NewsForm req) {
-        News news = new News();
-        applyNews(news, req);
-        news.setAuthor(StringUtils.hasText(req.getAuthor()) ? req.getAuthor() : "平台编辑部");
-        news.setViews(0);
-        news.setCreatedAt(LocalDateTime.now());
-        news.setUpdatedAt(LocalDateTime.now());
-        newsMapper.insert(news);
-        return Result.ok(news);
-    }
-
-    @PutMapping("/news/{id}")
-    public Result<News> updateNews(@PathVariable Long id, @Valid @RequestBody Requests.NewsForm req) {
-        News news = newsMapper.selectById(id);
-        if (news == null) {
-            throw new BizException(404, "资讯不存在");
-        }
-        applyNews(news, req);
-        if (StringUtils.hasText(req.getAuthor())) {
-            news.setAuthor(req.getAuthor());
-        }
-        news.setUpdatedAt(LocalDateTime.now());
-        newsMapper.updateById(news);
-        return Result.ok(newsMapper.selectById(id));
-    }
-
-    @DeleteMapping("/news/{id}")
-    public Result<Void> deleteNews(@PathVariable Long id) {
-        newsMapper.deleteById(id);
-        return Result.ok();
-    }
-
-    private void applyNews(News news, Requests.NewsForm req) {
-        news.setTitle(req.getTitle().trim());
-        news.setCategory(req.getCategory());
-        news.setCover(req.getCover());
-        news.setSummary(req.getSummary());
-        news.setContent(req.getContent());
-        news.setStatus(req.getStatus() == null ? 1 : req.getStatus());
     }
 
     /* ======================= 数据大屏 ======================= */

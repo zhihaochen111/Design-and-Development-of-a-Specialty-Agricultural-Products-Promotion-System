@@ -56,7 +56,7 @@
 | 管理员端 | 用户管理（封禁/解封） | `AdminController#changeUserStatus`、`Users.vue` | API 流程测试：封禁后登录 403、解封后可登录 |
 | 管理员端 | 农户资质审核 | `AdminController#auditFarmer`、`Farmers.vue` | 接口存在/鉴权 + 页面截图；演示数据含待审核申请 |
 | 管理员端 | 商品审核 | `AdminController#auditProduct`、`Products.vue` | API + UI E2E（管理员审核后用户端可见） |
-| 管理员端 | 分类 / 轮播图 / 资讯管理 | `AdminController`、`Categories.vue`、`Banners.vue`、`News.vue` | API 流程测试（增删改查）+ 页面截图 |
+| 管理员端 | 分类 / 轮播图管理 | `AdminController`、`Categories.vue`、`Banners.vue` | API 流程测试（增删改查）+ 页面截图 |
 | 管理员端 | 评价审核、意见反馈处理 | `AdminController`、`Reviews.vue`、`Feedbacks.vue` | API 流程测试 + 页面截图 |
 | 管理员端 | 数据大屏（分类饼图、月度订单折线图） | `AdminController#stats`、`admin/Dashboard.vue` | API 数据结构断言 + 页面截图 |
 
@@ -64,13 +64,13 @@
 
 | 毕业设计要求 | 本次测试做法 | 结果 |
 | --- | --- | --- |
-| 数据一致性测试：验证商家发布产品后，用户端能否及时刷新展示 | ① 接口层：商家发布 → 待审核时用户端不可见 → 管理员审核通过 → 用户端查询可见 → 修改库存 → 用户端读取最新库存 → 下架不可见 → 重新上架恢复可见；② UI 层：商家在页面真实填写并上传封面发布商品 → 管理员审核 → 消费者在搜索页刷新即可看到新卡片，名称/价格/库存一致 | 通过（API 13 项、UI E2E 13 项均通过） |
-| 接口测试：使用 Postman 测试商品查询接口返回的 JSON 数据格式是否正确 | 在 Postman v2.1 测试集合中对 `GET /api/products`、搜索/筛选/详情/溯源/评价等接口编写断言，并使用 Newman 实际运行 | 通过（27 个请求、49 个断言全部通过） |
+| 数据一致性测试：验证商家发布产品后，用户端能否及时刷新展示 | ① 接口层：商家发布 → 待审核时用户端不可见 → 管理员审核通过 → 用户端查询可见 → 修改库存 → 用户端读取最新库存 → 下架不可见 → 重新上架恢复可见；② UI 层：商家在页面真实填写并上传封面发布商品 → 管理员审核 → 消费者在搜索页刷新即可看到新卡片，名称/价格/库存一致 | 通过（API 13 项、UI E2E 11 项均通过） |
+| 接口测试：使用 Postman 测试商品查询接口返回的 JSON 数据格式是否正确 | 在 Postman v2.1 测试集合中对 `GET /api/products`、搜索/筛选/详情/溯源/评价等接口编写断言，并使用 Newman 实际运行 | 通过（23 个请求、45 个断言全部通过） |
 
 ## 4. 测试方法与工具
 
 1. **Postman 接口测试集合**：`docs/shanwei-agri.postman_collection.json`，由 `scripts/gen-postman.mjs` 生成，可在 Postman 中导入，也可用 Newman 命令行运行。
-2. **Node.js 接口流程测试**：`scripts/api-flow-test.mjs`，使用 Node 18+ 原生 `fetch`，不依赖额外 npm 包；自动串联登录、发布、审核、下单、接单、完成、评价、审核、回复、留言、地址、反馈、公告、统计与内容管理等完整业务流程，共 100 项断言。
+2. **Node.js 接口流程测试**：`scripts/api-flow-test.mjs`，使用 Node 18+ 原生 `fetch`，不依赖额外 npm 包；自动串联登录、发布、审核、下单、接单、完成、评价、审核、回复、留言、地址、反馈、公告、统计与内容管理等完整业务流程，共 91 项断言。
 3. **Playwright 界面 E2E 测试**：使用 Playwright 驱动 Chromium，模拟商家在表单中填写商品信息、上传封面图片并发布，管理员审核，消费者刷新页面查看商品；同时收集浏览器控制台错误与失败请求。
 4. **页面走查与截图**：使用 Playwright 以 1440×950（桌面）和 390×844（移动端）视口遍历 40+ 个路由，保存截图并收集控制台错误/警告。
 5. **构建验证**：`mvn -DskipTests package` 与 `npm run build` 均成功。
@@ -83,15 +83,14 @@
 | 2 | 商品查询接口 JSON 格式 | 17 项 | 17 | 0 | 同上 |
 | 3 | 数据一致性：商家发布 → 审核 → 用户端可见 | 13 项 | 13 | 0 | 同上 |
 | 4 | 采购意向业务闭环 | 18 项 | 18 | 0 | 同上 |
-| 5 | 其它互动功能（拒绝/取消/留言/地址/反馈/公告） | 18 项 | 18 | 0 | 同上 |
+| 5 | 其它互动功能（拒绝/留言/地址/反馈/公告） | 16 项 | 16 | 0 | 同上 |
 | 6 | 管理端数据统计 | 4 项 | 4 | 0 | 同上 |
-| 7 | 测试收尾（清理测试商品、404 校验） | 2 项 | 2 | 0 | 同上 |
-| 8 | 管理端内容管理、封禁解封、点赞收藏 | 19 项 | 19 | 0 | 同上 |
-| 9 | Postman / Newman 集合 | 27 请求、49 断言 | 49 | 0 | `docs/test-results/postman-newman-summary.json`、`postman-newman-cli.txt` |
-| 10 | 数据一致性 UI E2E（Playwright） | 13 项 | 13 | 0 | `docs/test-results/ui-e2e-result.json` |
-| 11 | 页面走查（桌面 + 移动端） | 49 张页面截图、全路由遍历 | 通过 | 0 | `docs/screenshots/` |
-| 12 | 前后端构建 | Maven package / Vite build | 通过 | 0 | 命令输出 |
-| 13 | 单端口 Jar 部署验证（前端 + 接口同端口 8080） | 桌面 + 移动端冒烟检查 | 通过 | 0 | 本轮实测（见 6.5 节） |
+| 7 | 管理端内容管理、封禁解封、点赞收藏 | 14 项 | 14 | 0 | 同上 |
+| 8 | Postman / Newman 集合 | 23 请求、45 断言 | 45 | 0 | `docs/test-results/postman-newman-summary.json`、`postman-newman-cli.txt` |
+| 9 | 数据一致性 UI E2E（Playwright） | 11 项 | 11 | 0 | `docs/test-results/ui-e2e-result.json` |
+| 10 | 页面走查（桌面 + 移动端） | 47 张页面截图、全路由遍历 | 通过 | 0 | `docs/screenshots/` |
+| 11 | 前后端构建 | Maven package / Vite build | 通过 | 0 | 命令输出 |
+| 12 | 单端口 Jar 部署验证（前端 + 接口同端口 8080） | 桌面 + 移动端冒烟检查 | 通过 | 0 | 本轮实测（见 6.5 节） |
 
 > 说明：`docs/test-results/postman-newman-summary.json` 为脱敏后的摘要，不含登录 Token 或密码；原始 Newman JSON 报告在本地生成后未提交到仓库。
 
@@ -145,7 +144,7 @@ Newman 运行统计：
 | requests | 27 |
 | test-scripts | 27 |
 | prerequest-scripts | 1 |
-| assertions | 49（失败 0） |
+| assertions | 45（失败 0） |
 | 平均响应时间 | 约 19 ms |
 
 截图与文件：
@@ -166,7 +165,7 @@ Newman 运行统计：
 4. 用户端再次查询 → `total = 1`，返回的商品 id、名称、价格 19.9、分类「水果」、封面图与商家发布一致，库存 66；
 5. 商家调用 `PUT /farmer/products/{id}/stock` 修改库存为 77 → 用户端刷新详情显示库存 77；
 6. 商家下架（`OFF_SHELF`）→ 用户端搜索 `total = 0`；重新上架（`ON_SALE`）→ 搜索 `total = 1`；
-7. 测试结束删除测试商品 → 用户端详情返回 404。
+7. 测试结束后重置演示数据（重新执行 `sql/schema.sql`、`sql/data.sql`），恢复初始状态。
 
 #### （2）界面端到端验证（Playwright）
 
@@ -176,9 +175,9 @@ Newman 运行统计：
 2. **审核前**：管理端接口按待审核状态查到该商品；用户端接口查询 `total = 0`；消费者在浏览器搜索页（登录状态 `user1`）看不到该商品；
 3. **管理员审核**：调用 `PUT /admin/products/{id}/audit`，`status = APPROVED` 成功；
 4. **用户端刷新**：消费者端执行浏览器页面刷新（`reload`）后，页面立即出现该商品卡片，名称为 `E2E测试脆柿…`，价格 `¥29.90 /2斤装`，库存 88，与商家发布填写内容一致；
-5. **清理**：删除测试商品后用户端搜索 `total = 0`。
+5. 测试结束后重新导入 `sql/schema.sql`、`sql/data.sql` 恢复初始演示数据，避免 E2E 测试商品留在演示环境中。
 
-E2E 结果：**13 项检查全部通过，浏览器控制台错误 0 条**。
+E2E 结果：**11 项检查全部通过，浏览器控制台错误 0 条**。
 
 流程截图：
 
@@ -189,21 +188,20 @@ E2E 结果：**13 项检查全部通过，浏览器控制台错误 0 条**。
 | 审核前消费者搜索不到该商品 | [52-e2e-consumer-before-audit.png](screenshots/52-e2e-consumer-before-audit.png) |
 | 审核通过后消费者刷新即可看到 | [53-e2e-consumer-after-audit.png](screenshots/53-e2e-consumer-after-audit.png) |
 
-### 6.3 Node.js 接口流程测试（100 项断言）
+### 6.3 Node.js 接口流程测试（91 项断言）
 
-`scripts/api-flow-test.mjs` 共运行 100 项断言，全部通过，分为 8 个部分：
+`scripts/api-flow-test.mjs` 共运行 91 项断言，全部通过，分为 7 个部分：
 
 | 部分 | 断言数 | 结果 | 主要内容 |
 | --- | --- | --- | --- |
 | 1. 登录认证与角色权限 | 9 | 通过 | 三种角色登录、`/auth/me`、不含密码、未登录 401、越权 403、错误密码 |
 | 2. 商品查询接口 JSON 格式 | 17 | 通过 | 分页结构、字段类型、价格数值、数组类型、仅展示审核通过+上架、搜索、分类、排序、详情、溯源、评价 |
-| 3. 数据一致性 | 13 | 通过 | 发布 → 待审核不可见 → 审核 → 用户端可见 → 改库存 → 下架/上架 → 删除 |
+| 3. 数据一致性 | 13 | 通过 | 发布 → 待审核不可见 → 审核 → 用户端可见 → 改库存 → 下架/上架 |
 | 4. 采购意向业务闭环 | 18 | 通过 | 下单金额、非本店不可接单、接单扣库存与加销量、确认完成、评价、防重复评价、审核、商家回复、我的评价 |
-| 5. 其它互动功能 | 18 | 通过 | 拒绝（不扣库存）、取消、咨询留言及回复、地址增删改与默认、意见反馈与平台回复、店铺公告 |
+| 5. 其它互动功能 | 16 | 通过 | 拒绝（不扣库存）、咨询留言及回复、地址增删改与默认、意见反馈与平台回复、店铺公告 |
 | 6. 管理端数据统计 | 4 | 通过 | 大屏结构、分类饼图数据、近 6 个月趋势、数值类型 |
-| 7. 测试收尾 | 2 | 通过 | 删除无订单测试商品、删除后 404 |
-| 8. 管理端内容管理与其它 | 19 | 通过 | 封禁/解封用户、点赞/取消、收藏/取消、分类/轮播图/资讯增删改查 |
-| **合计** | **100** | **100 通过 / 0 失败** | |
+| 7. 管理端内容管理与其它 | 14 | 通过 | 封禁/解封用户、点赞/取消、收藏/取消、分类/轮播图增删改查 |
+| **合计** | **91** | **91 通过 / 0 失败** | |
 
 原始结果：
 
@@ -214,9 +212,9 @@ E2E 结果：**13 项检查全部通过，浏览器控制台错误 0 条**。
 
 使用 Playwright Chromium 分别以桌面视口（1440×950）和移动视口（390×844）遍历页面：
 
-- 桌面视口：用户端首页、商品列表、商品详情、店铺、资讯列表/详情、登录/注册、个人中心订单/收藏/留言/评价/地址/资料/反馈/入驻申请，商家端数据统计/商品管理/发布表单/订单/留言中心（咨询与评价）/公告/设置，管理员端数据大屏/用户/农户审核/商品审核/分类/轮播图/资讯/评价审核/意见反馈。
+- 桌面视口：用户端首页、商品列表、商品详情、店铺、资讯列表/详情、登录/注册、个人中心订单/收藏/留言/评价/地址/资料/反馈/入驻申请，商家端数据统计/商品管理/发布表单/订单/留言中心（咨询与评价）/公告，管理员端数据大屏/用户/农户审核/商品审核/分类/轮播图/评价审核/意见反馈。
 - 移动视口：首页、商品列表、商品详情、我的订单、我的收藏、收货地址、登录页、商家端数据统计与商品管理。
-- 走查结果：**控制台错误 0 条、Vue 警告 0 条**；共保存 49 张页面截图，见 `docs/screenshots/`。
+- 走查结果：**控制台错误 0 条、Vue 警告 0 条**；共保存 47 张页面截图，见 `docs/screenshots/`。
 - 构建验证：`mvn -B -q -DskipTests package` 成功生成可执行 Jar；`npm run build` 成功生成 `frontend/dist`。
 
 ### 6.5 单端口 Jar 部署验证
@@ -228,7 +226,7 @@ E2E 结果：**13 项检查全部通过，浏览器控制台错误 0 条**。
 - 管理员通过登录页登录后进入数据大屏：标题显示「汕尾优选 · 平台数据大屏」，页面渲染 2 个 ECharts 画布；刷新 `/admin/products` 可正常显示 8 行商品表格；
 - 移动视口（390×844）：首页品牌为「汕尾优选」，底部 Tab 导航可见；
 - 以上访问控制台错误 0 条，请求失败 0 条；
-- 接口流程测试与 Postman 测试在本轮单端口服务上重新运行：100/100、49/49 断言全部通过。
+- 接口流程测试与 Postman 测试在本轮单端口服务上重新运行：91/91、45/45 断言全部通过。
 
 相关文件：`backend/src/main/java/com/shanwei/agri/controller/SpaForwardController.java`、`backend/pom.xml` 中的 `copy-frontend-dist` 资源复制执行；使用说明见 `docs/使用说明书.md`。
 
@@ -240,7 +238,7 @@ E2E 结果：**13 项检查全部通过，浏览器控制台错误 0 条**。
 | --- | --- |
 | 新增 / 编辑商品后旧的审核备注可能残留 | 对商品 `auditRemark` 使用 MyBatis-Plus `FieldStrategy.ALWAYS` 更新策略，农户重新提交时清空审核备注 |
 | 文档种子数据 `data.sql` 中溯源记录末尾多一个逗号导致 `INSERT trade_order` 语法错误 | 修正为分号，重新导入 `schema.sql + data.sql` 验证通过（360 条浏览日志等全部导入） |
-| Postman 初始测试脚本将断言对象误加入 `exec`、以及数字 id 与字符串变量比较方式不当 | 修正 `scripts/gen-postman.mjs` 生成逻辑与断言类型后重新运行，49 个断言全部通过（属于测试脚本问题，非系统缺陷） |
+| Postman 初始测试脚本将断言对象误加入 `exec`、以及数字 id 与字符串变量比较方式不当 | 修正 `scripts/gen-postman.mjs` 生成逻辑与断言类型后重新运行，45 个断言全部通过（属于测试脚本问题，非系统缺陷） |
 | Playwright 使用系统自带 Edge 时出现 `locator.fill` 的驱动兼容错误 | 安装 Playwright 自带 Chromium 后 E2E 稳定通过（属于测试环境问题） |
 
 ## 8. 结论与遗留风险
@@ -249,7 +247,7 @@ E2E 结果：**13 项检查全部通过，浏览器控制台错误 0 条**。
 
 - 需求中的用户端九项、商家端六项、管理员端四项功能均已实现并有对应的页面与接口；
 - 「数据一致性」与「Postman 接口 JSON 格式」两项系统测试要求均有自动化测试证据且全部通过；
-- 后端接口流程测试 100/100、Postman 49/49 断言、界面 E2E 13/13 通过，前后端生产构建成功，桌面与移动端页面无控制台错误。
+- 后端接口流程测试 91/91、Postman 45/45 断言、界面 E2E 11/11 通过，前后端生产构建成功，桌面与移动端页面无控制台错误。
 
 ### 8.2 遗留风险与说明
 
@@ -271,7 +269,7 @@ cd backend && mvn spring-boot:run
 # 3) 启动前端（5173）
 cd ../frontend && npm install && npm run dev
 
-# 4) 运行 100 项接口流程断言
+# 4) 运行 91 项接口流程断言
 cd ..
 node scripts/api-flow-test.mjs
 
@@ -286,9 +284,9 @@ npx newman run docs/shanwei-agri.postman_collection.json
 
 | 文件 | 说明 |
 | --- | --- |
-| `docs/test-results/api-flow-result.json` | Node.js 接口流程测试结构化结果（100 项） |
+| `docs/test-results/api-flow-result.json` | Node.js 接口流程测试结构化结果（91 项） |
 | `docs/test-results/api-flow-cli.txt` | 上述测试命令行输出 |
-| `docs/test-results/postman-newman-summary.json` | Newman 脱敏摘要（27 请求、49 断言） |
+| `docs/test-results/postman-newman-summary.json` | Newman 脱敏摘要（23 请求、45 断言） |
 | `docs/test-results/postman-newman-cli.txt` | Newman 命令行输出（已去除 ANSI 颜色控制符） |
-| `docs/test-results/ui-e2e-result.json` | Playwright UI E2E 结果（13 项，控制台错误 0） |
-| `docs/screenshots/` | 桌面端、移动端、E2E 流程共 49 张截图 |
+| `docs/test-results/ui-e2e-result.json` | Playwright UI E2E 结果（11 项，控制台错误 0） |
+| `docs/screenshots/` | 桌面端、移动端、E2E 流程共 47 张截图 |

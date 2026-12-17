@@ -9,37 +9,37 @@
       "failed": 0
     },
     "items": {
-      "total": 27,
+      "total": 23,
       "pending": 0,
       "failed": 0
     },
     "scripts": {
-      "total": 28,
+      "total": 24,
       "pending": 0,
       "failed": 0
     },
     "prerequests": {
-      "total": 27,
+      "total": 23,
       "pending": 0,
       "failed": 0
     },
     "requests": {
-      "total": 27,
+      "total": 23,
       "pending": 0,
       "failed": 0
     },
     "tests": {
-      "total": 27,
+      "total": 23,
       "pending": 0,
       "failed": 0
     },
     "assertions": {
-      "total": 49,
+      "total": 45,
       "pending": 0,
       "failed": 0
     },
     "testScripts": {
-      "total": 27,
+      "total": 23,
       "pending": 0,
       "failed": 0
     },
@@ -186,7 +186,7 @@
     {
       "item": "管理员审核通过该商品",
       "method": "PUT",
-      "path": "/api/admin/products/20/audit",
+      "path": "/api/admin/products/19/audit",
       "assertions": [
         "审核通过成功"
       ]
@@ -202,7 +202,7 @@
     {
       "item": "商家修改库存为 77",
       "method": "PUT",
-      "path": "/api/farmer/products/20/stock",
+      "path": "/api/farmer/products/19/stock",
       "assertions": [
         "库存修改成功"
       ]
@@ -210,25 +210,9 @@
     {
       "item": "用户端刷新看到最新库存",
       "method": "GET",
-      "path": "/api/products/20",
+      "path": "/api/products/19",
       "assertions": [
         "用户端库存为 77，数据一致"
-      ]
-    },
-    {
-      "item": "清理：删除测试商品",
-      "method": "DELETE",
-      "path": "/api/farmer/products/20",
-      "assertions": [
-        "删除成功"
-      ]
-    },
-    {
-      "item": "删除后商品详情返回 404",
-      "method": "GET",
-      "path": "/api/products/20",
-      "assertions": [
-        "商品已不可访问"
       ]
     },
     {
@@ -242,25 +226,9 @@
     {
       "item": "查询订单详情",
       "method": "GET",
-      "path": "/api/orders/24",
+      "path": "/api/orders/21",
       "assertions": [
         "订单详情可查询"
-      ]
-    },
-    {
-      "item": "消费者取消采购意向",
-      "method": "PUT",
-      "path": "/api/orders/24/cancel",
-      "assertions": [
-        "取消成功"
-      ]
-    },
-    {
-      "item": "取消后状态为 CANCELLED",
-      "method": "GET",
-      "path": "/api/orders/24",
-      "assertions": [
-        "订单状态为 CANCELLED"
       ]
     },
     {

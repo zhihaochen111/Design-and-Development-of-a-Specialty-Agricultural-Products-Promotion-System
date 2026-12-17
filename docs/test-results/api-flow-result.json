@@ -1,8 +1,8 @@
 {
-  "time": "2026-12-17T09:58:50.369Z",
+  "time": "2026-12-17T11:49:08.646Z",
   "base": "http://127.0.0.1:8080/api",
-  "total": 100,
-  "passed": 100,
+  "total": 91,
+  "passed": 91,
   "failed": 0,
   "results": [
     {
@@ -373,18 +373,6 @@
     },
     {
       "section": "5. 其它互动功能",
-      "name": "买家可取消待确认的采购意向",
-      "passed": true,
-      "detail": ""
-    },
-    {
-      "section": "5. 其它互动功能",
-      "name": "取消后订单状态为 CANCELLED",
-      "passed": true,
-      "detail": ""
-    },
-    {
-      "section": "5. 其它互动功能",
       "name": "消费者可针对商品发起在线咨询留言",
       "passed": true,
       "detail": ""
@@ -480,128 +468,86 @@
       "detail": ""
     },
     {
-      "section": "7. 测试收尾",
-      "name": "商家可删除无订单的测试商品",
-      "passed": true,
-      "detail": ""
-    },
-    {
-      "section": "7. 测试收尾",
-      "name": "删除后商品不再可访问（404）",
-      "passed": true,
-      "detail": ""
-    },
-    {
-      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "section": "7. 管理端内容管理、封禁解封与点赞收藏",
       "name": "管理员可封禁普通用户",
       "passed": true,
       "detail": ""
     },
     {
-      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "section": "7. 管理端内容管理、封禁解封与点赞收藏",
       "name": "被封禁用户无法登录（403）",
       "passed": true,
       "detail": "code=403"
     },
     {
-      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "section": "7. 管理端内容管理、封禁解封与点赞收藏",
       "name": "管理员可解封用户",
       "passed": true,
       "detail": ""
     },
     {
-      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "section": "7. 管理端内容管理、封禁解封与点赞收藏",
       "name": "解封后用户可以正常登录",
       "passed": true,
       "detail": ""
     },
     {
-      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "section": "7. 管理端内容管理、封禁解封与点赞收藏",
       "name": "消费者可点赞商品",
       "passed": true,
       "detail": ""
     },
     {
-      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "section": "7. 管理端内容管理、封禁解封与点赞收藏",
       "name": "再次点赞可取消，点赞数恢复",
       "passed": true,
       "detail": ""
     },
     {
-      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "section": "7. 管理端内容管理、封禁解封与点赞收藏",
       "name": "消费者可收藏商品",
       "passed": true,
       "detail": ""
     },
     {
-      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "section": "7. 管理端内容管理、封禁解封与点赞收藏",
       "name": "再次收藏可取消收藏",
       "passed": true,
       "detail": ""
     },
     {
-      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "section": "7. 管理端内容管理、封禁解封与点赞收藏",
       "name": "管理员可新增分类",
       "passed": true,
       "detail": ""
     },
     {
-      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "section": "7. 管理端内容管理、封禁解封与点赞收藏",
       "name": "管理员可编辑分类",
       "passed": true,
       "detail": ""
     },
     {
-      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "section": "7. 管理端内容管理、封禁解封与点赞收藏",
       "name": "管理员可删除空分类",
       "passed": true,
       "detail": ""
     },
     {
-      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "section": "7. 管理端内容管理、封禁解封与点赞收藏",
       "name": "管理员可新增轮播图",
       "passed": true,
       "detail": ""
     },
     {
-      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "section": "7. 管理端内容管理、封禁解封与点赞收藏",
       "name": "管理员可编辑轮播图",
       "passed": true,
       "detail": ""
     },
     {
-      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "section": "7. 管理端内容管理、封禁解封与点赞收藏",
       "name": "管理员可删除轮播图",
-      "passed": true,
-      "detail": ""
-    },
-    {
-      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
-      "name": "管理员可新增资讯",
-      "passed": true,
-      "detail": ""
-    },
-    {
-      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
-      "name": "新增资讯可被用户端查看",
-      "passed": true,
-      "detail": ""
-    },
-    {
-      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
-      "name": "管理员可编辑资讯",
-      "passed": true,
-      "detail": ""
-    },
-    {
-      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
-      "name": "管理员可删除资讯",
-      "passed": true,
-      "detail": ""
-    },
-    {
-      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
-      "name": "删除后资讯不再可访问（404）",
       "passed": true,
       "detail": ""
     }

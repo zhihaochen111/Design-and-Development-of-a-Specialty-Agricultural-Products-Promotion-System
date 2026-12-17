@@ -1,6 +1,6 @@
 # 界面截图索引
 
-本目录共 49 张截图，均由 Playwright 驱动 Chromium 在运行中的系统上实际截取：
+本目录共 47 张截图，均由 Playwright 驱动 Chromium 在运行中的系统上实际截取：
 
 - 电脑端视口：**1440×950**（部分页面为整页长图）
 - 移动端视口：**390×844**
@@ -45,7 +45,6 @@
 | `24-farmer-messages.png` | 留言中心 · 在线咨询留言及回复 |
 | `24b-farmer-reviews.png` | 留言中心 · 买家评价及文字回复 |
 | `25-farmer-notices.png` | 店铺公告管理 |
-| `26-farmer-settings.png` | 店铺设置：Logo/头像/简介/联系方式与密码修改 |
 
 ## 四、管理员端 · 电脑端
 
@@ -58,7 +57,6 @@
 | `33-admin-products.png` | 商品审核（待审核 / 审核通过 / 审核驳回、审核意见） |
 | `34-admin-categories.png` | 分类管理 |
 | `35-admin-banners.png` | 轮播图管理 |
-| `36-admin-news.png` | 资讯管理 |
 | `37-admin-reviews.png` | 评价审核 |
 | `38-admin-feedbacks.png` | 意见反馈处理 |
 

@@ -9,7 +9,6 @@ import com.shanwei.agri.common.BizException;
 import com.shanwei.agri.common.PageData;
 import com.shanwei.agri.dto.Requests;
 import com.shanwei.agri.entity.Category;
-import com.shanwei.agri.entity.ConsultMessage;
 import com.shanwei.agri.entity.Favorite;
 import com.shanwei.agri.entity.Notice;
 import com.shanwei.agri.entity.Product;
@@ -19,7 +18,6 @@ import com.shanwei.agri.entity.TraceInfo;
 import com.shanwei.agri.entity.User;
 import com.shanwei.agri.entity.ViewLog;
 import com.shanwei.agri.mapper.CategoryMapper;
-import com.shanwei.agri.mapper.ConsultMessageMapper;
 import com.shanwei.agri.mapper.FavoriteMapper;
 import com.shanwei.agri.mapper.NoticeMapper;
 import com.shanwei.agri.mapper.ProductLikeMapper;
@@ -57,7 +55,6 @@ public class ProductService {
     private final ReviewMapper reviewMapper;
     private final NoticeMapper noticeMapper;
     private final ViewLogMapper viewLogMapper;
-    private final ConsultMessageMapper messageMapper;
     private final ObjectMapper objectMapper;
 
     /** 用户端商品列表：只展示审核通过且上架的商品 */
@@ -203,14 +200,6 @@ public class ProductService {
         } else {
             traceMapper.updateById(t);
         }
-    }
-
-    public void deleteProductRelations(Long productId) {
-        traceMapper.delete(new QueryWrapper<TraceInfo>().eq("product_id", productId));
-        favoriteMapper.delete(new QueryWrapper<Favorite>().eq("product_id", productId));
-        likeMapper.delete(new QueryWrapper<ProductLike>().eq("product_id", productId));
-        messageMapper.delete(new QueryWrapper<ConsultMessage>().eq("product_id", productId));
-        viewLogMapper.delete(new QueryWrapper<ViewLog>().eq("product_id", productId));
     }
 
     /** 店铺主页：农户信息 + 公告 + 在售商品 */

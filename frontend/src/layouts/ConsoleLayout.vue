@@ -84,7 +84,6 @@ function logout() {
             <template #dropdown>
               <el-dropdown-menu>
                 <el-dropdown-item @click="goFront">返回前台</el-dropdown-item>
-                <el-dropdown-item v-if="!isAdmin" @click="router.push('/farmer/settings')">店铺设置</el-dropdown-item>
                 <el-dropdown-item divided @click="logout">退出登录</el-dropdown-item>
               </el-dropdown-menu>
             </template>

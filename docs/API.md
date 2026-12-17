@@ -242,7 +242,6 @@
 | POST | `/orders` | 提交采购意向，生成 `PENDING` 订单 |
 | GET | `/orders` | 我的订单分页：`page`、`size`、`status`；返回商品/店铺附加字段、`reviewId`、`reviewStatus` |
 | GET | `/orders/{id}` | 订单详情（仅本人） |
-| PUT | `/orders/{id}/cancel` | 取消待确认订单（仅 `PENDING` 可取消） |
 | PUT | `/orders/{id}/complete` | 确认完成订单（仅 `ACCEPTED` 可确认） |
 | POST | `/orders/{orderId}/review` | 对已完成订单提交评价（一单一评，进入待审核） |
 
@@ -287,7 +286,7 @@
 }
 ```
 
-订单状态：`PENDING` 待确认、`ACCEPTED` 已接单、`COMPLETED` 已完成、`REJECTED` 已拒绝、`CANCELLED` 已取消。
+订单状态：`PENDING` 待确认、`ACCEPTED` 已接单、`COMPLETED` 已完成、`REJECTED` 已拒绝。
 
 提交评价请求体：
 
@@ -333,11 +332,9 @@
 | PUT | `/farmer/products/{id}` | 修改商品并重新进入待审核 |
 | PUT | `/farmer/products/{id}/status` | 上架/下架：`{ "status": "ON_SALE" \| "OFF_SHELF" }` |
 | PUT | `/farmer/products/{id}/stock` | 修改库存：`{ "stock": 77 }`（不影响审核状态） |
-| DELETE | `/farmer/products/{id}` | 删除商品（有订单时返回 400，只能下架） |
 | GET | `/farmer/orders` | 我收到的采购意向：`page`、`size`、`status`、`keyword` |
 | PUT | `/farmer/orders/{id}/accept` | 接单：事务内扣减库存、累计销量，状态改为 `ACCEPTED` |
 | PUT | `/farmer/orders/{id}/reject` | 拒绝：`{ "reason": "拒绝原因" }`，不扣库存 |
-| PUT | `/farmer/orders/{id}/complete` | 标记订单完成（`ACCEPTED` → `COMPLETED`） |
 | GET | `/farmer/messages` | 在线咨询列表：`status`（PENDING/REPLIED）、`keyword` |
 | PUT | `/farmer/messages/{id}/reply` | 回复咨询：`{ "reply": "..." }`，状态改为 `REPLIED` |
 | GET | `/farmer/reviews` | 买家评价列表：`status`、`replied`（`0` 未回复 / `1` 已回复） |
@@ -400,10 +397,6 @@
 | POST | `/admin/banners` | 新增轮播图：`title`、`image`、`link`、`sort`、`status` |
 | PUT | `/admin/banners/{id}` | 编辑轮播图 |
 | DELETE | `/admin/banners/{id}` | 删除轮播图 |
-| GET | `/admin/news` | 全部资讯分页（含草稿）：`keyword`、`category` |
-| POST | `/admin/news` | 发布资讯：`title`、`category`、`cover`、`summary`、`content`、`author`、`status` |
-| PUT | `/admin/news/{id}` | 编辑资讯 |
-| DELETE | `/admin/news/{id}` | 删除资讯 |
 
 ## 7. 状态与错误示例
 
@@ -426,7 +419,7 @@
 常见业务规则：
 
 - 只有 `COMPLETED` 订单可以评价，且一个订单只能评价一次；评价提交后为 `PENDING`，管理员审核通过后才在商品页公开。
-- 商家接单时如库存不足返回 400；拒绝订单不扣库存；取消订单只在 `PENDING` 状态允许；确认完成只在 `ACCEPTED` 状态允许。
+- 商家接单时如库存不足返回 400；拒绝订单不扣库存；买家确认完成只在 `ACCEPTED` 状态允许。
 - 商品新发布或被编辑后 `auditStatus` 回到 `PENDING`；仅修改库存、上下架状态不重置审核状态。
 - 农户入驻申请被驳回后可在个人中心重新提交；审核通过后 `role` 变为 `FARMER`，即可访问 `/api/farmer/**`。
 - 被封禁（`status=0`）的账号登录返回 403，已有 Token 的后续请求也会被拦截返回 403。
@@ -437,12 +430,12 @@
 
 `docs/shanwei-agri.postman_collection.json`
 
-集合包含 5 个文件夹、27 个请求、49 个断言，覆盖：
+集合包含 5 个文件夹、23 个请求、45 个断言，覆盖：
 
 1. 登录、角色与权限（管理员 / 农户 / 消费者、未登录 401、越权 403）；
 2. 商品查询接口 JSON 格式（分页结构、字段类型、仅返回审核通过且上架商品、关键字、分类、排序、详情、溯源、评价）；
-3. 数据一致性（商家发布 → 待审核不可见 → 管理员通过 → 用户端刷新可见 → 修改库存同步 → 删除后 404）；
-4. 采购意向流程（提交 → 查询 → 取消 → 状态校验）；
+3. 数据一致性（商家发布 → 待审核不可见 → 管理员通过 → 用户端刷新可见 → 修改库存同步）；
+4. 采购意向流程（提交 → 查询详情）；
 5. 数据统计（农户概览与趋势、管理员数据大屏）。
 
 运行：

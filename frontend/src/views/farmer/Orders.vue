@@ -14,7 +14,6 @@ const tabs = [
   { label: '已接单', value: 'ACCEPTED' },
   { label: '已完成', value: 'COMPLETED' },
   { label: '已拒绝', value: 'REJECTED' },
-  { label: '已取消', value: 'CANCELLED' },
 ]
 
 const list = ref([])
@@ -98,26 +97,6 @@ async function submitReject() {
   }
 }
 
-async function complete(order) {
-  try {
-    await ElMessageBox.confirm('确认该订单已交付完成吗？完成后买家可以对本次购买进行评价。', '标记订单完成', {
-      confirmButtonText: '确认完成',
-      cancelButtonText: '取消',
-      type: 'success',
-    })
-  } catch (e) {
-    return
-  }
-  actingId.value = order.id
-  try {
-    await http.put(`/farmer/orders/${order.id}/complete`)
-    ElMessage.success('订单已标记为完成')
-    load()
-  } finally {
-    actingId.value = null
-  }
-}
-
 onMounted(load)
 </script>
 
@@ -182,19 +161,14 @@ onMounted(load)
             <div class="order-foot">
               <p class="order-tip" :class="o.status.toLowerCase()">
                 <template v-if="o.status === 'PENDING'">等待您确认：接单后将自动扣减库存并累计销量。</template>
-                <template v-else-if="o.status === 'ACCEPTED'">已接单：请尽快与买家联系并安排发货，交付后可标记完成。</template>
+                <template v-else-if="o.status === 'ACCEPTED'">已接单：请尽快与买家联系并安排发货，买家确认收货后订单完成。</template>
                 <template v-else-if="o.status === 'COMPLETED'">订单已完成，感谢您的用心经营。</template>
                 <template v-else-if="o.status === 'REJECTED'">已拒绝：{{ o.rejectReason || '未填写拒绝原因' }}</template>
-                <template v-else>买家已取消该采购意向。</template>
               </p>
               <div class="order-actions">
                 <template v-if="o.status === 'PENDING'">
                   <el-button round size="small" @click="openReject(o)">拒绝</el-button>
                   <el-button type="primary" round size="small" :loading="actingId === o.id" @click="accept(o)">接单</el-button>
-                </template>
-                <template v-else-if="o.status === 'ACCEPTED'">
-                  <el-button round size="small" disabled>已接单</el-button>
-                  <el-button type="primary" round size="small" :loading="actingId === o.id" @click="complete(o)">标记完成</el-button>
                 </template>
               </div>
             </div>

@@ -11,17 +11,14 @@ import com.shanwei.agri.dto.Requests;
 import com.shanwei.agri.entity.Category;
 import com.shanwei.agri.entity.Product;
 import com.shanwei.agri.entity.TraceInfo;
-import com.shanwei.agri.entity.TradeOrder;
 import com.shanwei.agri.mapper.CategoryMapper;
 import com.shanwei.agri.mapper.ProductMapper;
 import com.shanwei.agri.mapper.TraceInfoMapper;
-import com.shanwei.agri.mapper.TradeOrderMapper;
 import com.shanwei.agri.service.ProductService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
-import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -45,7 +42,6 @@ public class FarmerProductController {
     private final ProductMapper productMapper;
     private final CategoryMapper categoryMapper;
     private final TraceInfoMapper traceMapper;
-    private final TradeOrderMapper orderMapper;
     private final ProductService productService;
 
     @GetMapping
@@ -132,19 +128,6 @@ public class FarmerProductController {
         product.setUpdatedAt(LocalDateTime.now());
         productMapper.updateById(product);
         return Result.ok(productMapper.selectById(id));
-    }
-
-    @DeleteMapping("/{id}")
-    @Transactional
-    public Result<Void> delete(@PathVariable Long id) {
-        getOwned(id);
-        long orders = orderMapper.selectCount(new QueryWrapper<TradeOrder>().eq("product_id", id));
-        if (orders > 0) {
-            throw new BizException(400, "该商品已有订单，无法删除，可将其下架");
-        }
-        productService.deleteProductRelations(id);
-        productMapper.deleteById(id);
-        return Result.ok();
     }
 
     /** 编辑时读取完整商品与溯源档案 */

@@ -129,7 +129,6 @@ const quickLinks = [
   { label: '用户管理', icon: 'User', to: '/admin/users' },
   { label: '分类管理', icon: 'Menu', to: '/admin/categories' },
   { label: '轮播图管理', icon: 'Picture', to: '/admin/banners' },
-  { label: '资讯管理', icon: 'Document', to: '/admin/news' },
 ]
 
 onMounted(load)

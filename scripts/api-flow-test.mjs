@@ -3,8 +3,8 @@
  *
  * 运行前：后端已启动（默认 http://127.0.0.1:8080），数据库为 schema.sql + data.sql 初始化后的演示数据。
  * 运行：node scripts/api-flow-test.mjs
- * 说明：测试会写入数据（商品、订单、评价等），建议在独立的演示数据库上执行；测试后会尽量删除自己创建的商品。
- *      如需恢复初始演示数据，重新执行 sql/schema.sql 与 sql/data.sql 即可。
+ * 说明：测试会写入数据（商品、订单、评价等），建议在独立的演示数据库上执行；
+ *      测试完成后，重新执行 sql/schema.sql 与 sql/data.sql 即可恢复初始演示数据。
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -286,7 +286,7 @@ async function main() {
   const mine = (myReviews.json?.data?.list || []).find((r) => r.id === reviewId)
   check('我的评价中可看到商家文字回复', mine?.reply === '感谢您的认可，欢迎再次品尝汕尾沃柑！')
 
-  /* ---------------- 5. 拒绝 / 取消 / 留言 / 反馈 / 地址 ---------------- */
+  /* ---------------- 5. 拒绝 / 留言 / 反馈 / 地址 ---------------- */
   startSection('5. 其它互动功能')
   const order2 = await api('POST', '/orders', {
     token: user2Token,
@@ -300,16 +300,6 @@ async function main() {
   check('拒绝后状态为 REJECTED 且带拒绝原因', rejected.json?.data?.status === 'REJECTED' && rejected.json?.data?.rejectReason?.includes('售罄'))
   const stock3 = await api('GET', '/products/3')
   check('拒绝订单不会扣减库存（仍为 90）', stock3.json?.data?.stock === 90)
-
-  const order3 = await api('POST', '/orders', {
-    token: user1Token,
-    body: { productId: 12, quantity: 1, contactName: '小池', contactPhone: '13900000005', address: '汕尾市赤石镇溪头村 128 号' },
-  })
-  const order3Id = order3.json?.data?.id
-  const cancelRes = await api('PUT', `/orders/${order3Id}/cancel`, { token: user1Token })
-  check('买家可取消待确认的采购意向', cancelRes.json?.code === 0)
-  const cancelled = await api('GET', `/orders/${order3Id}`, { token: user1Token })
-  check('取消后订单状态为 CANCELLED', cancelled.json?.data?.status === 'CANCELLED')
 
   const msgCreate = await api('POST', '/products/6/messages', { token: user1Token, body: { content: '自动化测试咨询：水库鱼可以帮忙处理干净再发货吗？' } })
   const msgId = msgCreate.json?.data?.id
@@ -358,15 +348,8 @@ async function main() {
   const userCount = stats?.overview?.userCount
   check('平台统计指标为数值（消费者/农户/商品/订单）', typeof userCount === 'number' && typeof stats.overview.farmerCount === 'number' && typeof stats.overview.productCount === 'number' && typeof stats.overview.orderCount === 'number')
 
-  /* ---------------- 7. 清理：删除测试商品 ---------------- */
-  startSection('7. 测试收尾')
-  const delProduct = await api('DELETE', `/farmer/products/${newId}`, { token: farmer1Token })
-  check('商家可删除无订单的测试商品', delProduct.json?.code === 0)
-  const afterDel = await api('GET', `/products/${newId}`)
-  check('删除后商品不再可访问（404）', afterDel.json?.code === 404)
-
-  /* ---------------- 8. 管理端内容管理与其它互动 ---------------- */
-  startSection('8. 管理端内容管理、封禁解封与点赞收藏')
+  /* ---------------- 7. 管理端内容管理与其它互动 ---------------- */
+  startSection('7. 管理端内容管理、封禁解封与点赞收藏')
   const banRes = await api('PUT', '/admin/users/6/status', { token: adminToken, body: { status: 0 } })
   check('管理员可封禁普通用户', banRes.json?.code === 0 && banRes.json.data.status === 0)
   const bannedLogin = await api('POST', '/auth/login', { body: { username: 'user2', password: '123456' } })
@@ -401,18 +384,6 @@ async function main() {
   check('管理员可编辑轮播图', bannerUpdate.json?.code === 0 && bannerUpdate.json.data.status === 0)
   const bannerDel = await api('DELETE', `/admin/banners/${bannerId}`, { token: adminToken })
   check('管理员可删除轮播图', bannerDel.json?.code === 0)
-
-  const newsCreate = await api('POST', '/admin/news', { token: adminToken, body: { title: `接口测试资讯${suffix}`, category: '农业科普', cover: '/assets/news/news-1.svg', summary: '接口测试摘要', content: '第一段测试正文。\n\n第二段测试正文。', author: '测试', status: 1 } })
-  const newsId = newsCreate.json?.data?.id
-  check('管理员可新增资讯', newsCreate.json?.code === 0 && !!newsId)
-  const newsPublic = await api('GET', `/news/${newsId}`)
-  check('新增资讯可被用户端查看', newsPublic.json?.code === 0 && newsPublic.json.data.title === `接口测试资讯${suffix}`)
-  const newsUpdate = await api('PUT', `/admin/news/${newsId}`, { token: adminToken, body: { title: `接口测试资讯${suffix}改`, category: '助农新闻', cover: '/assets/news/news-2.svg', summary: '修改后的摘要', content: '修改后的正文。', author: '测试', status: 1 } })
-  check('管理员可编辑资讯', newsUpdate.json?.code === 0 && newsUpdate.json.data.title === `接口测试资讯${suffix}改` && newsUpdate.json.data.category === '助农新闻')
-  const newsDel = await api('DELETE', `/admin/news/${newsId}`, { token: adminToken })
-  check('管理员可删除资讯', newsDel.json?.code === 0)
-  const newsAfterDel = await api('GET', `/news/${newsId}`)
-  check('删除后资讯不再可访问（404）', newsAfterDel.json?.code === 404)
 
   const summary = { time: new Date().toISOString(), base: BASE, total: passed + failed, passed, failed, results }
   const outDir = path.join(root, 'docs', 'test-results')

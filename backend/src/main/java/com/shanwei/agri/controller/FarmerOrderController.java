@@ -101,19 +101,6 @@ public class FarmerOrderController {
         return Result.ok();
     }
 
-    /** 商家标记订单完成（也可由买家确认完成） */
-    @PutMapping("/{id}/complete")
-    public Result<Void> complete(@PathVariable Long id) {
-        TradeOrder order = getOwned(id);
-        if (!"ACCEPTED".equals(order.getStatus())) {
-            throw new BizException(400, "只有已接单的订单可以完成");
-        }
-        order.setStatus("COMPLETED");
-        order.setUpdatedAt(LocalDateTime.now());
-        orderMapper.updateById(order);
-        return Result.ok();
-    }
-
     private TradeOrder getOwned(Long id) {
         TradeOrder order = orderMapper.selectById(id);
         if (order == null || !order.getFarmerId().equals(UserContext.userId())) {

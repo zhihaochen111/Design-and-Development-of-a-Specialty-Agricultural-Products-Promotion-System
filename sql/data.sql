@@ -87,7 +87,7 @@ INSERT INTO trace_info (product_id, origin, environment, fertilizer, irrigation,
 
 -- ----------------------------
 -- 采购意向订单（时间相对 NOW()，覆盖近 6 个月与近 7 日）
--- 状态：PENDING 待确认 / ACCEPTED 已接单 / COMPLETED 已完成 / REJECTED 已拒绝 / CANCELLED 已取消
+-- 状态：PENDING 待确认 / ACCEPTED 已接单 / COMPLETED 已完成 / REJECTED 已拒绝
 -- ----------------------------
 INSERT INTO trade_order (id, order_no, user_id, farmer_id, product_id, quantity, unit_price, total_amount, contact_name, contact_phone, address, remark, status, reject_reason, created_at, updated_at) VALUES
 (1, 'SC20260001', 5, 3, 1, 2, 39.90, 79.80, '小池', '13900000005', '汕尾市赤石镇溪头村 128 号', '选果均匀一点的，谢谢！', 'COMPLETED', NULL, DATE_SUB(NOW(), INTERVAL 35 DAY), DATE_SUB(NOW(), INTERVAL 33 DAY)),
@@ -97,7 +97,7 @@ INSERT INTO trade_order (id, order_no, user_id, farmer_id, product_id, quantity,
 (5, 'SC20260005', 6, 2, 11, 1, 59.90, 59.90, '林小满', '13900000006', '汕尾市红草镇河滨路 66 号 2 栋 301', NULL, 'PENDING', NULL, DATE_SUB(NOW(), INTERVAL 1 DAY), DATE_SUB(NOW(), INTERVAL 1 DAY)),
 (6, 'SC20260006', 5, 2, 12, 1, 88.00, 88.00, '小池', '13900000005', '汕尾市赤石镇溪头村 128 号', '送人就选礼盒装，谢谢。', 'PENDING', NULL, DATE_SUB(NOW(), INTERVAL 6 HOUR), DATE_SUB(NOW(), INTERVAL 6 HOUR)),
 (7, 'SC20260007', 6, 4, 8, 1, 49.90, 49.90, '林小满', '13900000006', '汕尾市红草镇河滨路 66 号 2 栋 301', NULL, 'REJECTED', '该批次小龙虾已售罄，抱歉，可关注下一批上架。', DATE_SUB(NOW(), INTERVAL 8 DAY), DATE_SUB(NOW(), INTERVAL 7 DAY)),
-(8, 'SC20260008', 5, 2, 13, 1, 79.00, 79.00, '小池', '13900000005', '汕尾市赤石镇溪头村 128 号', NULL, 'CANCELLED', NULL, DATE_SUB(NOW(), INTERVAL 12 DAY), DATE_SUB(NOW(), INTERVAL 12 DAY)),
+(8, 'SC20260008', 5, 2, 13, 1, 79.00, 79.00, '小池', '13900000005', '汕尾市赤石镇溪头村 128 号', NULL, 'REJECTED', '该批次已售罄，抱歉。', DATE_SUB(NOW(), INTERVAL 12 DAY), DATE_SUB(NOW(), INTERVAL 11 DAY)),
 (9, 'SC20260009', 6, 2, 14, 2, 39.90, 79.80, '林小满', '13900000006', '汕尾市红草镇河滨路 66 号 2 栋 301', '要肉厚一点的。', 'COMPLETED', NULL, DATE_SUB(NOW(), INTERVAL 45 DAY), DATE_SUB(NOW(), INTERVAL 43 DAY)),
 (10, 'SC20260010', 5, 2, 11, 1, 59.90, 59.90, '小池', '13900000005', '汕尾市赤石镇溪头村 128 号', '尝尝今年的新米。', 'COMPLETED', NULL, DATE_SUB(NOW(), INTERVAL 5 DAY), DATE_SUB(NOW(), INTERVAL 4 DAY)),
 (11, 'SC20260011', 6, 3, 3, 1, 24.90, 24.90, '林小满', '13900000006', '汕尾市红草镇河滨路 66 号 2 栋 301', NULL, 'ACCEPTED', NULL, DATE_SUB(NOW(), INTERVAL 3 HOUR), DATE_SUB(NOW(), INTERVAL 3 HOUR)),

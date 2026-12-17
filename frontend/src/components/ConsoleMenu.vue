@@ -16,7 +16,6 @@ const menus = computed(() =>
         { path: '/admin/products', label: '商品审核', icon: 'Goods' },
         { path: '/admin/categories', label: '分类管理', icon: 'Menu' },
         { path: '/admin/banners', label: '轮播图管理', icon: 'Picture' },
-        { path: '/admin/news', label: '资讯管理', icon: 'Document' },
         { path: '/admin/reviews', label: '评价审核', icon: 'ChatLineRound' },
         { path: '/admin/feedbacks', label: '意见反馈', icon: 'Message' },
       ]
@@ -26,7 +25,6 @@ const menus = computed(() =>
         { path: '/farmer/orders', label: '订单处理', icon: 'Tickets' },
         { path: '/farmer/messages', label: '留言中心', icon: 'ChatDotRound' },
         { path: '/farmer/notices', label: '店铺公告', icon: 'Bell' },
-        { path: '/farmer/settings', label: '店铺设置', icon: 'Setting' },
       ]
 )
 

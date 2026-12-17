@@ -157,20 +157,6 @@ public class Requests {
     }
 
     @Data
-    public static class NewsForm {
-        @NotBlank(message = "请输入标题")
-        private String title;
-        @NotBlank(message = "请选择资讯分类")
-        private String category;
-        private String cover;
-        private String summary;
-        @NotBlank(message = "请输入正文")
-        private String content;
-        private String author;
-        private Integer status;
-    }
-
-    @Data
     public static class CategoryForm {
         @NotBlank(message = "请输入分类名称")
         private String name;

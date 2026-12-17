@@ -15,7 +15,6 @@ const tabs = [
   { label: '已接单', value: 'ACCEPTED' },
   { label: '已完成', value: 'COMPLETED' },
   { label: '已拒绝', value: 'REJECTED' },
-  { label: '已取消', value: 'CANCELLED' },
 ]
 
 const orders = ref([])
@@ -49,21 +48,6 @@ function onPageChange(p) {
   page.value = p
   load()
   window.scrollTo({ top: 0, behavior: 'smooth' })
-}
-
-async function cancelOrder(order) {
-  try {
-    await ElMessageBox.confirm('确定要取消该采购意向吗？取消后商家将不再处理此订单。', '取消意向订单', {
-      confirmButtonText: '确定取消',
-      cancelButtonText: '再想想',
-      type: 'warning',
-    })
-  } catch (e) {
-    return
-  }
-  await http.put(`/orders/${order.id}/cancel`)
-  ElMessage.success('已取消该采购意向')
-  load()
 }
 
 async function completeOrder(order) {
@@ -137,8 +121,6 @@ function tipOf(order) {
           : '你的评价未通过审核，可查看详情。'
     case 'REJECTED':
       return order.rejectReason ? `商家已拒绝：${order.rejectReason}` : '很抱歉，商家暂时无法接受本次采购意向。'
-    case 'CANCELLED':
-      return '该采购意向已取消。'
     default:
       return ''
   }
@@ -203,19 +185,13 @@ onMounted(load)
             <div class="order-foot">
               <p class="order-tip" :class="o.status.toLowerCase()">{{ tipOf(o) }}</p>
               <div class="order-actions">
-                <template v-if="o.status === 'PENDING'">
-                  <el-button round size="small" @click="cancelOrder(o)">取消意向</el-button>
-                </template>
-                <template v-else-if="o.status === 'ACCEPTED'">
+                <template v-if="o.status === 'ACCEPTED'">
                   <el-button type="primary" round size="small" @click="completeOrder(o)">确认完成</el-button>
                 </template>
                 <template v-else-if="o.status === 'COMPLETED'">
                   <el-button v-if="!o.reviewId" type="primary" round size="small" @click="openReview(o)">评价晒单</el-button>
                   <el-button v-else round size="small" @click="router.push('/me/reviews')">查看评价</el-button>
                 </template>
-                <el-button v-if="['REJECTED', 'CANCELLED'].includes(o.status)" round size="small" @click="router.push(`/products/${o.productId}`)">
-                  再次购买
-                </el-button>
                 <el-button round size="small" plain @click="router.push(`/products/${o.productId}`)">查看商品</el-button>
               </div>
             </div>

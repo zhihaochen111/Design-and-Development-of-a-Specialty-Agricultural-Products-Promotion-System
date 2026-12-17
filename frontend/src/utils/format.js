@@ -8,7 +8,6 @@ export const orderStatusMap = {
   ACCEPTED: { text: '已接单', type: 'primary' },
   COMPLETED: { text: '已完成', type: 'success' },
   REJECTED: { text: '已拒绝', type: 'danger' },
-  CANCELLED: { text: '已取消', type: 'info' },
 }
 
 export const reviewStatusMap = {

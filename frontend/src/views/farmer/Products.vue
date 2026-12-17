@@ -120,22 +120,6 @@ async function saveStock() {
   }
 }
 
-async function remove(row) {
-  try {
-    await ElMessageBox.confirm(`确定要删除「${row.name}」吗？已有订单的商品无法删除，只能下架。`, '删除商品', {
-      confirmButtonText: '删除',
-      cancelButtonText: '取消',
-      type: 'warning',
-    })
-  } catch (e) {
-    return
-  }
-  await http.delete(`/farmer/products/${row.id}`)
-  ElMessage.success('商品已删除')
-  if (list.value.length === 1 && page.value > 1) page.value -= 1
-  load()
-}
-
 function auditTagType(status) {
   return productAuditMap[status]?.type || 'info'
 }
@@ -227,11 +211,10 @@ onMounted(load)
               <div v-if="row.status === 'OFF_SHELF'" class="offsale-text">已下架，用户端不可见</div>
             </template>
           </el-table-column>
-          <el-table-column label="操作" width="200" fixed="right">
+          <el-table-column label="操作" width="150" fixed="right">
             <template #default="{ row }">
               <el-button link type="primary" @click="router.push(`/farmer/products/${row.id}/edit`)">编辑</el-button>
               <el-button link type="primary" @click="openStock(row)">改库存</el-button>
-              <el-button link type="danger" @click="remove(row)">删除</el-button>
             </template>
           </el-table-column>
         </el-table>

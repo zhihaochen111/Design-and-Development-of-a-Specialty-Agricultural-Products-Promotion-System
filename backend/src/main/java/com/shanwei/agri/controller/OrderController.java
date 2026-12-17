@@ -108,18 +108,6 @@ public class OrderController {
         return Result.ok(enrich(List.of(order)).get(0));
     }
 
-    @PutMapping("/{id}/cancel")
-    public Result<Void> cancel(@PathVariable Long id) {
-        TradeOrder order = getOwned(id);
-        if (!"PENDING".equals(order.getStatus())) {
-            throw new BizException(400, "只有待确认的订单可以取消");
-        }
-        order.setStatus("CANCELLED");
-        order.setUpdatedAt(LocalDateTime.now());
-        orderMapper.updateById(order);
-        return Result.ok();
-    }
-
     /** 买家确认收货，订单完成 */
     @PutMapping("/{id}/complete")
     public Result<Void> complete(@PathVariable Long id) {

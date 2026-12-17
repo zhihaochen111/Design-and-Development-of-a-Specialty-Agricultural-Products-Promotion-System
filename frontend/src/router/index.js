@@ -57,7 +57,6 @@ const routes = [
       { path: 'orders', name: 'farmer-orders', component: () => import('../views/farmer/Orders.vue'), meta: { title: '订单处理' } },
       { path: 'messages', name: 'farmer-messages', component: () => import('../views/farmer/Messages.vue'), meta: { title: '留言中心' } },
       { path: 'notices', name: 'farmer-notices', component: () => import('../views/farmer/Notices.vue'), meta: { title: '店铺公告' } },
-      { path: 'settings', name: 'farmer-settings', component: () => import('../views/farmer/Settings.vue'), meta: { title: '店铺设置' } },
     ],
   },
   {
@@ -72,7 +71,6 @@ const routes = [
       { path: 'products', name: 'admin-products', component: () => import('../views/admin/Products.vue'), meta: { title: '商品审核' } },
       { path: 'categories', name: 'admin-categories', component: () => import('../views/admin/Categories.vue'), meta: { title: '分类管理' } },
       { path: 'banners', name: 'admin-banners', component: () => import('../views/admin/Banners.vue'), meta: { title: '轮播图管理' } },
-      { path: 'news', name: 'admin-news', component: () => import('../views/admin/News.vue'), meta: { title: '资讯管理' } },
       { path: 'reviews', name: 'admin-reviews', component: () => import('../views/admin/Reviews.vue'), meta: { title: '评价审核' } },
       { path: 'feedbacks', name: 'admin-feedbacks', component: () => import('../views/admin/Feedbacks.vue'), meta: { title: '意见反馈' } },
     ],
