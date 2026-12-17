@@ -257,6 +257,7 @@ erDiagram
 ## 八、接口与测试
 
 - 接口说明：[docs/API.md](docs/API.md)；在线调试：`http://localhost:8080/swagger-ui.html`。
+- 验收与答辩演示流程（简版）：[docs/验收与答辩演示流程.md](docs/验收与答辩演示流程.md)、[PDF](docs/验收与答辩演示流程.pdf)、[Word](docs/验收与答辩演示流程.docx)。
 - Postman / Newman 测试集合：[docs/shanwei-agri.postman_collection.json](docs/shanwei-agri.postman_collection.json)。
 - 系统测试报告：[docs/TEST-REPORT.md](docs/TEST-REPORT.md)。
 
