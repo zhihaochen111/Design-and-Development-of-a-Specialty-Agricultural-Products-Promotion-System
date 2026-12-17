@@ -1,0 +1,1093 @@
+{
+  "info": {
+    "_postman_id": "b7f0b4b0-shanwei-agri-api",
+    "name": "汕尾优选 · 特色农产品推广系统 API 测试",
+    "description": "基于 Spring Boot 的汕尾地区特色农产品推广系统接口测试集合。\n使用方式：导入 Postman 或运行 `newman run docs/shanwei-agri.postman_collection.json`。\n请先启动后端并导入 sql/schema.sql 与 sql/data.sql 演示数据；集合会自动完成登录、商品查询 JSON 格式断言、商家发布→管理员审核→用户端可见的数据一致性验证等。",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 认证与权限",
+      "item": [
+        {
+          "name": "管理员登录",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"admin123\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"业务 code = 0\", () => pm.expect(j.code).to.eql(0));",
+                  "pm.test(\"返回 token 且用户角色正确\", () => { pm.expect(j.data.token).to.be.a(\"string\"); pm.expect(j.data.token.length).to.be.above(20); pm.expect(j.data.user.role).to.eql(\"ADMIN\"); });",
+                  "pm.test(\"返回用户不包含密码字段\", () => { pm.expect(j.data.user).to.not.have.property(\"password\"); });",
+                  "pm.collectionVariables.set(\"adminToken\", j.data.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "农户登录（farmer1）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"farmer1\",\n  \"password\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"业务 code = 0\", () => pm.expect(j.code).to.eql(0));",
+                  "pm.test(\"返回 token 且用户角色正确\", () => { pm.expect(j.data.token).to.be.a(\"string\"); pm.expect(j.data.token.length).to.be.above(20); pm.expect(j.data.user.role).to.eql(\"FARMER\"); });",
+                  "pm.test(\"返回用户不包含密码字段\", () => { pm.expect(j.data.user).to.not.have.property(\"password\"); });",
+                  "pm.collectionVariables.set(\"farmerToken\", j.data.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "消费者登录（user1）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"user1\",\n  \"password\": \"123456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"业务 code = 0\", () => pm.expect(j.code).to.eql(0));",
+                  "pm.test(\"返回 token 且用户角色正确\", () => { pm.expect(j.data.token).to.be.a(\"string\"); pm.expect(j.data.token.length).to.be.above(20); pm.expect(j.data.user.role).to.eql(\"CONSUMER\"); });",
+                  "pm.test(\"返回用户不包含密码字段\", () => { pm.expect(j.data.user).to.not.have.property(\"password\"); });",
+                  "pm.collectionVariables.set(\"consumerToken\", j.data.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "错误密码登录应失败",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"user1\",\n  \"password\": \"wrong-password\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"业务 code = 400\", () => pm.expect(j.code).to.eql(400));",
+                  "pm.test(\"不返回 token\", () => pm.expect(j.data).to.be.oneOf([null, undefined]));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "未登录访问受保护接口返回 401",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/farmer/stats/overview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "farmer",
+                "stats",
+                "overview"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"业务 code = 401\", () => pm.expect(j.code).to.eql(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "消费者访问商家接口返回 403",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{consumerToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/farmer/stats/overview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "farmer",
+                "stats",
+                "overview"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"业务 code = 403\", () => pm.expect(j.code).to.eql(403));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02 商品查询接口测试（JSON 格式断言）",
+      "item": [
+        {
+          "name": "商品列表：分页与 JSON 结构",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products?page=1&size=3",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products?page=1&size=3"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"HTTP 200\", () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test(\"统一响应体 code=0、message=success、含 data\", () => { pm.expect(j.code).to.eql(0); pm.expect(j.message).to.eql(\"success\"); pm.expect(j).to.have.property(\"data\"); });",
+                  "const d = j.data;",
+                  "pm.test(\"分页结构完整（list/total/page/size/pages）\", () => { pm.expect(d.list).to.be.an(\"array\"); pm.expect(d.total).to.be.a(\"number\"); pm.expect(d.page).to.eql(1); pm.expect(d.size).to.eql(3); pm.expect(d.pages).to.be.a(\"number\"); });",
+                  "pm.test(\"分页返回 3 条、共 15 款在售商品\", () => { pm.expect(d.list).to.have.lengthOf(3); pm.expect(d.total).to.eql(15); });",
+                  "pm.test(\"商品字段齐全且类型正确\", () => { const p = d.list[0]; const types = { id: \"number\", name: \"string\", subtitle: \"string\", cover: \"string\", price: \"number\", unit: \"string\", origin: \"string\", stock: \"number\", sales: \"number\", views: \"number\", likes: \"number\", categoryName: \"string\", shopName: \"string\", auditStatus: \"string\", status: \"string\" }; Object.entries(types).forEach(([k, t]) => pm.expect(typeof p[k], k).to.eql(t)); pm.expect(p.images).to.be.an(\"array\"); });",
+                  "pm.test(\"仅展示审核通过且上架的商品\", () => { d.list.forEach(p => { pm.expect(p.auditStatus).to.eql(\"APPROVED\"); pm.expect(p.status).to.eql(\"ON_SALE\"); }); });",
+                  "pm.collectionVariables.set(\"sampleProductId\", d.list[0].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "商品搜索：关键字「脐橙」",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products?keyword=%E8%84%90%E6%A9%99",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products?keyword=脐橙"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"搜索成功且命中脐橙\", () => { pm.expect(j.code).to.eql(0); pm.expect(j.data.total).to.be.at.least(1); pm.expect(j.data.list.some(p => p.name.includes(\"脐橙\"))).to.eql(true); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "商品筛选：水产分类按价格升序",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products?categoryId=1&sort=priceAsc&size=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products?categoryId=1&sort=priceAsc&size=20"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = pm.response.json().data;",
+                  "pm.test(\"全部为水产分类\", () => { pm.expect(d.list.length).to.be.above(0); d.list.forEach(p => pm.expect(p.categoryName).to.eql(\"水产\")); });",
+                  "pm.test(\"价格升序有效\", () => { const prices = d.list.map(p => p.price); pm.expect(prices).to.eql([...prices].sort((a,b) => a-b)); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "商品详情：产品/店铺/溯源/评分",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/{{sampleProductId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "{{sampleProductId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json(); const d = j.data;",
+                  "pm.test(\"详情返回完整结构\", () => { pm.expect(j.code).to.eql(0); pm.expect(d.id).to.eql(Number(pm.collectionVariables.get(\"sampleProductId\"))); pm.expect(d.name).to.be.a(\"string\"); pm.expect(d.price).to.be.a(\"number\"); });",
+                  "pm.test(\"包含店铺信息与溯源档案\", () => { pm.expect(d.farmer.shopName).to.be.a(\"string\"); pm.expect(d.trace.origin).to.be.a(\"string\").and.not.empty; pm.expect(d.trace.fertilizer).to.be.a(\"string\").and.not.empty; });",
+                  "pm.test(\"包含评价统计（数字）\", () => { pm.expect(d.reviewCount).to.be.a(\"number\"); pm.expect(d.avgRating).to.be.a(\"number\"); });",
+                  "pm.test(\"农户对象不暴露密码\", () => pm.expect(d.farmer).to.not.have.property(\"password\"));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "商品溯源档案查询",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/{{sampleProductId}}/trace",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "{{sampleProductId}}",
+                "trace"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"返回产地、生长环境、施肥记录与质检报告\", () => { pm.expect(j.code).to.eql(0); pm.expect(j.data.origin).to.be.a(\"string\").and.not.empty; pm.expect(j.data.environment).to.be.a(\"string\").and.not.empty; pm.expect(j.data.fertilizer).to.be.a(\"string\").and.not.empty; pm.expect(j.data.qualityReport).to.be.a(\"string\").and.not.empty; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "商品评价仅公开审核通过的内容",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/{{sampleProductId}}/reviews?page=1&size=10",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "{{sampleProductId}}",
+                "reviews?page=1&size=10"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = pm.response.json().data;",
+                  "pm.test(\"评价列表结构正确\", () => { pm.expect(d.list).to.be.an(\"array\"); pm.expect(d.total).to.be.a(\"number\"); });",
+                  "pm.test(\"所有公开评价均为 APPROVED\", () => d.list.forEach(r => pm.expect(r.status).to.eql(\"APPROVED\")));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03 数据一致性：商家发布 → 审核 → 用户端可见",
+      "item": [
+        {
+          "name": "商家发布农产品（进入待审核）",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{farmerToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/farmer/products",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "farmer",
+                "products"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryId\": 2,\n  \"name\": \"{{testProductName}}\",\n  \"subtitle\": \"Postman 自动化测试商品\",\n  \"cover\": \"/assets/products/p01.svg\",\n  \"images\": [\n    \"/assets/products/p01.svg\"\n  ],\n  \"price\": 19.9,\n  \"unit\": \"2斤装\",\n  \"origin\": \"汕尾市赤石镇测试果园\",\n  \"stock\": 66,\n  \"description\": \"用于验证商家发布商品后用户端能否及时展示。\",\n  \"status\": \"ON_SALE\",\n  \"trace\": {\n    \"origin\": \"汕尾市赤石镇测试果园\",\n    \"environment\": \"测试用生长环境\",\n    \"fertilizer\": \"腐熟农家肥\",\n    \"irrigation\": \"山泉灌溉\",\n    \"pestControl\": \"物理防治\",\n    \"harvestTime\": \"当季现摘\",\n    \"qualityReport\": \"SC-TEST-POSTMAN-001\",\n    \"description\": \"Postman 测试溯源\",\n    \"images\": []\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const name = \"汕尾测试脆柿\" + Date.now().toString().slice(-6);",
+                  "pm.collectionVariables.set(\"testProductName\", name);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"发布成功且默认待审核\", () => { pm.expect(j.code).to.eql(0); pm.expect(j.data.id).to.be.a(\"number\"); pm.expect(j.data.auditStatus).to.eql(\"PENDING\"); });",
+                  "pm.test(\"溯源档案随商品保存\", () => pm.expect(j.data.trace.fertilizer).to.eql(\"腐熟农家肥\"));",
+                  "pm.collectionVariables.set(\"testProductId\", j.data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "待审核期间用户端搜索不到",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products?keyword={{testProductName}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products?keyword={{testProductName}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"用户端 total = 0\", () => { pm.expect(j.code).to.eql(0); pm.expect(j.data.total).to.eql(0); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "管理员审核通过该商品",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/products/{{testProductId}}/audit",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "products",
+                "{{testProductId}}",
+                "audit"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"APPROVED\",\n  \"remark\": \"Postman 测试：审核通过\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"审核通过成功\", () => { pm.expect(j.code).to.eql(0); pm.expect(j.data.auditStatus).to.eql(\"APPROVED\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "用户端刷新即可搜索到该商品",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products?keyword={{testProductName}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products?keyword={{testProductName}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"用户端可见且与发布信息一致\", () => { pm.expect(j.data.total).to.eql(1); const p = j.data.list[0]; pm.expect(p.name).to.eql(pm.collectionVariables.get(\"testProductName\")); pm.expect(p.price).to.eql(19.9); pm.expect(p.stock).to.eql(66); pm.expect(p.categoryName).to.eql(\"水果\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "商家修改库存为 77",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{farmerToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/farmer/products/{{testProductId}}/stock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "farmer",
+                "products",
+                "{{testProductId}}",
+                "stock"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"stock\": 77\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"库存修改成功\", () => { pm.expect(j.code).to.eql(0); pm.expect(j.data.stock).to.eql(77); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "用户端刷新看到最新库存",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/{{testProductId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "{{testProductId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"用户端库存为 77，数据一致\", () => { pm.expect(j.code).to.eql(0); pm.expect(j.data.stock).to.eql(77); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "清理：删除测试商品",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{farmerToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/farmer/products/{{testProductId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "farmer",
+                "products",
+                "{{testProductId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"删除成功\", () => pm.expect(j.code).to.eql(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "删除后商品详情返回 404",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/products/{{testProductId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "products",
+                "{{testProductId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"商品已不可访问\", () => pm.expect(j.code).to.eql(404));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04 采购意向流程",
+      "item": [
+        {
+          "name": "消费者提交采购意向",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{consumerToken}}",
+                "type": "text"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productId\": 5,\n  \"quantity\": 1,\n  \"contactName\": \"小池\",\n  \"contactPhone\": \"13900000005\",\n  \"address\": \"汕尾市赤石镇溪头村 128 号\",\n  \"remark\": \"Postman 自动化测试采购意向\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"生成待确认订单\", () => { pm.expect(j.code).to.eql(0); pm.expect(j.data.status).to.eql(\"PENDING\"); pm.expect(j.data.totalAmount).to.eql(32.8); });",
+                  "pm.collectionVariables.set(\"orderId\", j.data.id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "查询订单详情",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{consumerToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/orders/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"订单详情可查询\", () => { pm.expect(j.code).to.eql(0); pm.expect(j.data.productName).to.eql(\"生态沃柑\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "消费者取消采购意向",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{consumerToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/orders/{{orderId}}/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}",
+                "cancel"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"取消成功\", () => pm.expect(j.code).to.eql(0));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "取消后状态为 CANCELLED",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{consumerToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/orders/{{orderId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "{{orderId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json();",
+                  "pm.test(\"订单状态为 CANCELLED\", () => { pm.expect(j.code).to.eql(0); pm.expect(j.data.status).to.eql(\"CANCELLED\"); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "05 数据统计",
+      "item": [
+        {
+          "name": "农户统计概览",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{farmerToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/farmer/stats/overview",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "farmer",
+                "stats",
+                "overview"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = pm.response.json().data;",
+                  "pm.test(\"返回浏览量、订单成交量、在售商品等统计\", () => { pm.expect(d.views).to.be.a(\"number\"); pm.expect(d.orderCount).to.be.a(\"number\"); pm.expect(d.onSaleCount).to.be.a(\"number\"); pm.expect(d.totalSales).to.be.a(\"number\"); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "农户近 7 日趋势",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{farmerToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/farmer/stats/trend?days=7",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "farmer",
+                "stats",
+                "trend?days=7"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const d = pm.response.json().data;",
+                  "pm.test(\"返回 7 天 labels/views/orders 数组\", () => { pm.expect(d.labels).to.have.lengthOf(7); pm.expect(d.views).to.have.lengthOf(7); pm.expect(d.orders).to.have.lengthOf(7); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "管理员数据大屏",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/stats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "stats"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const j = pm.response.json(); const d = j.data;",
+                  "pm.test(\"包含平台概览、分类占比饼图与月度订单趋势\", () => { pm.expect(j.code).to.eql(0); pm.expect(d.overview).to.be.an(\"object\"); pm.expect(d.categoryPie).to.be.an(\"array\").and.not.empty; pm.expect(d.monthlyOrders).to.have.lengthOf(6); });",
+                  "pm.test(\"分类占比项包含 name/value\", () => d.categoryPie.forEach(i => { pm.expect(i.name).to.be.a(\"string\"); pm.expect(i.value).to.be.a(\"number\"); }));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8080/api",
+      "type": "string"
+    },
+    {
+      "key": "adminToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "farmerToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "consumerToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "sampleProductId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testProductName",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "testProductId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "orderId",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}

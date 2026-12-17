@@ -10,11 +10,11 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.shanchi</groupId>
-    <artifactId>shanchi-agri-backend</artifactId>
+    <groupId>com.shanwei</groupId>
+    <artifactId>shanwei-agri-backend</artifactId>
     <version>1.0.0</version>
-    <name>shanchi-agri-backend</name>
-    <description>基于 Spring Boot 的山池地区特色农产品推广系统 - 后端</description>
+    <name>shanwei-agri-backend</name>
+    <description>基于 Spring Boot 的汕尾地区特色农产品推广系统 - 后端</description>
 
     <properties>
         <java.version>17</java.version>
@@ -81,7 +81,7 @@
     </dependencies>
 
     <build>
-        <finalName>shanchi-agri-backend</finalName>
+        <finalName>shanwei-agri-backend</finalName>
         <plugins>
             <plugin>
                 <groupId>org.springframework.boot</groupId>

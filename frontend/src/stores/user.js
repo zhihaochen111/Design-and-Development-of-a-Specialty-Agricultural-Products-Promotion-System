@@ -3,7 +3,7 @@ import http from '../api/http'
 
 function readUser() {
   try {
-    return JSON.parse(localStorage.getItem('sc_user') || 'null')
+    return JSON.parse(localStorage.getItem('sw_user') || 'null')
   } catch (e) {
     return null
   }
@@ -11,7 +11,7 @@ function readUser() {
 
 export const useUserStore = defineStore('user', {
   state: () => ({
-    token: localStorage.getItem('sc_token') || '',
+    token: localStorage.getItem('sw_token') || '',
     user: readUser(),
   }),
   getters: {
@@ -26,18 +26,18 @@ export const useUserStore = defineStore('user', {
     setLogin(payload) {
       this.token = payload.token
       this.user = payload.user
-      localStorage.setItem('sc_token', payload.token)
-      localStorage.setItem('sc_user', JSON.stringify(payload.user))
+      localStorage.setItem('sw_token', payload.token)
+      localStorage.setItem('sw_user', JSON.stringify(payload.user))
     },
     setUser(user) {
       this.user = user
-      localStorage.setItem('sc_user', JSON.stringify(user))
+      localStorage.setItem('sw_user', JSON.stringify(user))
     },
     logout() {
       this.token = ''
       this.user = null
-      localStorage.removeItem('sc_token')
-      localStorage.removeItem('sc_user')
+      localStorage.removeItem('sw_token')
+      localStorage.removeItem('sw_user')
     },
     async fetchMe() {
       const user = await http.get('/auth/me')

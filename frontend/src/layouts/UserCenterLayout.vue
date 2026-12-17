@@ -34,9 +34,9 @@ onMounted(loadSummary)
   <div class="user-center page-wrap">
     <header class="uc-head">
       <div>
-        <div class="kicker">MY SHANCHI</div>
+        <div class="kicker">MY SHANWEI</div>
         <h1>{{ route.meta.title || '个人中心' }}</h1>
-        <p>管理我的订单、收藏与评价，记录每一次山池好物的相遇。</p>
+        <p>管理我的订单、收藏与评价，记录每一次汕尾好物的相遇。</p>
       </div>
       <div class="uc-user-card">
         <img :src="userStore.user?.avatar || '/assets/avatars/avatar-default.svg'" alt="头像" />
@@ -61,7 +61,7 @@ onMounted(loadSummary)
         </router-link>
         <div class="nav-cta">
           <b>把好物分享给更多人？</b>
-          <p>山池的新农人，欢迎申请入驻平台。</p>
+          <p>汕尾的新农人，欢迎申请入驻平台。</p>
           <router-link to="/me/apply">了解农户入驻 →</router-link>
         </div>
       </aside>
@@ -90,7 +90,7 @@ onMounted(loadSummary)
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 3px;
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
 }
 
 .uc-head h1 {
@@ -102,7 +102,7 @@ onMounted(loadSummary)
 
 .uc-head p {
   font-size: 13px;
-  color: var(--sc-muted);
+  color: var(--sw-muted);
 }
 
 .uc-user-card {
@@ -112,7 +112,7 @@ onMounted(loadSummary)
   padding: 10px 18px 10px 10px;
   border-radius: 18px;
   background: #fff;
-  box-shadow: var(--sc-shadow-soft);
+  box-shadow: var(--sw-shadow-soft);
   flex-shrink: 0;
 }
 
@@ -143,7 +143,7 @@ onMounted(loadSummary)
   gap: 9px;
   margin-top: 3px;
   font-size: 11px;
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
 }
 
 .uc-layout {
@@ -182,12 +182,12 @@ onMounted(loadSummary)
 }
 
 .nav-item:hover {
-  background: var(--sc-green-50);
-  color: var(--sc-green-700);
+  background: var(--sw-green-50);
+  color: var(--sw-green-700);
 }
 
 .nav-item.active {
-  background: var(--sc-green-700);
+  background: var(--sw-green-700);
   color: #fff;
   box-shadow: 0 8px 16px rgba(47, 125, 79, 0.22);
 }
@@ -205,7 +205,7 @@ onMounted(loadSummary)
 }
 
 .nav-cta b {
-  color: var(--sc-green-800);
+  color: var(--sw-green-800);
   font-size: 13px;
 }
 
@@ -216,7 +216,7 @@ onMounted(loadSummary)
 }
 
 .nav-cta a {
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
   font-weight: 700;
 }
 

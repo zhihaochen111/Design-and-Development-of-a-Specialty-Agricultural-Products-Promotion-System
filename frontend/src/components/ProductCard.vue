@@ -18,14 +18,14 @@ const unavailable = computed(
   <article class="product-card">
     <router-link :to="link" class="cover">
       <img :src="product.cover" :alt="product.name" loading="lazy" />
-      <span class="category">{{ product.categoryName || '山池特产' }}</span>
+      <span class="category">{{ product.categoryName || '汕尾特产' }}</span>
       <span v-if="unavailable" class="unavailable">已下架</span>
     </router-link>
     <div class="body">
       <router-link :to="link" class="name">{{ product.name }}</router-link>
-      <p class="subtitle line-clamp-2">{{ product.subtitle || product.origin || '山池地区原产地直发' }}</p>
+      <p class="subtitle line-clamp-2">{{ product.subtitle || product.origin || '汕尾地区原产地直发' }}</p>
       <div class="meta">
-        <span class="origin">{{ product.origin || '山池县' }}</span>
+        <span class="origin">{{ product.origin || '汕尾市' }}</span>
         <span class="sales">已售 {{ product.sales || 0 }}</span>
       </div>
       <div class="foot">
@@ -84,7 +84,7 @@ const unavailable = computed(
   top: 12px;
   left: 12px;
   background: rgba(255, 255, 255, 0.92);
-  color: var(--sc-green-800);
+  color: var(--sw-green-800);
   font-size: 12px;
   font-weight: 700;
   padding: 3px 12px;
@@ -114,17 +114,17 @@ const unavailable = computed(
   font-size: 17px;
   font-weight: 800;
   line-height: 1.4;
-  color: var(--sc-ink);
+  color: var(--sw-ink);
 }
 
 .name:hover {
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
 }
 
 .subtitle {
   margin-top: 4px;
   font-size: 13px;
-  color: var(--sc-muted);
+  color: var(--sw-muted);
   min-height: 39px;
 }
 
@@ -178,11 +178,11 @@ const unavailable = computed(
 }
 
 .stock.low {
-  color: var(--sc-orange);
+  color: var(--sw-orange);
 }
 
 .remove-btn {
-  border: 1px solid var(--sc-border);
+  border: 1px solid var(--sw-border);
   background: #fff;
   color: #8a6a5c;
   border-radius: 999px;
@@ -192,8 +192,8 @@ const unavailable = computed(
 }
 
 .remove-btn:hover {
-  border-color: var(--sc-orange);
-  color: var(--sc-orange);
+  border-color: var(--sw-orange);
+  color: var(--sw-orange);
 }
 
 @media (max-width: 640px) {

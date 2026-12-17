@@ -166,7 +166,7 @@ onMounted(() => {
     <div class="page-head">
       <div>
         <h1>留言中心</h1>
-        <p>及时回复用户的在线咨询与买家评价，让每一位顾客都感受到山池农户的诚意。</p>
+        <p>及时回复用户的在线咨询与买家评价，让每一位顾客都感受到汕尾农户的诚意。</p>
       </div>
     </div>
 
@@ -400,11 +400,11 @@ onMounted(() => {
 
 .main-tab:hover {
   background: #e9f3ec;
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
 }
 
 .main-tab.active {
-  background: var(--sc-green-700);
+  background: var(--sw-green-700);
   color: #fff;
   box-shadow: 0 6px 14px rgba(47, 125, 79, 0.22);
 }
@@ -430,12 +430,12 @@ onMounted(() => {
 }
 
 .sub-tab:hover {
-  background: var(--sc-green-50);
+  background: var(--sw-green-50);
 }
 
 .sub-tab.active {
   background: #e6f2e9;
-  color: var(--sc-green-800);
+  color: var(--sw-green-800);
 }
 
 .unreplied-check {
@@ -570,7 +570,7 @@ onMounted(() => {
 
 .bubble-tag.me {
   background: #e6f2e9;
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
 }
 
 .bubble {
@@ -650,7 +650,7 @@ onMounted(() => {
 
 .reply-context b {
   font-size: 13px;
-  color: var(--sc-green-800);
+  color: var(--sw-green-800);
 }
 
 .reply-context p {

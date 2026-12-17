@@ -91,7 +91,7 @@ onMounted(load)
     <!-- 已通过 -->
     <div v-if="isApproved" class="panel status-card approved">
       <div class="status-icon">🌿</div>
-      <h2>恭喜，您已成为山池优选入驻农户</h2>
+      <h2>恭喜，您已成为汕尾优选入驻农户</h2>
       <p>店铺「{{ user.shopName }}」已通过平台资质审核，现在可以进入商家中心发布农产品、处理采购意向并查看店铺数据。</p>
       <el-button type="primary" round size="large" @click="router.push('/farmer/dashboard')">进入商家中心</el-button>
     </div>
@@ -114,7 +114,7 @@ onMounted(load)
     <!-- 未申请 / 被驳回 -->
     <div v-else-if="canApply" class="panel">
       <h2 class="panel-title">🌱 申请成为入驻农户</h2>
-      <p class="panel-sub">把自家的山池好物搬上平台，让更多人看到您的用心。</p>
+      <p class="panel-sub">把自家的汕尾好物搬上平台，让更多人看到您的用心。</p>
 
       <el-alert
         v-if="farmStatus === 'REJECTED'"
@@ -136,7 +136,7 @@ onMounted(load)
       <el-form ref="formRef" :model="form" :rules="rules" label-position="top">
         <div class="form-grid">
           <el-form-item label="店铺名称" prop="shopName">
-            <el-input v-model="form.shopName" size="large" placeholder="例如：山池新农人家庭农场" />
+            <el-input v-model="form.shopName" size="large" placeholder="例如：汕尾新农人家庭农场" />
           </el-form-item>
           <el-form-item label="联系电话" prop="phone">
             <el-input v-model="form.phone" size="large" placeholder="方便平台与您联系" />

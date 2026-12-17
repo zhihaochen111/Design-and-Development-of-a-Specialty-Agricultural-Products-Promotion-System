@@ -38,9 +38,9 @@ function logout() {
     <aside class="console-aside desktop-only">
       <div class="aside-inner">
         <router-link to="/" class="aside-brand">
-          <img src="/favicon.svg" alt="山池优选" />
+          <img src="/favicon.svg" alt="汕尾优选" />
           <div>
-            <b>山池优选</b>
+            <b>汕尾优选</b>
             <small>{{ roleLabel }}</small>
           </div>
         </router-link>
@@ -49,7 +49,7 @@ function logout() {
         <div class="aside-foot">
           <div class="aside-foot-card">
             <span class="leaf">🌿</span>
-            <b>把山池好物带给更多人</b>
+            <b>把汕尾好物带给更多人</b>
             <p>用心种养，诚信经营，平台与您一起成长。</p>
           </div>
         </div>
@@ -100,9 +100,9 @@ function logout() {
     <el-drawer v-model="drawerOpen" direction="ltr" size="256px" :with-header="false">
       <div class="drawer-aside">
         <router-link to="/" class="aside-brand">
-          <img src="/favicon.svg" alt="山池优选" />
+          <img src="/favicon.svg" alt="汕尾优选" />
           <div>
-            <b>山池优选</b>
+            <b>汕尾优选</b>
             <small>{{ roleLabel }}</small>
           </div>
         </router-link>
@@ -245,7 +245,7 @@ function logout() {
   align-items: center;
   justify-content: center;
   border-radius: 10px;
-  border: 1px solid var(--sc-border);
+  border: 1px solid var(--sw-border);
   background: #fff;
   font-size: 19px;
   color: #49604f;
@@ -300,8 +300,8 @@ function logout() {
 }
 
 .front-btn:hover {
-  border-color: var(--sc-green-600);
-  color: var(--sc-green-700);
+  border-color: var(--sw-green-600);
+  color: var(--sw-green-700);
 }
 
 .top-user {

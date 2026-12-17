@@ -224,8 +224,8 @@ onMounted(load)
         <template v-else-if="!loading">
           <EmptyBox
             icon="🧾"
-            :text="status ? '这个状态下还没有订单' : '还没有采购意向，去挑几样山池好物吧'"
-            action-text="去逛山池好物"
+            :text="status ? '这个状态下还没有订单' : '还没有采购意向，去挑几样汕尾好物吧'"
+            action-text="去逛汕尾好物"
             @action="router.push('/products')"
           />
         </template>
@@ -262,7 +262,7 @@ onMounted(load)
             :rows="4"
             maxlength="500"
             show-word-limit
-            placeholder="说说农产品的口感、包装、物流吧，真实的评价能帮助更多山池好物的买家。"
+            placeholder="说说农产品的口感、包装、物流吧，真实的评价能帮助更多汕尾好物的买家。"
           />
         </el-form-item>
         <el-form-item label="晒图（选填，最多 4 张）">
@@ -317,12 +317,12 @@ onMounted(load)
 }
 
 .status-tab:hover {
-  background: var(--sc-green-50);
-  color: var(--sc-green-700);
+  background: var(--sw-green-50);
+  color: var(--sw-green-700);
 }
 
 .status-tab.active {
-  background: var(--sc-green-700);
+  background: var(--sw-green-700);
   color: #fff;
 }
 
@@ -397,18 +397,18 @@ onMounted(load)
 }
 
 .order-name:hover {
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
 }
 
 .order-shop {
   margin-top: 4px;
   font-size: 12px;
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
 }
 
 .tel-link {
   margin-left: 10px;
-  color: var(--sc-orange);
+  color: var(--sw-orange);
   font-weight: 600;
   display: inline-block;
   white-space: nowrap;
@@ -447,7 +447,7 @@ onMounted(load)
 }
 
 .order-amount b {
-  color: var(--sc-orange);
+  color: var(--sw-orange);
   font-size: 22px;
   font-weight: 800;
   white-space: nowrap;
@@ -475,7 +475,7 @@ onMounted(load)
 }
 
 .order-tip.completed {
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
 }
 
 .order-actions {
@@ -507,7 +507,7 @@ onMounted(load)
 
 .review-product p {
   font-size: 12px;
-  color: var(--sc-muted);
+  color: var(--sw-muted);
   margin-top: 2px;
 }
 

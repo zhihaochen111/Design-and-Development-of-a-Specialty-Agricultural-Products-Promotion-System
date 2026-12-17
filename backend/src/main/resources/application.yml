@@ -3,12 +3,12 @@ server:
 
 spring:
   application:
-    name: shanchi-agri-backend
+    name: shanwei-agri-backend
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:shanchi_agri}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
-    username: ${DB_USERNAME:shanchi}
-    password: ${DB_PASSWORD:Shanchi@2026}
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:shanwei_agri}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:shanwei}
+    password: ${DB_PASSWORD:Shanwei@2026}
   servlet:
     multipart:
       max-file-size: 10MB
@@ -38,11 +38,11 @@ springdoc:
 
 app:
   jwt:
-    secret: ${JWT_SECRET:shanchi-agri-platform-jwt-secret-key-2026-please-change-me}
+    secret: ${JWT_SECRET:shanwei-agri-platform-jwt-secret-key-2026-please-change-me}
     expire-hours: 168
   upload-dir: ${UPLOAD_DIR:./uploads}
 
 logging:
   level:
-    com.shanchi.agri: info
+    com.shanwei.agri: info
     org.springframework: warn

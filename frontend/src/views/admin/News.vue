@@ -145,7 +145,7 @@ onMounted(load)
     <div class="page-head">
       <div>
         <h1>资讯管理</h1>
-        <p>发布与维护平台助农新闻、农业科普文章，向消费者展示山池的丰收故事与农业知识。</p>
+        <p>发布与维护平台助农新闻、农业科普文章，向消费者展示汕尾的丰收故事与农业知识。</p>
       </div>
       <el-button type="primary" round :icon="Plus" @click="openAdd">发布资讯</el-button>
     </div>
@@ -222,7 +222,7 @@ onMounted(load)
     <el-dialog v-model="dialog" :title="editingId ? '编辑资讯' : '发布资讯'" width="720px" top="4vh" append-to-body>
       <el-form ref="formRef" :model="form" :rules="rules" label-position="top">
         <el-form-item label="资讯标题" prop="title">
-          <el-input v-model="form.title" maxlength="80" show-word-limit placeholder="例如：山池县第八届脐橙采摘节开幕" />
+          <el-input v-model="form.title" maxlength="80" show-word-limit placeholder="例如：汕尾市第八届脐橙采摘节开幕" />
         </el-form-item>
         <div class="dialog-grid">
           <el-form-item label="资讯分类" prop="category">
@@ -232,7 +232,7 @@ onMounted(load)
             </el-radio-group>
           </el-form-item>
           <el-form-item label="作者">
-            <el-input v-model="form.author" maxlength="30" placeholder="例如：山池融媒" />
+            <el-input v-model="form.author" maxlength="30" placeholder="例如：汕尾融媒" />
           </el-form-item>
         </div>
         <el-form-item label="封面图">

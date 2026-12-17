@@ -184,7 +184,7 @@ async function savePassword() {
 }
 
 .apply-link {
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
   font-weight: 700;
 }
 

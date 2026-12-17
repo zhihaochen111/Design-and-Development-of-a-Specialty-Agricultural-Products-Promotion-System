@@ -81,7 +81,7 @@ onMounted(load)
     <div class="page-head">
       <div>
         <h1>分类管理</h1>
-        <p>管理山池好物的分类（水产、水果、农产品等），支持新增、编辑、排序与停用。</p>
+        <p>管理汕尾好物的分类（水产、水果、农产品等），支持新增、编辑、排序与停用。</p>
       </div>
       <el-button type="primary" round :icon="Plus" @click="openAdd">新增分类</el-button>
     </div>

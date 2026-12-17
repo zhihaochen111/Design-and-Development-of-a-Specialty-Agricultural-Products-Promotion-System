@@ -82,7 +82,7 @@ onMounted(load)
         v-else-if="!loading"
         icon="📮"
         text="还没有向商家咨询过，在商品详情页可以发起在线留言"
-        action-text="去逛逛山池好物"
+        action-text="去逛逛汕尾好物"
         @action="router.push('/products')"
       />
     </div>
@@ -181,7 +181,7 @@ onMounted(load)
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--sc-green-700);
+  background: var(--sw-green-700);
   color: #fff;
   font-size: 12px;
   display: inline-flex;

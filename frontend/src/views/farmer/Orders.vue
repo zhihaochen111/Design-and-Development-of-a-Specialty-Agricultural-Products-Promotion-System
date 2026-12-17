@@ -289,12 +289,12 @@ onMounted(load)
 }
 
 .status-tab:hover {
-  background: var(--sc-green-50);
-  color: var(--sc-green-700);
+  background: var(--sw-green-50);
+  color: var(--sw-green-700);
 }
 
 .status-tab.active {
-  background: var(--sc-green-700);
+  background: var(--sw-green-700);
   color: #fff;
 }
 
@@ -364,7 +364,7 @@ onMounted(load)
 }
 
 .order-name:hover {
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
 }
 
 .order-spec {
@@ -406,7 +406,7 @@ onMounted(load)
 }
 
 .tel-link {
-  color: var(--sc-orange);
+  color: var(--sw-orange);
   font-weight: 700;
   display: inline-block;
   white-space: nowrap;
@@ -436,7 +436,7 @@ onMounted(load)
 .order-amount b {
   font-size: 22px;
   font-weight: 800;
-  color: var(--sc-orange);
+  color: var(--sw-orange);
   white-space: nowrap;
 }
 

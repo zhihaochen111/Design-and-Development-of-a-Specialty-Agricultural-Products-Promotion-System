@@ -64,7 +64,7 @@ onMounted(load)
         v-else-if="!loading"
         icon="🌟"
         text="还没有收藏任何好物，遇到喜欢的就点亮小星星吧"
-        action-text="去逛山池好物"
+        action-text="去逛汕尾好物"
         @action="router.push('/products')"
       />
     </div>

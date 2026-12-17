@@ -98,7 +98,7 @@ onMounted(load)
     <div class="page-head">
       <div>
         <h1>农户资质审核</h1>
-        <p>审核提交入驻申请的山池农户，通过后对方即可成为入驻农户并发布农产品。</p>
+        <p>审核提交入驻申请的汕尾农户，通过后对方即可成为入驻农户并发布农产品。</p>
       </div>
     </div>
 
@@ -260,11 +260,11 @@ onMounted(load)
 }
 
 .tab:hover {
-  background: var(--sc-green-50);
+  background: var(--sw-green-50);
 }
 
 .tab.active {
-  background: var(--sc-green-700);
+  background: var(--sw-green-700);
   color: #fff;
 }
 
@@ -339,8 +339,8 @@ onMounted(load)
   font-size: 11px;
   padding: 2px 8px;
   border-radius: 6px;
-  background: var(--sc-green-100);
-  color: var(--sc-green-700);
+  background: var(--sw-green-100);
+  color: var(--sw-green-700);
 }
 
 .shop-line b {

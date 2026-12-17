@@ -144,7 +144,7 @@ onMounted(() => {
 
 .feedback-reply b {
   font-size: 12px;
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
 }
 
 .feedback-reply p {

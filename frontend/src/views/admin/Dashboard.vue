@@ -139,9 +139,9 @@ onMounted(load)
   <div v-loading="loading" class="admin-dash">
     <div class="screen-hero">
       <div>
-        <span class="kicker">SHANCHI DATA CENTER</span>
-        <h1>山池优选 · 平台数据大屏</h1>
-        <p>实时掌握平台运营数据，洞察山池特色农产品与消费者之间的每一次连接。</p>
+        <span class="kicker">SHANWEI DATA CENTER</span>
+        <h1>汕尾优选 · 平台数据大屏</h1>
+        <p>实时掌握平台运营数据，洞察汕尾特色农产品与消费者之间的每一次连接。</p>
       </div>
       <div class="screen-time">
         <span>数据更新时间</span>

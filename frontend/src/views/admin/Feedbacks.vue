@@ -80,7 +80,7 @@ onMounted(load)
     <div class="page-head">
       <div>
         <h1>意见反馈</h1>
-        <p>查看用户对平台的意见与建议，及时处理并回复，持续优化山池优选的使用体验。</p>
+        <p>查看用户对平台的意见与建议，及时处理并回复，持续优化汕尾优选的使用体验。</p>
       </div>
     </div>
 
@@ -206,11 +206,11 @@ onMounted(load)
 }
 
 .tab:hover {
-  background: var(--sc-green-50);
+  background: var(--sw-green-50);
 }
 
 .tab.active {
-  background: var(--sc-green-700);
+  background: var(--sw-green-700);
   color: #fff;
 }
 
@@ -290,7 +290,7 @@ onMounted(load)
 
 .reply-box b {
   font-size: 12px;
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
 }
 
 .reply-box b small {
@@ -324,7 +324,7 @@ onMounted(load)
 
 .target-box b {
   font-size: 13px;
-  color: var(--sc-green-800);
+  color: var(--sw-green-800);
 }
 
 .target-box p {

@@ -9,7 +9,7 @@ const routes = [
     component: () => import('../layouts/PublicLayout.vue'),
     children: [
       { path: '', name: 'home', component: () => import('../views/public/Home.vue'), meta: { title: '首页' } },
-      { path: 'products', name: 'products', component: () => import('../views/public/ProductList.vue'), meta: { title: '山池好物' } },
+      { path: 'products', name: 'products', component: () => import('../views/public/ProductList.vue'), meta: { title: '汕尾好物' } },
       { path: 'products/:id', name: 'product-detail', component: () => import('../views/public/ProductDetail.vue'), meta: { title: '商品详情' } },
       { path: 'shops/:id', name: 'shop', component: () => import('../views/public/Shop.vue'), meta: { title: '农户店铺' } },
       { path: 'news', name: 'news', component: () => import('../views/public/NewsList.vue'), meta: { title: '助农资讯' } },
@@ -123,7 +123,7 @@ router.beforeEach(async (to) => {
 })
 
 router.afterEach((to) => {
-  const base = '山池优选'
+  const base = '汕尾优选'
   document.title = to.meta.title ? `${to.meta.title} · ${base}` : base
 })
 

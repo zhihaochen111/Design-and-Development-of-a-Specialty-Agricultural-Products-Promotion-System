@@ -235,7 +235,7 @@ onMounted(async () => {
 
 .range-toggle button.active {
   background: #fff;
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
   box-shadow: 0 3px 10px rgba(31, 81, 55, 0.1);
 }
 
@@ -253,7 +253,7 @@ onMounted(async () => {
   padding: 18px 18px;
   border-radius: 18px;
   background: #fff;
-  box-shadow: var(--sc-shadow-soft);
+  box-shadow: var(--sw-shadow-soft);
   border: 1px solid #f0f2ec;
 }
 
@@ -380,7 +380,7 @@ onMounted(async () => {
 
 .todo-item.hot b {
   background: #ffefe2;
-  color: var(--sc-orange);
+  color: var(--sw-orange);
   font-weight: 800;
 }
 
@@ -416,8 +416,8 @@ onMounted(async () => {
 }
 
 .quick-grid button:hover {
-  border-color: var(--sc-green-600);
-  color: var(--sc-green-700);
+  border-color: var(--sw-green-600);
+  color: var(--sw-green-700);
   background: #f1f8f2;
 }
 

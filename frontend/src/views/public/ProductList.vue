@@ -113,9 +113,9 @@ onMounted(async () => {
   <div class="list-page page-wrap">
     <header class="list-head">
       <div>
-        <div class="kicker">SHANCHI GOODS</div>
-        <h1>山池好物</h1>
-        <p>来自山池的当季鲜味与农家手作，每一样都值得慢慢挑。</p>
+        <div class="kicker">SHANWEI GOODS</div>
+        <h1>汕尾好物</h1>
+        <p>来自汕尾的当季鲜味与农家手作，每一样都值得慢慢挑。</p>
       </div>
       <div class="list-search">
         <el-input
@@ -170,7 +170,7 @@ onMounted(async () => {
         <ProductCard v-for="p in products" :key="p.id" :product="p" />
       </div>
       <div v-else-if="!loading" class="card empty-wrap">
-        <EmptyBox icon="🧺" text="暂时没有找到符合条件的山池好物，换个关键词试试吧" action-text="清空筛选条件" @action="reset" />
+        <EmptyBox icon="🧺" text="暂时没有找到符合条件的汕尾好物，换个关键词试试吧" action-text="清空筛选条件" @action="reset" />
       </div>
     </div>
 
@@ -205,7 +205,7 @@ onMounted(async () => {
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 3px;
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
 }
 
 .list-head h1 {
@@ -216,7 +216,7 @@ onMounted(async () => {
 }
 
 .list-head p {
-  color: var(--sc-muted);
+  color: var(--sw-muted);
   font-size: 14px;
 }
 
@@ -233,7 +233,7 @@ onMounted(async () => {
 
 .list-search :deep(.el-input-group__append) {
   border-radius: 0 999px 999px 0;
-  background: var(--sc-green-700);
+  background: var(--sw-green-700);
   color: #fff;
   border: none;
   box-shadow: none;
@@ -247,7 +247,7 @@ onMounted(async () => {
 .filter-panel {
   padding: 18px 22px;
   margin-bottom: 24px;
-  box-shadow: var(--sc-shadow-soft);
+  box-shadow: var(--sw-shadow-soft);
   background: #fff;
 }
 
@@ -295,13 +295,13 @@ onMounted(async () => {
 }
 
 .chip:hover {
-  border-color: var(--sc-green-600);
-  color: var(--sc-green-700);
+  border-color: var(--sw-green-600);
+  color: var(--sw-green-700);
 }
 
 .chip.active {
-  background: var(--sc-green-700);
-  border-color: var(--sc-green-700);
+  background: var(--sw-green-700);
+  border-color: var(--sw-green-700);
   color: #fff;
   box-shadow: 0 6px 14px rgba(47, 125, 79, 0.22);
 }
@@ -317,11 +317,11 @@ onMounted(async () => {
 .result-count {
   margin-left: auto;
   font-size: 13px;
-  color: var(--sc-muted);
+  color: var(--sw-muted);
 }
 
 .result-count b {
-  color: var(--sc-orange);
+  color: var(--sw-orange);
   font-size: 16px;
   padding: 0 2px;
 }

@@ -20,7 +20,7 @@ const rules = {
     { required: true, message: '请填写联系电话', trigger: 'blur' },
     { pattern: /^[0-9+\-\s]{6,20}$/, message: '联系电话格式不正确', trigger: 'blur' },
   ],
-  region: [{ required: true, message: '请填写所在地区，例如：山池县 云岭镇', trigger: 'blur' }],
+  region: [{ required: true, message: '请填写所在地区，例如：汕尾市 赤石镇', trigger: 'blur' }],
   detail: [{ required: true, message: '请填写详细地址', trigger: 'blur' }],
 }
 
@@ -35,7 +35,7 @@ async function load() {
 
 function openAdd() {
   editingId.value = null
-  Object.assign(form, { recipient: '', phone: '', region: '山池县 ', detail: '', isDefault: list.value.length === 0 ? 1 : 0 })
+  Object.assign(form, { recipient: '', phone: '', region: '汕尾市 ', detail: '', isDefault: list.value.length === 0 ? 1 : 0 })
   dialog.value = true
   nextTick(() => formRef.value?.clearValidate())
 }
@@ -143,7 +143,7 @@ onMounted(load)
           </el-form-item>
         </div>
         <el-form-item label="所在地区" prop="region">
-          <el-input v-model="form.region" placeholder="例如：山池县 云岭镇" />
+          <el-input v-model="form.region" placeholder="例如：汕尾市 赤石镇" />
         </el-form-item>
         <el-form-item label="详细地址" prop="detail">
           <el-input v-model="form.detail" placeholder="例如：溪头村 128 号" />
@@ -231,7 +231,7 @@ onMounted(load)
 }
 
 .addr-text span {
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
   font-weight: 600;
 }
 

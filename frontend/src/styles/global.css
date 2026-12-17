@@ -1,20 +1,20 @@
 :root {
-  --sc-green-900: #163f2c;
-  --sc-green-800: #1f5137;
-  --sc-green-700: #2f7d4f;
-  --sc-green-600: #3b9462;
-  --sc-green-100: #e6f2e9;
-  --sc-green-50: #f1f7f2;
-  --sc-orange: #e9621a;
-  --sc-gold: #f5b942;
-  --sc-cream: #fbf7ef;
-  --sc-bg: #f6f4ee;
-  --sc-ink: #22312a;
-  --sc-muted: #6f8076;
-  --sc-border: #e9e3d6;
-  --sc-radius: 20px;
-  --sc-shadow: 0 10px 34px rgba(31, 81, 55, 0.08);
-  --sc-shadow-soft: 0 4px 18px rgba(31, 81, 55, 0.06);
+  --sw-green-900: #163f2c;
+  --sw-green-800: #1f5137;
+  --sw-green-700: #2f7d4f;
+  --sw-green-600: #3b9462;
+  --sw-green-100: #e6f2e9;
+  --sw-green-50: #f1f7f2;
+  --sw-orange: #e9621a;
+  --sw-gold: #f5b942;
+  --sw-cream: #fbf7ef;
+  --sw-bg: #f6f4ee;
+  --sw-ink: #22312a;
+  --sw-muted: #6f8076;
+  --sw-border: #e9e3d6;
+  --sw-radius: 20px;
+  --sw-shadow: 0 10px 34px rgba(31, 81, 55, 0.08);
+  --sw-shadow-soft: 0 4px 18px rgba(31, 81, 55, 0.06);
 
   --el-color-primary: #2f7d4f;
   --el-color-primary-light-3: #5da67e;
@@ -46,8 +46,8 @@ html {
 
 body {
   margin: 0;
-  color: var(--sc-ink);
-  background: var(--sc-bg);
+  color: var(--sw-ink);
+  background: var(--sw-bg);
   font-family: var(--el-font-family);
   font-size: 14px;
   line-height: 1.6;
@@ -104,7 +104,7 @@ textarea {
 }
 
 .section-head .kicker {
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 3px;
@@ -121,7 +121,7 @@ textarea {
 
 .section-head .sub {
   margin-top: 4px;
-  color: var(--sc-muted);
+  color: var(--sw-muted);
   font-size: 14px;
 }
 
@@ -130,27 +130,27 @@ textarea {
   align-items: center;
   gap: 4px;
   white-space: nowrap;
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
   font-weight: 700;
   font-size: 14px;
   padding-bottom: 4px;
 }
 
 .link-more:hover {
-  color: var(--sc-green-600);
+  color: var(--sw-green-600);
 }
 
 .card {
   background: #fff;
-  border-radius: var(--sc-radius);
-  box-shadow: var(--sc-shadow-soft);
+  border-radius: var(--sw-radius);
+  box-shadow: var(--sw-shadow-soft);
 }
 
 .panel {
   background: #fff;
   border-radius: 18px;
   padding: 24px;
-  box-shadow: var(--sc-shadow-soft);
+  box-shadow: var(--sw-shadow-soft);
 }
 
 .panel + .panel {
@@ -173,7 +173,7 @@ textarea {
 }
 
 .muted {
-  color: var(--sc-muted);
+  color: var(--sw-muted);
 }
 
 .small {
@@ -185,15 +185,15 @@ textarea {
 }
 
 .text-green {
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
 }
 
 .text-orange {
-  color: var(--sc-orange);
+  color: var(--sw-orange);
 }
 
 .price {
-  color: var(--sc-orange);
+  color: var(--sw-orange);
   font-weight: 800;
 }
 
@@ -220,7 +220,7 @@ textarea {
 .empty-box {
   padding: 44px 20px;
   text-align: center;
-  color: var(--sc-muted);
+  color: var(--sw-muted);
 }
 
 .empty-box .empty-icon {

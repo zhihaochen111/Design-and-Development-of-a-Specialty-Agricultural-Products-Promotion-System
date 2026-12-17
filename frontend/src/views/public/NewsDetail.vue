@@ -16,7 +16,7 @@ async function load() {
   failed.value = false
   try {
     news.value = await http.get(`/news/${route.params.id}`)
-    document.title = `${news.value.title} · 山池优选`
+    document.title = `${news.value.title} · 汕尾优选`
   } catch (e) {
     failed.value = true
     news.value = null
@@ -53,7 +53,7 @@ onMounted(load)
         <h1>{{ news.title }}</h1>
         <p v-if="news.summary" class="article-summary">{{ news.summary }}</p>
         <div class="article-meta">
-          <span>作者：{{ news.author || '山池优选编辑部' }}</span>
+          <span>作者：{{ news.author || '汕尾优选编辑部' }}</span>
           <span>{{ dateText(news.createdAt) }}</span>
           <span><el-icon><View /></el-icon> {{ news.views || 0 }} 阅读</span>
         </div>
@@ -86,7 +86,7 @@ onMounted(load)
 }
 
 .crumb a:hover {
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
 }
 
 .crumb b {
@@ -107,8 +107,8 @@ onMounted(load)
   display: inline-block;
   padding: 3px 14px;
   border-radius: 999px;
-  background: var(--sc-green-100);
-  color: var(--sc-green-800);
+  background: var(--sw-green-100);
+  color: var(--sw-green-800);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 1px;
@@ -174,7 +174,7 @@ onMounted(load)
 .article-content p.lead::first-letter {
   font-size: 38px;
   font-weight: 800;
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
   float: left;
   line-height: 1;
   margin: 3px 8px 0 0;

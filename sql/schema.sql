@@ -1,14 +1,14 @@
 -- ============================================================
--- 基于 Spring Boot 的山池地区特色农产品推广系统
+-- 基于 Spring Boot 的汕尾地区特色农产品推广系统
 -- MySQL 8.0 数据库结构（schema.sql）
 -- 说明：执行本脚本会重建所有业务表，请先备份已有数据。
 -- ============================================================
 
-CREATE DATABASE IF NOT EXISTS shanchi_agri
+CREATE DATABASE IF NOT EXISTS shanwei_agri
   DEFAULT CHARACTER SET utf8mb4
   DEFAULT COLLATE utf8mb4_unicode_ci;
 
-USE shanchi_agri;
+USE shanwei_agri;
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 

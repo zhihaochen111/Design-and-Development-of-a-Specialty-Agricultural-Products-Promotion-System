@@ -66,7 +66,7 @@ onMounted(load)
       <div>
         <div class="kicker">NEWS &amp; STORIES</div>
         <h1>助农资讯</h1>
-        <p>记录山池的丰收与蜕变，也分享田间地头的农业知识。</p>
+        <p>记录汕尾的丰收与蜕变，也分享田间地头的农业知识。</p>
       </div>
       <div class="news-search">
         <el-input v-model="keywordInput" placeholder="搜索资讯标题…" clearable size="large" @keyup.enter="doSearch" @clear="doSearch">
@@ -144,7 +144,7 @@ onMounted(load)
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 3px;
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
 }
 
 .news-head h1 {
@@ -156,7 +156,7 @@ onMounted(load)
 
 .news-head p {
   font-size: 14px;
-  color: var(--sc-muted);
+  color: var(--sw-muted);
 }
 
 .news-search {
@@ -171,7 +171,7 @@ onMounted(load)
 
 .news-search :deep(.el-input-group__append) {
   border-radius: 0 999px 999px 0;
-  background: var(--sc-green-700);
+  background: var(--sw-green-700);
   color: #fff;
   border: none;
   box-shadow: none;
@@ -204,11 +204,11 @@ onMounted(load)
 }
 
 .news-tab:hover {
-  background: var(--sc-green-50);
+  background: var(--sw-green-50);
 }
 
 .news-tab.active {
-  background: var(--sc-green-700);
+  background: var(--sw-green-700);
   color: #fff;
   box-shadow: 0 6px 14px rgba(47, 125, 79, 0.22);
 }
@@ -236,7 +236,7 @@ onMounted(load)
   overflow: hidden;
   border-radius: 22px;
   background: #fff;
-  box-shadow: var(--sc-shadow-soft);
+  box-shadow: var(--sw-shadow-soft);
   transition: transform 0.25s, box-shadow 0.25s;
 }
 
@@ -269,7 +269,7 @@ onMounted(load)
   padding: 3px 12px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.92);
-  color: var(--sc-green-800);
+  color: var(--sw-green-800);
   font-size: 12px;
   font-weight: 700;
 }
@@ -292,7 +292,7 @@ onMounted(load)
   margin-top: 7px;
   font-size: 13px;
   line-height: 1.8;
-  color: var(--sc-muted);
+  color: var(--sw-muted);
   min-height: 70px;
 }
 

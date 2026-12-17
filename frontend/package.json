@@ -1,8 +1,8 @@
 {
-  "name": "shanchi-agri-frontend",
+  "name": "shanwei-agri-frontend",
   "private": true,
   "version": "1.0.0",
-  "description": "基于 Vue 3 + Element Plus + ECharts 的山池地区特色农产品推广系统前端",
+  "description": "基于 Vue 3 + Element Plus + ECharts 的汕尾地区特色农产品推广系统前端",
   "type": "module",
   "scripts": {
     "dev": "vite",

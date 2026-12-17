@@ -1,7 +1,7 @@
 /**
  * 生成可供 Postman / Newman 直接运行的接口测试集合。
  * 运行：node scripts/gen-postman.mjs
- * 输出：docs/shanchi-agri.postman_collection.json
+ * 输出：docs/shanwei-agri.postman_collection.json
  */
 import fs from 'node:fs'
 import path from 'node:path'
@@ -61,11 +61,11 @@ const listTest = [
 
 const collection = {
   info: {
-    _postman_id: 'b7f0b4b0-shanchi-agri-api',
-    name: '山池优选 · 特色农产品推广系统 API 测试',
+    _postman_id: 'b7f0b4b0-shanwei-agri-api',
+    name: '汕尾优选 · 特色农产品推广系统 API 测试',
     description:
-      '基于 Spring Boot 的山池地区特色农产品推广系统接口测试集合。\n' +
-      '使用方式：导入 Postman 或运行 `newman run docs/shanchi-agri.postman_collection.json`。\n' +
+      '基于 Spring Boot 的汕尾地区特色农产品推广系统接口测试集合。\n' +
+      '使用方式：导入 Postman 或运行 `newman run docs/shanwei-agri.postman_collection.json`。\n' +
       '请先启动后端并导入 sql/schema.sql 与 sql/data.sql 演示数据；集合会自动完成登录、商品查询 JSON 格式断言、商家发布→管理员审核→用户端可见的数据一致性验证等。',
     schema: 'https://schema.getpostman.com/json/collection/v2.1.0/collection.json',
   },
@@ -152,12 +152,12 @@ const collection = {
             images: ['/assets/products/p01.svg'],
             price: 19.9,
             unit: '2斤装',
-            origin: '山池县云岭镇测试果园',
+            origin: '汕尾市赤石镇测试果园',
             stock: 66,
             description: '用于验证商家发布商品后用户端能否及时展示。',
             status: 'ON_SALE',
             trace: {
-              origin: '山池县云岭镇测试果园',
+              origin: '汕尾市赤石镇测试果园',
               environment: '测试用生长环境',
               fertilizer: '腐熟农家肥',
               irrigation: '山泉灌溉',
@@ -168,7 +168,7 @@ const collection = {
               images: [],
             },
           },
-          prerequest: ['const name = "山池测试脆柿" + Date.now().toString().slice(-6);', 'pm.collectionVariables.set("testProductName", name);'],
+          prerequest: ['const name = "汕尾测试脆柿" + Date.now().toString().slice(-6);', 'pm.collectionVariables.set("testProductName", name);'],
           tests: [
             'const j = pm.response.json();',
             'pm.test("发布成功且默认待审核", () => { pm.expect(j.code).to.eql(0); pm.expect(j.data.id).to.be.a("number"); pm.expect(j.data.auditStatus).to.eql("PENDING"); });',
@@ -217,7 +217,7 @@ const collection = {
             quantity: 1,
             contactName: '小池',
             contactPhone: '13900000005',
-            address: '山池县云岭镇溪头村 128 号',
+            address: '汕尾市赤石镇溪头村 128 号',
             remark: 'Postman 自动化测试采购意向',
           },
           tests: [
@@ -280,7 +280,7 @@ const collection = {
   ],
 }
 
-const out = path.join(root, 'docs', 'shanchi-agri.postman_collection.json')
+const out = path.join(root, 'docs', 'shanwei-agri.postman_collection.json')
 fs.mkdirSync(path.dirname(out), { recursive: true })
 fs.writeFileSync(out, JSON.stringify(collection, null, 2), 'utf8')
 console.log('Postman collection generated:', out)

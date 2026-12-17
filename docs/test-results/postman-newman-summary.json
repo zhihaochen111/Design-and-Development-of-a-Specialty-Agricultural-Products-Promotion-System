@@ -1,6 +1,6 @@
 {
   "tool": "Newman",
-  "collection": "docs/shanchi-agri.postman_collection.json",
+  "collection": "docs/shanwei-agri.postman_collection.json",
   "note": "原始报告含演示账号登录 Token，已脱敏；仅保留请求名称、路径与断言名称，不含任何 Token 或密码。",
   "stats": {
     "iterations": {
@@ -186,7 +186,7 @@
     {
       "item": "管理员审核通过该商品",
       "method": "PUT",
-      "path": "/api/admin/products/21/audit",
+      "path": "/api/admin/products/20/audit",
       "assertions": [
         "审核通过成功"
       ]
@@ -202,7 +202,7 @@
     {
       "item": "商家修改库存为 77",
       "method": "PUT",
-      "path": "/api/farmer/products/21/stock",
+      "path": "/api/farmer/products/20/stock",
       "assertions": [
         "库存修改成功"
       ]
@@ -210,7 +210,7 @@
     {
       "item": "用户端刷新看到最新库存",
       "method": "GET",
-      "path": "/api/products/21",
+      "path": "/api/products/20",
       "assertions": [
         "用户端库存为 77，数据一致"
       ]
@@ -218,7 +218,7 @@
     {
       "item": "清理：删除测试商品",
       "method": "DELETE",
-      "path": "/api/farmer/products/21",
+      "path": "/api/farmer/products/20",
       "assertions": [
         "删除成功"
       ]
@@ -226,7 +226,7 @@
     {
       "item": "删除后商品详情返回 404",
       "method": "GET",
-      "path": "/api/products/21",
+      "path": "/api/products/20",
       "assertions": [
         "商品已不可访问"
       ]
@@ -242,7 +242,7 @@
     {
       "item": "查询订单详情",
       "method": "GET",
-      "path": "/api/orders/25",
+      "path": "/api/orders/24",
       "assertions": [
         "订单详情可查询"
       ]
@@ -250,7 +250,7 @@
     {
       "item": "消费者取消采购意向",
       "method": "PUT",
-      "path": "/api/orders/25/cancel",
+      "path": "/api/orders/24/cancel",
       "assertions": [
         "取消成功"
       ]
@@ -258,7 +258,7 @@
     {
       "item": "取消后状态为 CANCELLED",
       "method": "GET",
-      "path": "/api/orders/25",
+      "path": "/api/orders/24",
       "assertions": [
         "订单状态为 CANCELLED"
       ]

@@ -16,7 +16,7 @@ async function load() {
   failed.value = false
   try {
     shop.value = await http.get(`/shops/${route.params.id}`)
-    document.title = `${shop.value.farmer.shopName} · 山池优选`
+    document.title = `${shop.value.farmer.shopName} · 汕尾优选`
   } catch (e) {
     failed.value = true
     shop.value = null
@@ -39,7 +39,7 @@ onMounted(load)
   <div v-loading="loading" class="shop-page page-wrap">
     <nav class="crumb">
       <router-link to="/">首页</router-link><span>/</span>
-      <router-link to="/products">山池好物</router-link><span>/</span>
+      <router-link to="/products">汕尾好物</router-link><span>/</span>
       <b>农户店铺</b>
     </nav>
 
@@ -57,7 +57,7 @@ onMounted(load)
             <div class="badge">✓ 已通过平台资质审核</div>
             <h1>{{ shop.farmer.shopName }}</h1>
             <p class="owner">主理人 · {{ shop.farmer.nickname }}</p>
-            <p class="desc">{{ shop.farmer.shopDesc || '山池地区用心种养的新农人。' }}</p>
+            <p class="desc">{{ shop.farmer.shopDesc || '汕尾地区用心种养的新农人。' }}</p>
           </div>
         </div>
         <div class="shop-stats">
@@ -113,7 +113,7 @@ onMounted(load)
 }
 
 .crumb a:hover {
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
 }
 
 .crumb b {
@@ -247,7 +247,7 @@ onMounted(load)
 
 .notice-top b {
   font-size: 14px;
-  color: var(--sc-green-800);
+  color: var(--sw-green-800);
 }
 
 .notice-top span {

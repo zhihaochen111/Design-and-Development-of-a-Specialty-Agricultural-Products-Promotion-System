@@ -1,8 +1,8 @@
-# 山池优选 · 山池地区特色农产品推广系统
+# 汕尾优选 · 汕尾地区特色农产品推广系统
 
-> 毕业设计题目：**基于 Spring Boot 的山池地区特色农产品推广系统设计与实现**
+> 毕业设计题目：**基于 Spring Boot 的汕尾地区特色农产品推广系统设计与实现**
 
-一个面向山池地区的特色农产品线上展示与推广平台：消费者可以逛好物、看溯源、提交采购意向、评价晒单；农户可以发布农产品、处理订单、回复留言与查看经营数据；管理员可以审核资质与内容、管理轮播图和资讯，并在数据大屏上查看平台运营情况。
+一个面向汕尾地区的特色农产品线上展示与推广平台：消费者可以逛好物、看溯源、提交采购意向、评价晒单；农户可以发布农产品、处理订单、回复留言与查看经营数据；管理员可以审核资质与内容、管理轮播图和资讯，并在数据大屏上查看平台运营情况。
 
 系统采用前后端分离架构，前端基于 Vue 3 实现了**响应式布局**，同一套代码同时适配**电脑浏览器**与**手机浏览器**（桌面端 + 移动端）。
 
@@ -78,9 +78,9 @@
 | 角色 | 用户名 | 密码 | 说明 |
 | --- | --- | --- | --- |
 | 平台管理员 | `admin` | `admin123` | 进入管理后台，拥有全部管理权限 |
-| 入驻农户 | `farmer1` | `123456` | 山池老农生态农场（陈大山） |
-| 入驻农户 | `farmer2` | `123456` | 云岭高山果园（林晓梅） |
-| 入驻农户 | `farmer3` | `123456` | 清溪水产合作社（周海生） |
+| 入驻农户 | `farmer1` | `123456` | 汕尾老农生态农场（陈大山） |
+| 入驻农户 | `farmer2` | `123456` | 赤石高山果园（林晓梅） |
+| 入驻农户 | `farmer3` | `123456` | 红草水产合作社（周海生） |
 | 消费者 | `user1` | `123456` | 小池，演示数据较多（订单、收藏、留言、评价等） |
 | 消费者 | `user2` | `123456` | 林小满 |
 | 待审核农户 | `nonghu_new` | `123456` | 王新农，入驻申请待管理员审核 |
@@ -99,24 +99,24 @@
 
 ### 2. 初始化数据库
 
-先创建数据库与表（`schema.sql` 会创建 `shanchi_agri` 数据库并重建所有表）：
+先创建数据库与表（`schema.sql` 会创建 `shanwei_agri` 数据库并重建所有表）：
 
 ```bash
 mysql -u root -p < sql/schema.sql
 ```
 
-为后端创建专用账号（默认配置使用 `shanchi / Shanchi@2026`）：
+为后端创建专用账号（默认配置使用 `shanwei / Shanwei@2026`）：
 
 ```sql
-CREATE USER IF NOT EXISTS 'shanchi'@'localhost' IDENTIFIED BY 'Shanchi@2026';
-GRANT ALL PRIVILEGES ON shanchi_agri.* TO 'shanchi'@'localhost';
+CREATE USER IF NOT EXISTS 'shanwei'@'localhost' IDENTIFIED BY 'Shanwei@2026';
+GRANT ALL PRIVILEGES ON shanwei_agri.* TO 'shanwei'@'localhost';
 FLUSH PRIVILEGES;
 ```
 
 再导入演示数据：
 
 ```bash
-mysql -u shanchi -p shanchi_agri < sql/data.sql
+mysql -u shanwei -p shanwei_agri < sql/data.sql
 ```
 
 也可以不创建专用账号，通过环境变量把数据库账号改成本机账号，例如：
@@ -129,8 +129,8 @@ $env:DB_USERNAME="root"; $env:DB_PASSWORD="你的root密码"
 
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `DB_HOST` / `DB_PORT` / `DB_NAME` | `localhost` / `3306` / `shanchi_agri` | 数据库地址与库名 |
-| `DB_USERNAME` / `DB_PASSWORD` | `shanchi` / `Shanchi@2026` | 数据库账号密码（生产环境请修改） |
+| `DB_HOST` / `DB_PORT` / `DB_NAME` | `localhost` / `3306` / `shanwei_agri` | 数据库地址与库名 |
+| `DB_USERNAME` / `DB_PASSWORD` | `shanwei` / `Shanwei@2026` | 数据库账号密码（生产环境请修改） |
 | `JWT_SECRET` | 内置演示密钥 | JWT 签名密钥（生产环境务必更换为 32 位以上随机串） |
 | `UPLOAD_DIR` | `./uploads` | 图片上传目录（相对于后端启动目录） |
 
@@ -141,7 +141,7 @@ cd backend
 mvn spring-boot:run
 # 或先打包再运行：
 mvn -DskipTests package
-java -jar target/shanchi-agri-backend.jar
+java -jar target/shanwei-agri-backend.jar
 ```
 
 后端默认运行在 `http://localhost:8080`。Swagger 接口文档：`http://localhost:8080/swagger-ui.html`。
@@ -169,10 +169,10 @@ npm run preview
 ## 六、项目结构
 
 ```text
-shanchi-agri/
+shanwei-agri/
 ├── backend/                         # Spring Boot 后端（Maven 项目）
 │   ├── pom.xml
-│   ├── src/main/java/com/shanchi/agri/
+│   ├── src/main/java/com/shanwei/agri/
 │   │   ├── AgriApplication.java
 │   │   ├── common/                  # Result、分页、异常、JWT、用户上下文、角色注解
 │   │   ├── config/                  # 拦截器、CORS、上传资源映射、MyBatis-Plus、Jackson
@@ -205,7 +205,7 @@ shanchi-agri/
 ├── docs/
 │   ├── API.md                       # 接口文档
 │   ├── TEST-REPORT.md               # 系统测试报告
-│   ├── shanchi-agri.postman_collection.json  # Postman / Newman 测试集合
+│   ├── shanwei-agri.postman_collection.json  # Postman / Newman 测试集合
 │   ├── test-results/                # 接口测试、Postman、E2E 的原始结果
 │   └── screenshots/                 # 电脑端 / 移动端页面截图与 E2E 过程截图
 └── README.md
@@ -257,7 +257,7 @@ erDiagram
 ## 八、接口与测试
 
 - 接口说明：[docs/API.md](docs/API.md)；在线调试：`http://localhost:8080/swagger-ui.html`。
-- Postman / Newman 测试集合：[docs/shanchi-agri.postman_collection.json](docs/shanchi-agri.postman_collection.json)。
+- Postman / Newman 测试集合：[docs/shanwei-agri.postman_collection.json](docs/shanwei-agri.postman_collection.json)。
 - 系统测试报告：[docs/TEST-REPORT.md](docs/TEST-REPORT.md)。
 
 测试结果摘要（2026-12-17 实测）：
@@ -277,7 +277,7 @@ node scripts/api-flow-test.mjs
 
 # 生成并运行 Postman 集合（任选其一）
 node scripts/gen-postman.mjs
-npx newman run docs/shanchi-agri.postman_collection.json
+npx newman run docs/shanwei-agri.postman_collection.json
 ```
 
 > 提示：接口流程测试会写入订单、评价、留言等测试数据（测试商品会自行删除）。测试完成后可重新执行 `sql/schema.sql` 与 `sql/data.sql` 恢复初始演示数据。
@@ -296,9 +296,9 @@ npx newman run docs/shanchi-agri.postman_collection.json
 
 - 本系统按毕业设计需求实现的是**采购意向**流程，不包含真实在线支付、真实物流对接与短信通知；订单金额为意向金额，由商家与消费者线下确认交易。
 - 图片上传采用本地文件目录存储（`backend/uploads`），适合单机部署；如需上线可替换为对象存储（OSS / MinIO）。
-- 演示数据中的山池县、云岭镇、清溪水库、农户、商品、资讯等均为毕业设计场景虚构内容，仅用于功能展示。
+- 系统演示数据中的农户、农场、商品、活动与资讯均为毕业设计场景示例，不代表真实主体；页面中的汕尾市、海丰县赤石镇、红草镇、公平水库等地名参考汕尾市实际行政区划。
 - 后续可扩展：订单物流跟踪、优惠券与促销、销量排行榜、消息推送、农产品分级与标签、更多数据大屏指标等。
 
 ---
 
-如果这个项目对你有帮助，欢迎在 GitHub 点一个 Star。祝毕业顺利、山池好物大卖！
+如果这个项目对你有帮助，欢迎在 GitHub 点一个 Star。祝毕业顺利、汕尾好物大卖！

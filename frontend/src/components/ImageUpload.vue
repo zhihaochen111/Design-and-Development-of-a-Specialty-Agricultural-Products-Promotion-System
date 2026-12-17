@@ -105,7 +105,7 @@ function handlePreview(file) {
 .upload-tip {
   margin-top: 4px;
   font-size: 12px;
-  color: var(--sc-muted);
+  color: var(--sw-muted);
   line-height: 1.5;
 }
 </style>

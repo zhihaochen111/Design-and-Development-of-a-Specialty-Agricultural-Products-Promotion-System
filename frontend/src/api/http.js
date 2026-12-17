@@ -7,7 +7,7 @@ const http = axios.create({
 })
 
 http.interceptors.request.use((config) => {
-  const token = localStorage.getItem('sc_token')
+  const token = localStorage.getItem('sw_token')
   if (token) {
     config.headers.Authorization = `Bearer ${token}`
   }
@@ -23,8 +23,8 @@ http.interceptors.response.use(
       }
       const message = body.message || '请求失败'
       if (body.code === 401) {
-        localStorage.removeItem('sc_token')
-        localStorage.removeItem('sc_user')
+        localStorage.removeItem('sw_token')
+        localStorage.removeItem('sw_user')
         if (!location.pathname.startsWith('/login')) {
           const back = encodeURIComponent(location.pathname + location.search)
           location.href = `/login?redirect=${back}`

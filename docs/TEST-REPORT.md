@@ -1,6 +1,6 @@
-# 山池优选 · 系统测试报告
+# 汕尾优选 · 系统测试报告
 
-**项目名称**：基于 Spring Boot 的山池地区特色农产品推广系统  
+**项目名称**：基于 Spring Boot 的汕尾地区特色农产品推广系统  
 **测试日期**：2026-12-17  
 **测试结论**：全部计划测试通过，无遗留阻塞性缺陷。
 
@@ -23,7 +23,7 @@
 | JDK | Eclipse Temurin 17.0.21.1 |
 | 构建工具 | Maven 3.9.9 |
 | 框架 | Spring Boot 3.3.5 / MyBatis-Plus 3.5.7 |
-| 数据库 | MySQL 8.0.44（127.0.0.1:3306，shanchi_agri） |
+| 数据库 | MySQL 8.0.44（127.0.0.1:3306，shanwei_agri） |
 | 前端 | Vue 3.5.47、Vite 6.4.6、Element Plus 2.14.9、ECharts 5.6.0 |
 | 浏览器（E2E） | Playwright Chromium Headless Shell 160.0.8195.19 |
 | 接口测试 | Node.js 24.13.0 原生 `fetch` 脚本；Newman 6.2.3 运行 Postman v2.1 集合 |
@@ -69,7 +69,7 @@
 
 ## 4. 测试方法与工具
 
-1. **Postman 接口测试集合**：`docs/shanchi-agri.postman_collection.json`，由 `scripts/gen-postman.mjs` 生成，可在 Postman 中导入，也可用 Newman 命令行运行。
+1. **Postman 接口测试集合**：`docs/shanwei-agri.postman_collection.json`，由 `scripts/gen-postman.mjs` 生成，可在 Postman 中导入，也可用 Newman 命令行运行。
 2. **Node.js 接口流程测试**：`scripts/api-flow-test.mjs`，使用 Node 18+ 原生 `fetch`，不依赖额外 npm 包；自动串联登录、发布、审核、下单、接单、完成、评价、审核、回复、留言、地址、反馈、公告、统计与内容管理等完整业务流程，共 100 项断言。
 3. **Playwright 界面 E2E 测试**：使用 Playwright 驱动 Chromium，模拟商家在表单中填写商品信息、上传封面图片并发布，管理员审核，消费者刷新页面查看商品；同时收集浏览器控制台错误与失败请求。
 4. **页面走查与截图**：使用 Playwright 以 1440×950（桌面）和 390×844（移动端）视口遍历 40+ 个路由，保存截图并收集控制台错误/警告。
@@ -149,7 +149,7 @@ Newman 运行统计：
 
 截图与文件：
 
-- 测试集合：`docs/shanchi-agri.postman_collection.json`
+- 测试集合：`docs/shanwei-agri.postman_collection.json`
 - 脱敏结果：`docs/test-results/postman-newman-summary.json`
 - CLI 输出：`docs/test-results/postman-newman-cli.txt`
 
@@ -157,10 +157,10 @@ Newman 运行统计：
 
 #### （1）接口层验证
 
-以演示数据中 `farmer1` 账号发布测试商品「山池测试脆柿」为例（完整断言见 `docs/test-results/api-flow-result.json` 第 3 节）：
+以演示数据中 `farmer1` 账号发布测试商品「汕尾测试脆柿」为例（完整断言见 `docs/test-results/api-flow-result.json` 第 3 节）：
 
 1. 商家调用 `POST /farmer/products` 发布商品（价格 19.9、库存 66、状态 `ON_SALE`，并填写溯源档案）→ 返回 `auditStatus = PENDING`；
-2. 用户端调用 `GET /products?keyword=山池测试脆柿...` → `total = 0`，直接访问详情返回 404 —— **未审核商品不会提前展示**；
+2. 用户端调用 `GET /products?keyword=汕尾测试脆柿...` → `total = 0`，直接访问详情返回 404 —— **未审核商品不会提前展示**；
 3. 管理员调用 `PUT /admin/products/{id}/audit`，`status = APPROVED`；
 4. 用户端再次查询 → `total = 1`，返回的商品 id、名称、价格 19.9、分类「水果」、封面图与商家发布一致，库存 66；
 5. 商家调用 `PUT /farmer/products/{id}/stock` 修改库存为 77 → 用户端刷新详情显示库存 77；
@@ -249,7 +249,7 @@ E2E 结果：**13 项检查全部通过，浏览器控制台错误 0 条**。
 ```bash
 # 1) 初始化数据库（root 有权限执行 schema.sql，再导入演示数据）
 mysql -u root -p < sql/schema.sql
-mysql -u shanchi -p shanchi_agri < sql/data.sql
+mysql -u shanwei -p shanwei_agri < sql/data.sql
 
 # 2) 启动后端（8080）
 cd backend && mvn spring-boot:run
@@ -263,7 +263,7 @@ node scripts/api-flow-test.mjs
 
 # 5) 生成并运行 Postman 集合
 node scripts/gen-postman.mjs
-npx newman run docs/shanchi-agri.postman_collection.json
+npx newman run docs/shanwei-agri.postman_collection.json
 ```
 
 > E2E 脚本使用 Playwright；本次运行结果与截图已保存于 `docs/test-results/ui-e2e-result.json` 与 `docs/screenshots/50-*.png` ~ `53-*.png`。

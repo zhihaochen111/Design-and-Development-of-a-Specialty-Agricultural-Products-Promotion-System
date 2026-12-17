@@ -63,23 +63,23 @@ function onCommand(command) {
     <header class="site-header">
       <div class="page-wrap header-inner">
         <router-link to="/" class="brand">
-          <img src="/favicon.svg" class="brand-logo" alt="山池优选" />
+          <img src="/favicon.svg" class="brand-logo" alt="汕尾优选" />
           <span class="brand-text">
-            <strong>山池优选</strong>
-            <small>SHANCHI SELECT</small>
+            <strong>汕尾优选</strong>
+            <small>SHANWEI SELECT</small>
           </span>
         </router-link>
 
         <nav class="header-nav desktop-only">
           <router-link to="/" exact-active-class="active">首页</router-link>
-          <router-link to="/products" active-class="active">山池好物</router-link>
+          <router-link to="/products" active-class="active">汕尾好物</router-link>
           <router-link to="/news" active-class="active">助农资讯</router-link>
         </nav>
 
         <div class="header-search">
           <el-input
             v-model="keyword"
-            placeholder="搜索山池好物：脐橙、水库鱼、新米…"
+            placeholder="搜索汕尾好物：脐橙、水库鱼、新米…"
             clearable
             @keyup.enter="doSearch"
           >
@@ -125,19 +125,19 @@ function onCommand(command) {
       <div class="page-wrap footer-inner">
         <div class="footer-brand">
           <div class="brand footer-logo">
-            <img src="/favicon.svg" class="brand-logo" alt="山池优选" />
+            <img src="/favicon.svg" class="brand-logo" alt="汕尾优选" />
             <span class="brand-text">
-              <strong>山池优选</strong>
-              <small>SHANCHI SELECT</small>
+              <strong>汕尾优选</strong>
+              <small>SHANWEI SELECT</small>
             </span>
           </div>
-          <p>汇聚山池地区特色农产品，让好物从田间直达餐桌。<br />每一份好物，都有迹可循。</p>
+          <p>汇聚汕尾地区特色农产品，让好物从田间直达餐桌。<br />每一份好物，都有迹可循。</p>
         </div>
         <div class="footer-col">
           <h4>逛一逛</h4>
           <router-link to="/products">全部好物</router-link>
           <router-link :to="{ path: '/products', query: { categoryId: 2 } }">当季水果</router-link>
-          <router-link :to="{ path: '/products', query: { categoryId: 1 } }">清溪水产</router-link>
+          <router-link :to="{ path: '/products', query: { categoryId: 1 } }">红草水产</router-link>
           <router-link to="/news">助农资讯</router-link>
         </div>
         <div class="footer-col">
@@ -151,12 +151,12 @@ function onCommand(command) {
           <h4>联系我们</h4>
           <span>服务热线：400-888-6688</span>
           <span>工作日 9:00 — 18:00</span>
-          <span>邮箱：service@shanchi.local</span>
-          <span>地址：山池县云岭镇电商产业园</span>
+          <span>邮箱：service@shanwei.local</span>
+          <span>地址：汕尾市赤石镇电商产业园</span>
         </div>
       </div>
       <div class="page-wrap footer-bottom">
-        <span>© 2026 山池优选 · 山池地区特色农产品推广平台</span>
+        <span>© 2026 汕尾优选 · 汕尾地区特色农产品推广平台</span>
         <span class="desktop-only">毕业设计作品 · Spring Boot + MySQL 8.0 + Vue 3</span>
       </div>
     </footer>
@@ -181,7 +181,7 @@ function onCommand(command) {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: var(--sc-bg);
+  background: var(--sw-bg);
 }
 
 .site-header {
@@ -223,7 +223,7 @@ function onCommand(command) {
   font-size: 21px;
   font-weight: 800;
   letter-spacing: 2px;
-  color: var(--sc-green-800);
+  color: var(--sw-green-800);
 }
 
 .brand-text small {
@@ -251,13 +251,13 @@ function onCommand(command) {
 }
 
 .header-nav a:hover {
-  color: var(--sc-green-700);
-  background: var(--sc-green-50);
+  color: var(--sw-green-700);
+  background: var(--sw-green-50);
 }
 
 .header-nav a.active {
-  color: var(--sc-green-700);
-  background: var(--sc-green-100);
+  color: var(--sw-green-700);
+  background: var(--sw-green-100);
 }
 
 .header-search {
@@ -274,7 +274,7 @@ function onCommand(command) {
 
 .header-search :deep(.el-input-group__append) {
   border-radius: 0 999px 999px 0;
-  background: var(--sc-green-700);
+  background: var(--sw-green-700);
   color: #fff;
   box-shadow: none;
   border: none;
@@ -300,13 +300,13 @@ function onCommand(command) {
 }
 
 .login-link:hover {
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
 }
 
 .register-btn {
   padding: 8px 18px;
   border-radius: 999px;
-  background: var(--sc-green-700);
+  background: var(--sw-green-700);
   color: #fff;
   font-weight: 700;
   font-size: 14px;
@@ -314,7 +314,7 @@ function onCommand(command) {
 }
 
 .register-btn:hover {
-  background: var(--sc-green-600);
+  background: var(--sw-green-600);
 }
 
 .user-chip {
@@ -324,7 +324,7 @@ function onCommand(command) {
   padding: 4px 10px 4px 4px;
   border-radius: 999px;
   background: #fff;
-  border: 1px solid var(--sc-border);
+  border: 1px solid var(--sw-border);
   cursor: pointer;
   color: #415448;
 }
@@ -352,7 +352,7 @@ function onCommand(command) {
 
 .site-footer {
   margin-top: 56px;
-  background: var(--sc-green-900);
+  background: var(--sw-green-900);
   color: rgba(255, 255, 255, 0.78);
 }
 
@@ -395,7 +395,7 @@ function onCommand(command) {
 }
 
 .footer-col a:hover {
-  color: var(--sc-gold);
+  color: var(--sw-gold);
 }
 
 .footer-col span {
@@ -531,7 +531,7 @@ function onCommand(command) {
     height: 100%;
   }
   .tab-item.active {
-    color: var(--sc-green-700);
+    color: var(--sw-green-700);
     font-weight: 700;
   }
 }

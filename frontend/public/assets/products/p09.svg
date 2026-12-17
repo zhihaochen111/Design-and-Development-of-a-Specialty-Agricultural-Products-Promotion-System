@@ -34,7 +34,7 @@
         <g fill="#fff" opacity=".4"><circle cx="-140" cy="-120" r="8"/><circle cx="150" cy="-30" r="7"/><circle cx="150" cy="150" r="6"/></g></g>
     <rect x="0" y="300" width="800" height="300" fill="url(#shade)"/>
     <rect x="48" y="44" rx="23" width="196" height="46" fill="#fff" opacity=".2"/>
-    <text x="146" y="75" text-anchor="middle" font-size="23" fill="#fff" letter-spacing="2">山池特产 · 助农</text>
-    <text x="52" y="508" font-size="74" font-weight="800" fill="#fff" letter-spacing="2">清溪银鱼干</text>
-    <text x="55" y="554" font-size="26" fill="#fff" opacity=".92" letter-spacing="3">SHANCHI · 原产地直发</text>
+    <text x="146" y="75" text-anchor="middle" font-size="23" fill="#fff" letter-spacing="2">汕尾特产 · 助农</text>
+    <text x="52" y="508" font-size="74" font-weight="800" fill="#fff" letter-spacing="2">红草银鱼干</text>
+    <text x="55" y="554" font-size="26" fill="#fff" opacity=".92" letter-spacing="3">SHANWEI · 原产地直发</text>
   </svg>

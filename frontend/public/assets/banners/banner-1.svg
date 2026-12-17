@@ -25,9 +25,9 @@
         <circle cx="46" cy="42" r="18" fill="#FFE5B4" opacity=".55"/>
         <circle cx="85" cy="-80" r="15" fill="#FFE5B4" opacity=".55"/>
         <g fill="#D97706" opacity=".45"><circle cx="-58" cy="72" r="4"/><circle cx="-30" cy="94" r="3"/><circle cx="158" cy="122" r="4"/><circle cx="115" cy="152" r="3"/></g></g>
-    <g transform="translate(92 62)"><rect width="330" height="48" rx="24" fill="#fff" opacity=".2"/><text x="165" y="32" text-anchor="middle" font-size="24" fill="#fff" letter-spacing="3">SHANCHI · 乡村振兴</text></g>
-    <text x="92" y="208" font-size="96" font-weight="800" fill="#fff" letter-spacing="4">山池好物</text><text x="92" y="314" font-size="96" font-weight="800" fill="#fff" letter-spacing="4">从田间到餐桌</text>
-    <text x="96" y="386" font-size="30" fill="#fff" opacity=".93" letter-spacing="1">甄选山池地区特色农产品，每一份都有源头可溯</text>
+    <g transform="translate(92 62)"><rect width="330" height="48" rx="24" fill="#fff" opacity=".2"/><text x="165" y="32" text-anchor="middle" font-size="24" fill="#fff" letter-spacing="3">SHANWEI · 乡村振兴</text></g>
+    <text x="92" y="208" font-size="96" font-weight="800" fill="#fff" letter-spacing="4">汕尾好物</text><text x="92" y="314" font-size="96" font-weight="800" fill="#fff" letter-spacing="4">从田间到餐桌</text>
+    <text x="96" y="386" font-size="30" fill="#fff" opacity=".93" letter-spacing="1">甄选汕尾地区特色农产品，每一份都有源头可溯</text>
     <g transform="translate(96 426)"><rect width="262" height="64" rx="32" fill="#fff"/><text x="131" y="42" text-anchor="middle" font-size="27" font-weight="700" fill="#1F5E3F" letter-spacing="2">探索好物 →</text></g>
-    <text x="1524" y="536" text-anchor="end" font-size="20" fill="#fff" opacity=".66" letter-spacing="4">SHANCHI AGRICULTURE</text>
+    <text x="1524" y="536" text-anchor="end" font-size="20" fill="#fff" opacity=".66" letter-spacing="4">SHANWEI AGRICULTURE</text>
   </svg>

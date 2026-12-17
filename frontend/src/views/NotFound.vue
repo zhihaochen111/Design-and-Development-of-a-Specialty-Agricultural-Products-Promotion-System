@@ -7,7 +7,7 @@
       <p>您访问的页面不存在，可能已经下架或被移到了别处。</p>
       <div class="actions">
         <el-button type="primary" round size="large" @click="$router.push('/')">返回首页</el-button>
-        <el-button round size="large" @click="$router.push('/products')">去逛山池好物</el-button>
+        <el-button round size="large" @click="$router.push('/products')">去逛汕尾好物</el-button>
       </div>
     </div>
   </div>
@@ -31,7 +31,7 @@
 .code {
   font-size: 92px;
   font-weight: 800;
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
   letter-spacing: 6px;
   line-height: 1.1;
 }
@@ -45,7 +45,7 @@ h1 {
 
 p {
   margin: 8px 0 24px;
-  color: var(--sc-muted);
+  color: var(--sw-muted);
 }
 
 .actions {

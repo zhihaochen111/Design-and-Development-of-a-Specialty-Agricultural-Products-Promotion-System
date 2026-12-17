@@ -241,14 +241,14 @@ function productCover(id, name, kind, c1, c2) {
     <g transform="translate(552 268) scale(1.22)">${motif(kind)}</g>
     <rect x="0" y="300" width="800" height="300" fill="url(#shade)"/>
     <rect x="48" y="44" rx="23" width="196" height="46" fill="#fff" opacity=".2"/>
-    <text x="146" y="75" text-anchor="middle" font-size="23" fill="#fff" letter-spacing="2">山池特产 · 助农</text>
+    <text x="146" y="75" text-anchor="middle" font-size="23" fill="#fff" letter-spacing="2">汕尾特产 · 助农</text>
     <text x="52" y="508" font-size="${fontSize}" font-weight="800" fill="#fff" letter-spacing="2">${esc(name)}</text>
-    <text x="55" y="554" font-size="26" fill="#fff" opacity=".92" letter-spacing="3">SHANCHI · 原产地直发</text>
+    <text x="55" y="554" font-size="26" fill="#fff" opacity=".92" letter-spacing="3">SHANWEI · 原产地直发</text>
   `);
 }
 
 /* ============================ 通用主视觉（资讯/溯源/详情/评价） ============================ */
-function feature({ w = 800, h = 450, title, label, kind, c1, c2, kicker = 'SHANCHI' }) {
+function feature({ w = 800, h = 450, title, label, kind, c1, c2, kicker = 'SHANWEI' }) {
   const fsTitle = [...title].length > 7 ? Math.round(h * 0.12) : Math.round(h * 0.15);
   return svgDoc(w, h, `
     <defs>
@@ -291,7 +291,7 @@ function banner({ id, lines, subtitle, kind, c1, c2, kicker, cta, extraKind }) {
     ${lineEls}
     <text x="96" y="${208 + lines.length * 106 - 34}" font-size="30" fill="#fff" opacity=".93" letter-spacing="1">${esc(subtitle)}</text>
     <g transform="translate(96 ${208 + lines.length * 106 + 6})"><rect width="262" height="64" rx="32" fill="#fff"/><text x="131" y="42" text-anchor="middle" font-size="27" font-weight="700" fill="${c2}" letter-spacing="2">${esc(cta)}</text></g>
-    <text x="1524" y="536" text-anchor="end" font-size="20" fill="#fff" opacity=".66" letter-spacing="4">SHANCHI AGRICULTURE</text>
+    <text x="1524" y="536" text-anchor="end" font-size="20" fill="#fff" opacity=".66" letter-spacing="4">SHANWEI AGRICULTURE</text>
   `);
 }
 
@@ -318,17 +318,17 @@ function shopLogo(char, c1, c2) {
 
 /* ============================ 生成：产品封面 ============================ */
 const products = [
-  [1, '山池脐橙', 'orange', '#FFB347', '#E9621A'],
-  [2, '云岭红心猕猴桃', 'kiwi', '#A7D06E', '#4A943F'],
+  [1, '汕尾脐橙', 'orange', '#FFB347', '#E9621A'],
+  [2, '赤石红心猕猴桃', 'kiwi', '#A7D06E', '#4A943F'],
   [3, '高山脆李', 'plum', '#B3CC6E', '#4F7D3A'],
-  [4, '山池草莓', 'strawberry', '#FF9AA8', '#D63A54'],
+  [4, '汕尾草莓', 'strawberry', '#FF9AA8', '#D63A54'],
   [5, '生态沃柑', 'orange', '#FFD166', '#EC8B16'],
-  [6, '清溪水库大鱼', 'fish', '#58BFD0', '#0E6C86'],
+  [6, '公平水库大鱼', 'fish', '#58BFD0', '#0E6C86'],
   [7, '稻花鲤鱼', 'fish', '#69C6A8', '#16705E'],
-  [8, '山池生态小龙虾', 'shrimp', '#FF9B6E', '#C9422E'],
-  [9, '清溪银鱼干', 'silverfish', '#7FC8E0', '#2A6D92'],
+  [8, '汕尾生态小龙虾', 'shrimp', '#FF9B6E', '#C9422E'],
+  [9, '红草银鱼干', 'silverfish', '#7FC8E0', '#2A6D92'],
   [10, '水库大头鱼头', 'fish', '#5CB3CB', '#185E7A'],
-  [11, '山池生态香米', 'rice', '#D9A441', '#7C521F'],
+  [11, '汕尾生态香米', 'rice', '#D9A441', '#7C521F'],
   [12, '高山云雾绿茶', 'tea', '#7BC47F', '#1F6B48'],
   [13, '老农土蜂蜜', 'honey', '#FFC24B', '#B36B0B'],
   [14, '椴木干香菇', 'mushroom', '#BFA07A', '#6B4E31'],
@@ -343,13 +343,13 @@ for (const [id, name, kind, c1, c2] of products) {
 
 /* ============================ 生成：轮播图 ============================ */
 write('banners/banner-1.svg', banner({
-  id: 1, lines: ['山池好物', '从田间到餐桌'], subtitle: '甄选山池地区特色农产品，每一份都有源头可溯', kind: 'basket', c1: '#3E8E5E', c2: '#1F5E3F', kicker: 'SHANCHI · 乡村振兴', cta: '探索好物 →', extraKind: 'orange',
+  id: 1, lines: ['汕尾好物', '从田间到餐桌'], subtitle: '甄选汕尾地区特色农产品，每一份都有源头可溯', kind: 'basket', c1: '#3E8E5E', c2: '#1F5E3F', kicker: 'SHANWEI · 乡村振兴', cta: '探索好物 →', extraKind: 'orange',
 }));
 write('banners/banner-2.svg', banner({
-  id: 2, lines: ['云岭脐橙', '甜到心里'], subtitle: '北纬 26° 的阳光，现摘现发，甜度 14°+', kind: 'orange', c1: '#FFA63D', c2: '#D95414', kicker: '当季上新 · 现摘现发', cta: '立即选购 →',
+  id: 2, lines: ['赤石脐橙', '甜到心里'], subtitle: '北纬 22.8° 的阳光，现摘现发，甜度 14°+', kind: 'orange', c1: '#FFA63D', c2: '#D95414', kicker: '当季上新 · 现摘现发', cta: '立即选购 →',
 }));
 write('banners/banner-3.svg', banner({
-  id: 3, lines: ['清溪开渔', '鲜味直达'], subtitle: '活水慢养，现捕现发，把山池的鲜送到家', kind: 'fish', c1: '#45B3C5', c2: '#0B5F7B', kicker: '清溪水库 · 生态养殖', cta: '去尝鲜 →', extraKind: 'shrimp',
+  id: 3, lines: ['红草开渔', '鲜味直达'], subtitle: '活水慢养，现捕现发，把汕尾的鲜送到家', kind: 'fish', c1: '#45B3C5', c2: '#0B5F7B', kicker: '公平水库 · 生态养殖', cta: '去尝鲜 →', extraKind: 'shrimp',
 }));
 
 /* ============================ 生成：资讯配图 ============================ */
@@ -362,22 +362,22 @@ const news = [
   [6, '稻花鱼生态种养', '农业科普', 'rice', '#D9A441', '#6B4A1F'],
 ];
 for (const [id, title, label, kind, c1, c2] of news) {
-  write(`news/news-${id}.svg`, feature({ w: 800, h: 450, title, label, kind, c1, c2, kicker: 'SHANCHI · 资讯' }));
+  write(`news/news-${id}.svg`, feature({ w: 800, h: 450, title, label, kind, c1, c2, kicker: 'SHANWEI · 资讯' }));
 }
 
 /* ============================ 生成：溯源与详情配图 ============================ */
 write('trace/trace-orchard.svg', feature({ title: '果园实拍 · 自然成熟', label: '溯源档案', kind: 'orange', c1: '#FFB347', c2: '#D75B16', kicker: 'ORCHARD · 田间到餐桌' }));
-write('trace/trace-water.svg', feature({ title: '活水养殖 · 水质监测', label: '溯源档案', kind: 'fish', c1: '#58BFD0', c2: '#0E6C86', kicker: 'WATER · 清溪水库' }));
+write('trace/trace-water.svg', feature({ title: '活水养殖 · 水质监测', label: '溯源档案', kind: 'fish', c1: '#58BFD0', c2: '#0E6C86', kicker: 'WATER · 公平水库' }));
 write('trace/trace-field.svg', feature({ title: '梯田农事 · 全程记录', label: '溯源档案', kind: 'rice', c1: '#D9A441', c2: '#6B4A1F', kicker: 'FIELD · 生态种养' }));
 write('trace/trace-tea.svg', feature({ title: '高山云雾 · 明前嫩芽', label: '溯源档案', kind: 'tea', c1: '#7BC47F', c2: '#1F6B48', kicker: 'TEA · 手工炒制' }));
 write('trace/trace-honey.svg', feature({ title: '深山蜜源 · 自然成熟', label: '溯源档案', kind: 'honey', c1: '#FFC24B', c2: '#A8620A', kicker: 'HONEY · 一年两取' }));
 write('trace/trace-test.svg', feature({ title: '质量检测 · 农残快检', label: '溯源档案', kind: 'cert', c1: '#6FC48A', c2: '#1F6B48', kicker: 'QUALITY · 批批检测' }));
 
-write('products/detail-fruit.svg', feature({ title: '清晨现摘 · 果园直发', label: '山池好物', kind: 'orange', c1: '#FFB347', c2: '#D75B16', kicker: 'FRESH FRUIT · 鲜果' }));
-write('products/detail-water.svg', feature({ title: '活水现捕 · 冰鲜直达', label: '山池好物', kind: 'fish', c1: '#58BFD0', c2: '#0E6C86', kicker: 'FRESH WATER · 水产' }));
-write('products/detail-tea.svg', feature({ title: '明前嫩芽 · 手工炒制', label: '山池好物', kind: 'tea', c1: '#7BC47F', c2: '#1F6B48', kicker: 'MOUNTAIN TEA · 好茶' }));
-write('products/detail-field.svg', feature({ title: '梯田农事 · 生态种养', label: '山池好物', kind: 'rice', c1: '#D9A441', c2: '#6B4A1F', kicker: 'ECO FARMING · 农事' }));
-write('products/detail-farm.svg', feature({ title: '农家手作 · 古法慢酿', label: '山池好物', kind: 'honey', c1: '#FFC24B', c2: '#A8620A', kicker: 'HANDMADE · 手作' }));
+write('products/detail-fruit.svg', feature({ title: '清晨现摘 · 果园直发', label: '汕尾好物', kind: 'orange', c1: '#FFB347', c2: '#D75B16', kicker: 'FRESH FRUIT · 鲜果' }));
+write('products/detail-water.svg', feature({ title: '活水现捕 · 冰鲜直达', label: '汕尾好物', kind: 'fish', c1: '#58BFD0', c2: '#0E6C86', kicker: 'FRESH WATER · 水产' }));
+write('products/detail-tea.svg', feature({ title: '明前嫩芽 · 手工炒制', label: '汕尾好物', kind: 'tea', c1: '#7BC47F', c2: '#1F6B48', kicker: 'MOUNTAIN TEA · 好茶' }));
+write('products/detail-field.svg', feature({ title: '梯田农事 · 生态种养', label: '汕尾好物', kind: 'rice', c1: '#D9A441', c2: '#6B4A1F', kicker: 'ECO FARMING · 农事' }));
+write('products/detail-farm.svg', feature({ title: '农家手作 · 古法慢酿', label: '汕尾好物', kind: 'honey', c1: '#FFC24B', c2: '#A8620A', kicker: 'HANDMADE · 手作' }));
 
 /* ============================ 生成：评价配图 ============================ */
 write('reviews/review-1.svg', feature({ w: 640, h: 420, title: '橙香满屋', label: '买家实拍', kind: 'orange', c1: '#FFB347', c2: '#D75B16', kicker: 'REAL SHOT' }));

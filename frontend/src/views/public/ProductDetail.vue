@@ -52,7 +52,7 @@ async function load() {
     detail.value = await http.get(`/products/${route.params.id}`)
     galleryIndex.value = 0
     activeTab.value = 'intro'
-    document.title = `${detail.value.name} · 山池优选`
+    document.title = `${detail.value.name} · 汕尾优选`
     await loadReviews(true)
   } catch (e) {
     detail.value = null
@@ -226,12 +226,12 @@ onMounted(load)
   <div v-loading="loading" class="detail-page page-wrap">
     <nav class="crumb">
       <router-link to="/">首页</router-link><span>/</span>
-      <router-link to="/products">山池好物</router-link><span>/</span>
+      <router-link to="/products">汕尾好物</router-link><span>/</span>
       <b>{{ detail?.name || '商品详情' }}</b>
     </nav>
 
     <div v-if="loadError" class="card error-wrap">
-      <EmptyBox icon="🍂" text="没有找到这件山池好物，可能已下架或不存在" action-text="返回好物列表" @action="router.push('/products')" />
+      <EmptyBox icon="🍂" text="没有找到这件汕尾好物，可能已下架或不存在" action-text="返回好物列表" @action="router.push('/products')" />
     </div>
 
     <template v-else-if="detail">
@@ -257,8 +257,8 @@ onMounted(load)
 
         <div class="info">
           <div class="tags">
-            <span class="tag cat">{{ detail.categoryName || '山池好物' }}</span>
-            <span class="tag origin">山池直发</span>
+            <span class="tag cat">{{ detail.categoryName || '汕尾好物' }}</span>
+            <span class="tag origin">汕尾直发</span>
             <span class="tag trace">全程可溯</span>
           </div>
           <h1>{{ detail.name }}</h1>
@@ -281,8 +281,8 @@ onMounted(load)
           </div>
 
           <div class="meta-list">
-            <div><span>产地</span><b>{{ detail.origin || '山池县' }}</b></div>
-            <div><span>发货</span><b>山池县产地直发 · 接单后 48 小时内发出</b></div>
+            <div><span>产地</span><b>{{ detail.origin || '汕尾市' }}</b></div>
+            <div><span>发货</span><b>汕尾市产地直发 · 接单后 48 小时内发出</b></div>
             <div><span>保障</span><b>农户直供 · 溯源可查 · 售后无忧</b></div>
           </div>
 
@@ -327,7 +327,7 @@ onMounted(load)
           </div>
 
           <section id="intro" class="panel content-panel">
-            <h2 class="block-title">山池好物 · 图文详情</h2>
+            <h2 class="block-title">汕尾好物 · 图文详情</h2>
             <p v-for="(p, i) in paragraphs" :key="i" class="paragraph">{{ p }}</p>
             <div v-if="gallery.length > 1" class="detail-gallery">
               <img
@@ -424,7 +424,7 @@ onMounted(load)
             />
             <h3>{{ detail.shopName || detail.farmer?.nickname }}</h3>
             <p class="shop-owner">主理人 · {{ detail.farmer?.nickname || detail.farmerName }}</p>
-            <p class="shop-desc">{{ detail.farmer?.shopDesc || '山池地区用心种养的新农人。' }}</p>
+            <p class="shop-desc">{{ detail.farmer?.shopDesc || '汕尾地区用心种养的新农人。' }}</p>
             <el-button type="primary" round class="shop-btn" @click="router.push(`/shops/${detail.farmerId}`)">
               进入店铺 <el-icon><ArrowRight /></el-icon>
             </el-button>
@@ -543,7 +543,7 @@ onMounted(load)
 }
 
 .crumb a:hover {
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
 }
 
 .crumb b {
@@ -609,7 +609,7 @@ onMounted(load)
 }
 
 .thumb.active {
-  border-color: var(--sc-green-700);
+  border-color: var(--sw-green-700);
 }
 
 .thumb img {
@@ -639,8 +639,8 @@ onMounted(load)
 }
 
 .tag.cat {
-  background: var(--sc-green-100);
-  color: var(--sc-green-800);
+  background: var(--sw-green-100);
+  color: var(--sw-green-800);
 }
 
 .tag.origin {
@@ -662,7 +662,7 @@ onMounted(load)
 
 .subtitle {
   margin-top: 6px;
-  color: var(--sc-muted);
+  color: var(--sw-muted);
   font-size: 15px;
   line-height: 1.7;
 }
@@ -680,7 +680,7 @@ onMounted(load)
 }
 
 .price-big {
-  color: var(--sc-orange);
+  color: var(--sw-orange);
   font-size: 36px;
   font-weight: 800;
   line-height: 1;
@@ -715,7 +715,7 @@ onMounted(load)
 }
 
 .stock-pill.low {
-  color: var(--sc-orange);
+  color: var(--sw-orange);
 }
 
 .stat-row {
@@ -775,7 +775,7 @@ onMounted(load)
   gap: 2px;
   border: none;
   background: none;
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
   font-size: 13px;
   cursor: pointer;
   padding: 0;
@@ -827,9 +827,9 @@ onMounted(load)
 
 .icon-action:hover,
 .icon-action.on {
-  border-color: var(--sc-green-600);
-  color: var(--sc-green-700);
-  background: var(--sc-green-50);
+  border-color: var(--sw-green-600);
+  color: var(--sw-green-700);
+  background: var(--sw-green-50);
 }
 
 .promise-row {
@@ -878,11 +878,11 @@ onMounted(load)
 }
 
 .tabs-bar button:hover {
-  background: var(--sc-green-50);
+  background: var(--sw-green-50);
 }
 
 .tabs-bar button.active {
-  background: var(--sc-green-700);
+  background: var(--sw-green-700);
   color: #fff;
 }
 
@@ -965,8 +965,8 @@ onMounted(load)
   flex-shrink: 0;
   padding: 5px 14px;
   border-radius: 999px;
-  background: var(--sc-green-100);
-  color: var(--sc-green-800);
+  background: var(--sw-green-100);
+  color: var(--sw-green-800);
   font-size: 12px;
   font-weight: 700;
 }
@@ -1029,7 +1029,7 @@ onMounted(load)
 }
 
 .avg-box b {
-  color: var(--sc-orange);
+  color: var(--sw-orange);
   font-size: 32px;
   font-weight: 800;
 }
@@ -1115,7 +1115,7 @@ onMounted(load)
 }
 
 .merchant-reply b {
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
   font-size: 12px;
 }
 
@@ -1156,13 +1156,13 @@ onMounted(load)
 .shop-owner {
   margin-top: 3px;
   font-size: 12px;
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
 }
 
 .shop-desc {
   margin: 10px 0 14px;
   font-size: 13px;
-  color: var(--sc-muted);
+  color: var(--sw-muted);
   line-height: 1.7;
 }
 
@@ -1267,7 +1267,7 @@ onMounted(load)
 .order-product p,
 .message-product p {
   font-size: 12px;
-  color: var(--sc-muted);
+  color: var(--sw-muted);
   margin-top: 2px;
 }
 
@@ -1280,7 +1280,7 @@ onMounted(load)
 .order-total {
   font-size: 22px;
   font-weight: 800;
-  color: var(--sc-orange);
+  color: var(--sw-orange);
   line-height: 32px;
 }
 

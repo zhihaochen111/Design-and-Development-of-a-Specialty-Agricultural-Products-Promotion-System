@@ -156,7 +156,7 @@ onMounted(init)
         <el-icon><ArrowLeft /></el-icon> 返回商品管理
       </button>
       <h1>{{ isEdit ? '编辑农产品' : '发布农产品' }}</h1>
-      <p>把山池的好物介绍清楚，配上好看的图片与详实的溯源信息，更容易获得消费者的信任。</p>
+      <p>把汕尾的好物介绍清楚，配上好看的图片与详实的溯源信息，更容易获得消费者的信任。</p>
     </div>
 
     <div class="form-layout">
@@ -170,10 +170,10 @@ onMounted(init)
               </el-select>
             </el-form-item>
             <el-form-item label="商品名称" prop="name">
-              <el-input v-model="form.name" maxlength="60" show-word-limit placeholder="例如：山池脐橙" />
+              <el-input v-model="form.name" maxlength="60" show-word-limit placeholder="例如：汕尾脐橙" />
             </el-form-item>
             <el-form-item label="卖点副标题" class="span-2">
-              <el-input v-model="form.subtitle" maxlength="80" show-word-limit placeholder="一句话说清楚它为什么好吃，例如：北纬 26° 的阳光，皮薄多汁" />
+              <el-input v-model="form.subtitle" maxlength="80" show-word-limit placeholder="一句话说清楚它为什么好吃，例如：北纬 22.8° 的阳光，皮薄多汁" />
             </el-form-item>
             <el-form-item label="售价（元）" prop="price">
               <el-input-number v-model="form.price" :min="0.01" :max="999999" :precision="2" :step="1" controls-position="right" style="width: 100%" />
@@ -188,7 +188,7 @@ onMounted(init)
               <el-input-number v-model="form.stock" :min="0" :max="999999" controls-position="right" style="width: 100%" />
             </el-form-item>
             <el-form-item label="产地" class="span-2">
-              <el-input v-model="form.origin" maxlength="80" placeholder="例如：山池县云岭镇脐橙基地" />
+              <el-input v-model="form.origin" maxlength="80" placeholder="例如：汕尾市赤石镇脐橙基地" />
             </el-form-item>
             <el-form-item label="上架状态" class="span-2">
               <el-radio-group v-model="form.status">
@@ -227,7 +227,7 @@ onMounted(init)
           </div>
           <div class="form-grid">
             <el-form-item label="溯源产地">
-              <el-input v-model="form.trace.origin" maxlength="100" placeholder="例如：山池县云岭镇脐橙基地（海拔 620 米）" />
+              <el-input v-model="form.trace.origin" maxlength="100" placeholder="例如：汕尾市赤石镇脐橙基地（海拔 620 米）" />
             </el-form-item>
             <el-form-item label="采收 / 上市时间">
               <el-input v-model="form.trace.harvestTime" maxlength="50" placeholder="例如：11 月中旬—次年 1 月，现摘现发" />
@@ -312,7 +312,7 @@ onMounted(init)
 }
 
 .back-btn:hover {
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
 }
 
 .form-head h1 {
@@ -393,7 +393,7 @@ onMounted(init)
   padding: 3px 10px;
   border-radius: 999px;
   background: #edf7f0;
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
   font-size: 11px;
   font-weight: 700;
 }

@@ -82,7 +82,7 @@ async function submit() {
       ElMessage.success('入驻申请已提交，请等待平台管理员审核')
       router.replace('/me/apply')
     } else {
-      ElMessage.success('注册成功，欢迎加入山池优选')
+      ElMessage.success('注册成功，欢迎加入汕尾优选')
       router.replace('/')
     }
   } finally {
@@ -96,17 +96,17 @@ async function submit() {
     <div class="register-bg"></div>
     <header class="register-top">
       <router-link to="/" class="brand">
-        <img src="/favicon.svg" alt="山池优选" />
-        <span><b>山池优选</b><small>SHANCHI SELECT</small></span>
+        <img src="/favicon.svg" alt="汕尾优选" />
+        <span><b>汕尾优选</b><small>SHANWEI SELECT</small></span>
       </router-link>
       <span class="top-tip">已有账号？<router-link to="/login">立即登录</router-link></span>
     </header>
 
     <main class="register-main">
       <div class="register-intro">
-        <span class="kicker">JOIN SHANCHI</span>
-        <h1>加入山池优选</h1>
-        <p>成为消费者，逛遍山池的好物；或申请入驻，把自家种养的好东西分享给更多人。</p>
+        <span class="kicker">JOIN SHANWEI</span>
+        <h1>加入汕尾优选</h1>
+        <p>成为消费者，逛遍汕尾的好物；或申请入驻，把自家种养的好东西分享给更多人。</p>
       </div>
 
       <div class="register-card">
@@ -147,7 +147,7 @@ async function submit() {
           <template v-if="isFarmer">
             <div class="divider-title"><span>入驻申请信息</span></div>
             <el-form-item label="店铺名称" prop="shopName">
-              <el-input v-model="form.shopName" size="large" placeholder="例如：山池新农人家庭农场" />
+              <el-input v-model="form.shopName" size="large" placeholder="例如：汕尾新农人家庭农场" />
             </el-form-item>
             <el-form-item label="入驻申请理由" prop="applyReason">
               <el-input
@@ -340,7 +340,7 @@ async function submit() {
 .role-switch button.active {
   background: #fff;
   box-shadow: 0 5px 14px rgba(31, 81, 55, 0.1);
-  color: var(--sc-green-800);
+  color: var(--sw-green-800);
 }
 
 .farmer-note {
@@ -378,7 +378,7 @@ async function submit() {
   margin: 2px 0 16px;
   font-size: 13px;
   font-weight: 700;
-  color: var(--sc-green-800);
+  color: var(--sw-green-800);
 }
 
 .divider-title::before,
@@ -414,7 +414,7 @@ async function submit() {
 }
 
 .login-link a {
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
   font-weight: 700;
 }
 

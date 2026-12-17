@@ -1,4 +1,4 @@
-# 山池优选 · 接口文档
+# 汕尾优选 · 接口文档
 
 ## 1. 基本约定
 
@@ -91,7 +91,7 @@
     "role": "FARMER",
     "status": 1,
     "farmStatus": "APPROVED",
-    "shopName": "山池老农生态农场"
+    "shopName": "汕尾老农生态农场"
   }
 }
 ```
@@ -138,8 +138,8 @@
         "id": 1,
         "farmerId": 3,
         "categoryId": 2,
-        "name": "山池脐橙",
-        "subtitle": "北纬 26° 的阳光，皮薄多汁，酸甜刚刚好",
+        "name": "汕尾脐橙",
+        "subtitle": "北纬 22.8° 的阳光，皮薄多汁，酸甜刚刚好",
         "cover": "/assets/products/p01.svg",
         "images": [
           "/assets/products/p01.svg",
@@ -149,7 +149,7 @@
         "price": 39.90,
         "originalPrice": "49.90",
         "unit": "5斤装",
-        "origin": "山池县云岭镇脐橙基地",
+        "origin": "汕尾市赤石镇脐橙基地",
         "stock": 320,
         "sales": 286,
         "views": 1860,
@@ -158,12 +158,12 @@
         "status": "ON_SALE",
         "auditStatus": "APPROVED",
         "auditRemark": "审核通过",
-        "description": "云岭镇昼夜温差大……",
+        "description": "赤石镇昼夜温差大……",
         "createdAt": "2026-11-07 16:14:15",
         "updatedAt": "2026-11-09 16:14:15",
         "categoryName": "水果",
         "farmerName": "林晓梅",
-        "shopName": "云岭高山果园",
+        "shopName": "赤石高山果园",
         "shopLogo": "/assets/shops/shop-2.svg"
       }
     ],
@@ -205,18 +205,18 @@
 ```json
 {
   "id": 1,
-  "name": "山池脐橙",
+  "name": "汕尾脐橙",
   "categoryName": "水果",
   "farmer": {
     "id": 3,
     "nickname": "林晓梅",
-    "shopName": "云岭高山果园",
-    "shopDesc": "海拔 800 米的云岭果园……",
+    "shopName": "赤石高山果园",
+    "shopDesc": "海拔 800 米的赤石果园……",
     "shopLogo": "/assets/shops/shop-2.svg"
   },
   "trace": {
     "productId": 1,
-    "origin": "山池县云岭镇脐橙基地（海拔 620 米）",
+    "origin": "汕尾市赤石镇脐橙基地（海拔 620 米）",
     "environment": "红壤丘陵，年均日照 1800 小时……",
     "fertilizer": "每年春季、秋季各施一次腐熟羊粪有机肥与菜籽饼……",
     "irrigation": "山泉引水 + 滴灌……",
@@ -254,7 +254,7 @@
   "quantity": 2,
   "contactName": "小池",
   "contactPhone": "13900000005",
-  "address": "山池县云岭镇溪头村 128 号",
+  "address": "汕尾市赤石镇溪头村 128 号",
   "remark": "周末送达即可"
 }
 ```
@@ -273,13 +273,13 @@
   "totalAmount": 65.60,
   "contactName": "小池",
   "contactPhone": "13900000005",
-  "address": "山池县云岭镇溪头村 128 号",
+  "address": "汕尾市赤石镇溪头村 128 号",
   "status": "PENDING",
   "createdAt": "2026-12-17 16:12:34",
   "productName": "生态沃柑",
   "productCover": "/assets/products/p05.svg",
   "unit": "5斤装",
-  "shopName": "云岭高山果园",
+  "shopName": "赤石高山果园",
   "farmerName": "林晓梅",
   "farmerPhone": "13800000003",
   "reviewId": null,
@@ -352,19 +352,19 @@
 ```json
 {
   "categoryId": 2,
-  "name": "山池脆柿",
+  "name": "汕尾脆柿",
   "subtitle": "高山种植，脆甜可口",
   "cover": "/uploads/202612/xxxx.svg",
   "images": ["/uploads/202612/xxxx.svg", "/assets/products/detail-fruit.svg"],
   "price": 19.9,
   "originalPrice": "25.90",
   "unit": "2斤装",
-  "origin": "山池县云岭镇",
+  "origin": "汕尾市赤石镇",
   "stock": 66,
   "description": "图文详情，可换行分段。",
   "status": "ON_SALE",
   "trace": {
-    "origin": "山池县云岭镇测试果园",
+    "origin": "汕尾市赤石镇测试果园",
     "environment": "红壤丘陵，山泉灌溉",
     "fertilizer": "腐熟羊粪有机肥，每年 2 次",
     "irrigation": "山泉水灌溉",
@@ -435,7 +435,7 @@
 
 仓库提供可直接导入 Postman 或使用 Newman 运行的测试集合：
 
-`docs/shanchi-agri.postman_collection.json`
+`docs/shanwei-agri.postman_collection.json`
 
 集合包含 5 个文件夹、27 个请求、49 个断言，覆盖：
 
@@ -448,5 +448,5 @@
 运行：
 
 ```bash
-npx newman run docs/shanchi-agri.postman_collection.json
+npx newman run docs/shanwei-agri.postman_collection.json
 ```

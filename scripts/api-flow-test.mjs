@@ -1,5 +1,5 @@
 /**
- * 山池优选 · 后端接口自动化测试（Node.js 18+，无需安装依赖）
+ * 汕尾优选 · 后端接口自动化测试（Node.js 18+，无需安装依赖）
  *
  * 运行前：后端已启动（默认 http://127.0.0.1:8080），数据库为 schema.sql + data.sql 初始化后的演示数据。
  * 运行：node scripts/api-flow-test.mjs
@@ -65,7 +65,7 @@ function isType(value, type) {
 
 async function main() {
   const suffix = String(Date.now()).slice(-6)
-  const testProductName = `山池测试脆柿${suffix}`
+  const testProductName = `汕尾测试脆柿${suffix}`
 
   /* ---------------- 1. 登录与权限 ---------------- */
   startSection('1. 登录认证与角色权限')
@@ -169,12 +169,12 @@ async function main() {
     price: 19.9,
     originalPrice: '25.90',
     unit: '2斤装',
-    origin: '山池县云岭镇测试果园',
+    origin: '汕尾市赤石镇测试果园',
     stock: 66,
     description: '这是接口自动化测试发布的商品，用于验证商家发布后用户端能否及时看到。',
     status: 'ON_SALE',
     trace: {
-      origin: '山池县云岭镇测试果园',
+      origin: '汕尾市赤石镇测试果园',
       environment: '测试用溯源环境记录',
       fertilizer: '测试用施肥记录：腐熟农家肥',
       irrigation: '山泉水灌溉',
@@ -233,7 +233,7 @@ async function main() {
       quantity: 2,
       contactName: '小池',
       contactPhone: '13900000005',
-      address: '山池县云岭镇溪头村 128 号',
+      address: '汕尾市赤石镇溪头村 128 号',
       remark: '自动化测试采购意向',
     },
   })
@@ -280,17 +280,17 @@ async function main() {
   check('审核通过后评价在商品详情评价区可见', !!visible && visible.content === reviewContent && !!visible.userNickname)
   check('评价返回图片数组与用户信息', Array.isArray(visible?.images) && visible.images.length === 1)
 
-  const replyRes = await api('PUT', `/farmer/reviews/${reviewId}/reply`, { token: farmer2Token, body: { reply: '感谢您的认可，欢迎再次品尝山池沃柑！' } })
+  const replyRes = await api('PUT', `/farmer/reviews/${reviewId}/reply`, { token: farmer2Token, body: { reply: '感谢您的认可，欢迎再次品尝汕尾沃柑！' } })
   check('商家回复买家评价成功', replyRes.json?.code === 0 && replyRes.json.data.reply.includes('感谢您的认可'))
   const myReviews = await api('GET', '/reviews/my?size=50', { token: user1Token })
   const mine = (myReviews.json?.data?.list || []).find((r) => r.id === reviewId)
-  check('我的评价中可看到商家文字回复', mine?.reply === '感谢您的认可，欢迎再次品尝山池沃柑！')
+  check('我的评价中可看到商家文字回复', mine?.reply === '感谢您的认可，欢迎再次品尝汕尾沃柑！')
 
   /* ---------------- 5. 拒绝 / 取消 / 留言 / 反馈 / 地址 ---------------- */
   startSection('5. 其它互动功能')
   const order2 = await api('POST', '/orders', {
     token: user2Token,
-    body: { productId: 3, quantity: 1, contactName: '林小满', contactPhone: '13900000006', address: '山池县清溪镇河滨路 66 号' },
+    body: { productId: 3, quantity: 1, contactName: '林小满', contactPhone: '13900000006', address: '汕尾市红草镇河滨路 66 号' },
   })
   const order2Id = order2.json?.data?.id
   check('消费者可再次提交采购意向', order2.json?.code === 0 && !!order2Id)
@@ -303,7 +303,7 @@ async function main() {
 
   const order3 = await api('POST', '/orders', {
     token: user1Token,
-    body: { productId: 12, quantity: 1, contactName: '小池', contactPhone: '13900000005', address: '山池县云岭镇溪头村 128 号' },
+    body: { productId: 12, quantity: 1, contactName: '小池', contactPhone: '13900000005', address: '汕尾市赤石镇溪头村 128 号' },
   })
   const order3Id = order3.json?.data?.id
   const cancelRes = await api('PUT', `/orders/${order3Id}/cancel`, { token: user1Token })
@@ -322,7 +322,7 @@ async function main() {
 
   const addrRes = await api('POST', '/addresses', {
     token: user1Token,
-    body: { recipient: '自动化测试收货人', phone: '13900000005', region: '山池县 云岭镇', detail: '测试路 1 号', isDefault: 0 },
+    body: { recipient: '自动化测试收货人', phone: '13900000005', region: '汕尾市 赤石镇', detail: '测试路 1 号', isDefault: 0 },
   })
   const addrId = addrRes.json?.data?.id
   check('新增收货地址成功', addrRes.json?.code === 0 && !!addrId)

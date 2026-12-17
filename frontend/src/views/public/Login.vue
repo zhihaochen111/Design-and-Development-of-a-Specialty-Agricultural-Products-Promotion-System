@@ -59,13 +59,13 @@ async function submit() {
   <div class="auth-page">
     <section class="auth-left desktop-only">
       <router-link to="/" class="brand brand-light">
-        <img src="/favicon.svg" alt="山池优选" />
-        <span><b>山池优选</b><small>SHANCHI SELECT</small></span>
+        <img src="/favicon.svg" alt="汕尾优选" />
+        <span><b>汕尾优选</b><small>SHANWEI SELECT</small></span>
       </router-link>
       <div class="auth-hero">
-        <span class="hero-pill">SHANCHI · 乡村振兴</span>
-        <h1>山池好物<br /><em>从田间到餐桌</em></h1>
-        <p>一方水土，养一方好物。在这里，遇见山池地区的当季鲜果、清溪活鱼与农家手作，也看见每一位新农人的用心。</p>
+        <span class="hero-pill">SHANWEI · 乡村振兴</span>
+        <h1>汕尾好物<br /><em>从田间到餐桌</em></h1>
+        <p>一方水土，养一方好物。在这里，遇见汕尾地区的当季鲜果、红草活鱼与农家手作，也看见每一位新农人的用心。</p>
         <div class="hero-points">
           <span>🌿 全程溯源</span>
           <span>🚚 产地直发</span>
@@ -74,8 +74,8 @@ async function submit() {
       </div>
       <div class="auth-quote">
         <div class="quote-mark">“</div>
-        <p>把山池的好东西，卖给更多懂它的人。</p>
-        <span>—— 山池优选 · 平台寄语</span>
+        <p>把汕尾的好东西，卖给更多懂它的人。</p>
+        <span>—— 汕尾优选 · 平台寄语</span>
       </div>
       <span class="deco deco-1"></span>
       <span class="deco deco-2"></span>
@@ -83,13 +83,13 @@ async function submit() {
 
     <section class="auth-right">
       <router-link to="/" class="brand mobile-brand">
-        <img src="/favicon.svg" alt="山池优选" />
-        <span><b>山池优选</b><small>SHANCHI SELECT</small></span>
+        <img src="/favicon.svg" alt="汕尾优选" />
+        <span><b>汕尾优选</b><small>SHANWEI SELECT</small></span>
       </router-link>
       <div class="auth-card">
         <div class="auth-title">
           <h2>欢迎回来</h2>
-          <p>登录你的山池优选账号，继续发现山池好物。</p>
+          <p>登录你的汕尾优选账号，继续发现汕尾好物。</p>
         </div>
         <el-form ref="formRef" :model="form" :rules="rules" label-position="top" @keyup.enter="submit">
           <el-form-item label="用户名" prop="username">
@@ -297,7 +297,7 @@ async function submit() {
 .mobile-brand {
   display: none;
   margin-bottom: 22px;
-  color: var(--sc-green-800);
+  color: var(--sw-green-800);
 }
 
 .auth-card {
@@ -308,12 +308,12 @@ async function submit() {
   font-size: 31px;
   font-weight: 800;
   letter-spacing: 1px;
-  color: var(--sc-ink);
+  color: var(--sw-ink);
 }
 
 .auth-title p {
   margin: 6px 0 24px;
-  color: var(--sc-muted);
+  color: var(--sw-muted);
   font-size: 14px;
 }
 
@@ -341,7 +341,7 @@ async function submit() {
 }
 
 .auth-switch a {
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
   font-weight: 700;
   margin-left: 3px;
 }
@@ -364,7 +364,7 @@ async function submit() {
 .demo-title span {
   font-size: 13px;
   font-weight: 700;
-  color: var(--sc-green-800);
+  color: var(--sw-green-800);
 }
 
 .demo-title small {
@@ -394,7 +394,7 @@ async function submit() {
 }
 
 .demo-item:hover {
-  border-color: var(--sc-green-600);
+  border-color: var(--sw-green-600);
   transform: translateY(-2px);
   box-shadow: 0 6px 14px rgba(31, 81, 55, 0.1);
 }

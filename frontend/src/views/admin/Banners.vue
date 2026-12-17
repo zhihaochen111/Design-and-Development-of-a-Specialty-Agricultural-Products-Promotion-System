@@ -129,7 +129,7 @@ onMounted(load)
     <el-dialog v-model="dialog" :title="editingId ? '编辑轮播图' : '新增轮播图'" width="540px" append-to-body>
       <el-form ref="formRef" :model="form" :rules="rules" label-position="top">
         <el-form-item label="标题" prop="title">
-          <el-input v-model="form.title" maxlength="60" placeholder="例如：山池好物 · 从田间到餐桌" />
+          <el-input v-model="form.title" maxlength="60" placeholder="例如：汕尾好物 · 从田间到餐桌" />
         </el-form-item>
         <el-form-item label="轮播图片" prop="image">
           <ImageUpload v-model="form.image" :limit="1" tip="建议尺寸 1600 × 560，建议使用带文字的大图" />

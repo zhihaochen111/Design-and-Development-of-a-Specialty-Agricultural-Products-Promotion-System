@@ -209,11 +209,11 @@ onMounted(load)
 }
 
 .tab:hover {
-  background: var(--sc-green-50);
+  background: var(--sw-green-50);
 }
 
 .tab.active {
-  background: var(--sc-green-700);
+  background: var(--sw-green-700);
   color: #fff;
 }
 

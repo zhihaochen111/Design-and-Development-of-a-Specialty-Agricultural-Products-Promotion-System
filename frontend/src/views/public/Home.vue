@@ -17,12 +17,12 @@ const farmers = ref([])
 const stats = ref({ farmerCount: 0, productCount: 0, orderCount: 0 })
 
 const catThemes = {
-  1: { cls: 'cat-water', desc: '清溪活水\n鲜味直达' },
-  2: { cls: 'cat-fruit', desc: '云岭果园\n当季鲜甜' },
+  1: { cls: 'cat-water', desc: '红草活水\n鲜味直达' },
+  2: { cls: 'cat-fruit', desc: '赤石果园\n当季鲜甜' },
   3: { cls: 'cat-farm', desc: '梯田好物\n农家手作' },
 }
 
-const themeOf = (cat) => catThemes[cat.id] || { cls: 'cat-farm', desc: '山池特产\n原产地直发' }
+const themeOf = (cat) => catThemes[cat.id] || { cls: 'cat-farm', desc: '汕尾特产\n原产地直发' }
 
 const statItems = computed(() => [
   { value: stats.value.farmerCount, suffix: '户', label: '入驻农户' },
@@ -67,9 +67,9 @@ onMounted(load)
         </el-carousel-item>
       </el-carousel>
       <div v-else class="hero-fallback">
-        <span class="kicker">SHANCHI SELECT</span>
-        <h1>山池好物，从田间到餐桌</h1>
-        <p>甄选山池地区特色农产品，每一份都有源头可溯。</p>
+        <span class="kicker">SHANWEI SELECT</span>
+        <h1>汕尾好物，从田间到餐桌</h1>
+        <p>甄选汕尾地区特色农产品，每一份都有源头可溯。</p>
       </div>
     </section>
 
@@ -86,7 +86,7 @@ onMounted(load)
       <div class="section-head">
         <div>
           <div class="kicker">CATEGORIES</div>
-          <h2>按分类，逛山池</h2>
+          <h2>按分类，逛汕尾</h2>
         </div>
         <router-link to="/products" class="link-more">全部好物 <el-icon><ArrowRight /></el-icon></router-link>
       </div>
@@ -111,7 +111,7 @@ onMounted(load)
           <div class="cat-icon">🧺</div>
           <div class="cat-info">
             <h3>全部好物</h3>
-            <p>一次逛遍<br />山池特产</p>
+            <p>一次逛遍<br />汕尾特产</p>
           </div>
           <span class="cat-arrow"><el-icon><ArrowRight /></el-icon></span>
           <span class="cat-index">ALL</span>
@@ -137,21 +137,21 @@ onMounted(load)
       <div class="trace-band">
         <div class="trace-text">
           <div class="kicker">TRACEABLE · 全程可溯</div>
-          <h2>每一份山池好物<br />都有迹可循</h2>
+          <h2>每一份汕尾好物<br />都有迹可循</h2>
           <p>从一颗果树的施肥、灌溉，到一尾鱼的生长水域，农户把农事记录搬上云端，让您买得明白、吃得放心。</p>
           <div class="trace-steps">
             <span><b>01</b> 产地直供</span>
             <span><b>02</b> 全程溯源</span>
             <span><b>03</b> 当季现发</span>
           </div>
-          <router-link to="/products" class="trace-btn">去逛逛山池好物 <el-icon><ArrowRight /></el-icon></router-link>
+          <router-link to="/products" class="trace-btn">去逛逛汕尾好物 <el-icon><ArrowRight /></el-icon></router-link>
         </div>
         <div class="trace-card">
           <div class="trace-card-head">
-            <span class="dot"></span> 山池脐橙 · 生长档案
+            <span class="dot"></span> 汕尾脐橙 · 生长档案
           </div>
           <ul class="trace-line">
-            <li><span>01</span><div><b>产地环境</b><small>云岭镇 · 海拔 620 米 · 年均日照 1800h</small></div></li>
+            <li><span>01</span><div><b>产地环境</b><small>赤石镇 · 海拔 620 米 · 年均日照 1800h</small></div></li>
             <li><span>02</span><div><b>施肥记录</b><small>腐熟羊粪有机肥 + 菜籽饼，不施化学氮肥</small></div></li>
             <li><span>03</span><div><b>质量检测</b><small>农残快检合格 · SC-JC-2026-018</small></div></li>
             <li><span>04</span><div><b>现摘现发</b><small>树上自然成熟 · 48 小时内发出</small></div></li>
@@ -164,7 +164,7 @@ onMounted(load)
       <div class="section-head">
         <div>
           <div class="kicker">FARMERS</div>
-          <h2>认识山池的新农人</h2>
+          <h2>认识汕尾的新农人</h2>
         </div>
       </div>
       <div class="farmer-grid">
@@ -177,7 +177,7 @@ onMounted(load)
               <span>·</span>
               <span>在售 {{ f.productCount }} 款</span>
             </div>
-            <p class="line-clamp-2">{{ f.shopDesc || '山池地区生态种植、养殖的用心农人。' }}</p>
+            <p class="line-clamp-2">{{ f.shopDesc || '汕尾地区生态种植、养殖的用心农人。' }}</p>
           </div>
           <span class="farmer-go"><el-icon><ArrowRight /></el-icon></span>
         </router-link>
@@ -267,7 +267,7 @@ onMounted(load)
   padding: 20px 10px;
   background: #fff;
   border-radius: 22px;
-  box-shadow: var(--sc-shadow-soft);
+  box-shadow: var(--sw-shadow-soft);
 }
 
 .stat-item {
@@ -282,7 +282,7 @@ onMounted(load)
 .stat-value {
   font-size: 30px;
   font-weight: 800;
-  color: var(--sc-green-800);
+  color: var(--sw-green-800);
   line-height: 1.2;
   letter-spacing: -0.5px;
 }
@@ -291,13 +291,13 @@ onMounted(load)
   font-size: 14px;
   font-weight: 600;
   margin-left: 2px;
-  color: var(--sc-green-600);
+  color: var(--sw-green-600);
 }
 
 .stat-label {
   margin-top: 3px;
   font-size: 13px;
-  color: var(--sc-muted);
+  color: var(--sw-muted);
 }
 
 .category-grid {
@@ -567,7 +567,7 @@ onMounted(load)
   padding: 18px 20px;
   border-radius: 22px;
   background: #fff;
-  box-shadow: var(--sc-shadow-soft);
+  box-shadow: var(--sw-shadow-soft);
   transition: transform 0.25s, box-shadow 0.25s;
 }
 
@@ -598,13 +598,13 @@ onMounted(load)
   display: flex;
   gap: 6px;
   font-size: 12px;
-  color: var(--sc-green-700);
+  color: var(--sw-green-700);
   margin: 2px 0 5px;
 }
 
 .farmer-info p {
   font-size: 13px;
-  color: var(--sc-muted);
+  color: var(--sw-muted);
   line-height: 1.6;
 }
 
@@ -626,7 +626,7 @@ onMounted(load)
   border-radius: 20px;
   overflow: hidden;
   background: #fff;
-  box-shadow: var(--sc-shadow-soft);
+  box-shadow: var(--sw-shadow-soft);
   display: flex;
   flex-direction: column;
   transition: transform 0.25s, box-shadow 0.25s;
@@ -661,7 +661,7 @@ onMounted(load)
   padding: 2px 10px;
   border-radius: 999px;
   background: rgba(255, 255, 255, 0.92);
-  color: var(--sc-green-800);
+  color: var(--sw-green-800);
   font-size: 11px;
   font-weight: 700;
 }
@@ -683,7 +683,7 @@ onMounted(load)
 .news-body p {
   margin-top: 4px;
   font-size: 12px;
-  color: var(--sc-muted);
+  color: var(--sw-muted);
   line-height: 1.6;
   min-height: 38px;
 }

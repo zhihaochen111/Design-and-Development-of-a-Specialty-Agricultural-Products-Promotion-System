@@ -238,7 +238,7 @@ onMounted(load)
         <EmptyBox
           v-else-if="!loading"
           icon="🧺"
-          :text="keyword || statusFilter || auditFilter ? '没有符合条件的商品，换个筛选条件试试' : '还没有发布农产品，开始上架第一件山池好物吧'"
+          :text="keyword || statusFilter || auditFilter ? '没有符合条件的商品，换个筛选条件试试' : '还没有发布农产品，开始上架第一件汕尾好物吧'"
           action-text="发布农产品"
           @action="router.push('/farmer/products/new')"
         />
@@ -376,7 +376,7 @@ onMounted(load)
 }
 
 .low-stock {
-  color: var(--sc-orange);
+  color: var(--sw-orange);
   font-weight: 700;
 }
 
