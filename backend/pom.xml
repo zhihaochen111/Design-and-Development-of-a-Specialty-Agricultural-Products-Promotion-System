@@ -95,6 +95,33 @@
                     </excludes>
                 </configuration>
             </plugin>
+            <!--
+                单端口打包：先执行 frontend 的 npm run build，再执行 mvn clean package，
+                将 frontend/dist 复制到 target/classes/static，最终 Jar 可直接在 8080 端口同时提供前端页面与后端接口。
+                若 frontend/dist 不存在（例如只做后端开发），本步骤会被跳过，不影响后端编译。
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>copy-frontend-dist</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>copy-resources</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.outputDirectory}/static</outputDirectory>
+                            <resources>
+                                <resource>
+                                    <directory>${project.basedir}/../frontend/dist</directory>
+                                    <filtering>false</filtering>
+                                </resource>
+                            </resources>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
         </plugins>
     </build>
 </project>

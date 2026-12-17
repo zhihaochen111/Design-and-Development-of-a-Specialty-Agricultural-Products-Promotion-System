@@ -134,19 +134,27 @@ $env:DB_USERNAME="root"; $env:DB_PASSWORD="你的root密码"
 | `JWT_SECRET` | 内置演示密钥 | JWT 签名密钥（生产环境务必更换为 32 位以上随机串） |
 | `UPLOAD_DIR` | `./uploads` | 图片上传目录（相对于后端启动目录） |
 
-### 3. 启动后端
+### 3. 运行完整系统（单端口，推荐用于演示）
+
+先构建前端，再打包后端；`backend` 的 Maven 打包过程会把 `frontend/dist` 一并打进 Jar：
 
 ```bash
-cd backend
-mvn spring-boot:run
-# 或先打包再运行：
-mvn -DskipTests package
+cd frontend
+npm run build
+cd ../backend
+mvn -DskipTests clean package
 java -jar target/shanwei-agri-backend.jar
 ```
 
-后端默认运行在 `http://localhost:8080`。Swagger 接口文档：`http://localhost:8080/swagger-ui.html`。
+等待日志出现 `Started AgriApplication` 后访问 `http://localhost:8080` —— **前端页面、后端接口、上传图片均由该 Jar 在同一端口提供**，无需再启动 Vite 或配置 Nginx。Swagger 接口文档：`http://localhost:8080/swagger-ui.html`。
 
-### 4. 启动前端
+手机连接同一局域网后访问 `http://电脑IP:8080` 即可。U 盘里的 `release/shanwei-agri-backend.jar` 是已经构建好的同款成品（内置前端），只要 Java 17 + MySQL 即可运行；建议把 Jar 复制到电脑本地磁盘后再运行，避免 U 盘随机读写慢导致卡顿。
+
+> **遇到 U 盘里运行很卡、数据库导入、手机访问等问题，请看 [docs/使用说明书.md](docs/使用说明书.md)。**
+
+### 4. 开发模式（前后端分离，可选）
+
+如果需要修改前端源码并热更新调试：
 
 ```bash
 cd frontend
@@ -154,17 +162,9 @@ npm install
 npm run dev
 ```
 
-浏览器打开 `http://localhost:5173`。Vite 开发服务器已配置将 `/api`、`/uploads` 代理到 `http://127.0.0.1:8080`；手机与电脑在同一局域网时，可用 `http://电脑局域网IP:5173` 体验移动端布局。
+浏览器打开 `http://localhost:5173`，Vite 会把 `/api`、`/uploads` 代理到 `http://127.0.0.1:8080`；手机访问 `http://电脑IP:5173`。修改后端后另开终端执行 `cd backend && mvn spring-boot:run`（8080）。
 
-生产构建与预览：
-
-```bash
-npm run build
-npm run preview
-# 预览地址：http://localhost:4173（已配置 /api 与 /uploads 代理到 8080）
-```
-
-若部署到 Nginx，请将前端 `dist/` 作为静态站点根目录，配置 history 模式回退到 `index.html`，并将 `/api`、`/uploads` 反向代理到后端 8080 端口。
+也可以执行 `npm run build` 后使用 `npm run preview` 在 4173 端口预览前端（同样代理到 8080）；生产环境也可将 `frontend/dist` 交给 Nginx，并把 `/api`、`/uploads` 反向代理到 8080。
 
 ## 六、项目结构
 
@@ -205,6 +205,7 @@ shanwei-agri/
 ├── docs/
 │   ├── API.md                       # 接口文档
 │   ├── TEST-REPORT.md               # 系统测试报告
+│   ├── 使用说明书.md / .docx / .pdf  # 电脑端/移动端使用说明、U 盘卡顿解决办法
 │   ├── shanwei-agri.postman_collection.json  # Postman / Newman 测试集合
 │   ├── test-results/                # 接口测试、Postman、E2E 的原始结果
 │   └── screenshots/                 # 电脑端 / 移动端页面截图与 E2E 过程截图

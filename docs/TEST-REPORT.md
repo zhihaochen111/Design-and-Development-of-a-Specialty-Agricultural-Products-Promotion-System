@@ -91,6 +91,7 @@
 | 10 | 数据一致性 UI E2E（Playwright） | 13 项 | 13 | 0 | `docs/test-results/ui-e2e-result.json` |
 | 11 | 页面走查（桌面 + 移动端） | 49 张页面截图、全路由遍历 | 通过 | 0 | `docs/screenshots/` |
 | 12 | 前后端构建 | Maven package / Vite build | 通过 | 0 | 命令输出 |
+| 13 | 单端口 Jar 部署验证（前端 + 接口同端口 8080） | 桌面 + 移动端冒烟检查 | 通过 | 0 | 本轮实测（见 6.5 节） |
 
 > 说明：`docs/test-results/postman-newman-summary.json` 为脱敏后的摘要，不含登录 Token 或密码；原始 Newman JSON 报告在本地生成后未提交到仓库。
 
@@ -217,6 +218,19 @@ E2E 结果：**13 项检查全部通过，浏览器控制台错误 0 条**。
 - 移动视口：首页、商品列表、商品详情、我的订单、我的收藏、收货地址、登录页、商家端数据统计与商品管理。
 - 走查结果：**控制台错误 0 条、Vue 警告 0 条**；共保存 49 张页面截图，见 `docs/screenshots/`。
 - 构建验证：`mvn -B -q -DskipTests package` 成功生成可执行 Jar；`npm run build` 成功生成 `frontend/dist`。
+
+### 6.5 单端口 Jar 部署验证
+
+为方便答辩演示与从电脑本地磁盘运行，最终版本将前端 `dist` 一并打入后端 Jar（Spring Boot 托管静态资源，history 路由回退到 `index.html`）。2026-12-17 把该 Jar 复制到本地磁盘后单独启动（不启动 Vite），使用 Playwright 访问 `http://127.0.0.1:8080` 验证：
+
+- 首页：标题为「首页 · 汕尾优选」，品牌显示「汕尾优选」，首页渲染 8 张商品卡片；
+- 直接访问 `http://127.0.0.1:8080/products/1`：正常显示「汕尾脐橙」详情（history 路由回退生效）；
+- 管理员通过登录页登录后进入数据大屏：标题显示「汕尾优选 · 平台数据大屏」，页面渲染 2 个 ECharts 画布；刷新 `/admin/products` 可正常显示 8 行商品表格；
+- 移动视口（390×844）：首页品牌为「汕尾优选」，底部 Tab 导航可见；
+- 以上访问控制台错误 0 条，请求失败 0 条；
+- 接口流程测试与 Postman 测试在本轮单端口服务上重新运行：100/100、49/49 断言全部通过。
+
+相关文件：`backend/src/main/java/com/shanwei/agri/controller/SpaForwardController.java`、`backend/pom.xml` 中的 `copy-frontend-dist` 资源复制执行；使用说明见 `docs/使用说明书.md`。
 
 ## 7. 测试过程中发现并处理的问题
 
