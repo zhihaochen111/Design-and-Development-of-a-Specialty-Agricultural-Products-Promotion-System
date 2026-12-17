@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="420" viewBox="0 0 640 420" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Helvetica Neue',Arial,sans-serif">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A7D06E"/><stop offset="1" stop-color="#4A943F"/></linearGradient>
+      <linearGradient id="shade" x1="0" y1="231.00000000000003" x2="0" y2="420" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".46"/></linearGradient>
+    </defs>
+    <rect width="640" height="420" fill="url(#bg)"/>
+    <circle cx="550.4" cy="50.4" r="142.8" fill="#fff" opacity=".09"/>
+    <circle cx="38.4" cy="411.59999999999997" r="176.4" fill="#fff" opacity=".07"/>
+    <path d="M0 327.6 Q153.6 260.4 307.2 319.2 T640 294 V420 H0Z" fill="#fff" opacity=".1"/>
+    <g transform="translate(460.79999999999995 197.39999999999998) scale(0.9333333333333333)">
+        <ellipse cx="-14" cy="30" rx="150" ry="122" fill="#A87445"/>
+        <ellipse cx="-14" cy="30" rx="128" ry="104" fill="#C28A55"/>
+        <circle cx="20" cy="22" r="122" fill="#8CA83D"/>
+        <circle cx="20" cy="22" r="106" fill="#A9C95A"/>
+        <circle cx="20" cy="22" r="78" fill="#CDE08E"/>
+        <circle cx="20" cy="22" r="32" fill="#F4F7DC"/>
+        <g transform="translate(20 22)"><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(0)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(22.5)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(45)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(67.5)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(90)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(112.5)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(135)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(157.5)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(180)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(202.5)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(225)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(247.5)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(270)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(292.5)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(315)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(337.5)"/></g>
+        <path d="M-86 -102 C-50 -152 24 -156 62 -120 C24 -94 -38 -86 -86 -102Z" fill="#3F8F4F"/></g>
+    <rect x="0" y="210" width="640" height="210" fill="url(#shade)"/>
+    <rect x="35.2" y="31.5" rx="23.1" width="160.24" height="44.1" fill="#fff" opacity=".22"/>
+    <text x="115.32000000000001" y="60.900000000000006" text-anchor="middle" font-size="23.1" fill="#fff" letter-spacing="2">买家实拍</text>
+    <text x="33.28" y="331.8" font-size="63" font-weight="800" fill="#fff" letter-spacing="2">红心爆汁</text>
+    <text x="35.2" y="378" font-size="24.360000000000003" fill="#fff" opacity=".86" letter-spacing="5">REAL SHOT</text>
+  </svg>

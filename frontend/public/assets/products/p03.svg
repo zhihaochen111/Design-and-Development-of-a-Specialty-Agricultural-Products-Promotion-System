@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Helvetica Neue',Arial,sans-serif">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B3CC6E"/><stop offset="1" stop-color="#4F7D3A"/></linearGradient>
+      <linearGradient id="shade" x1="0" y1="300" x2="0" y2="600" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".46"/></linearGradient>
+    </defs>
+    <rect width="800" height="600" fill="url(#bg)"/>
+    <circle cx="690" cy="70" r="190" fill="#fff" opacity=".08"/>
+    <circle cx="80" cy="560" r="240" fill="#fff" opacity=".06"/>
+    <path d="M0 470 Q190 360 410 456 T800 420 V600 H0Z" fill="#fff" opacity=".1"/>
+    <path d="M0 520 Q220 420 470 510 T800 486 V600 H0Z" fill="#fff" opacity=".07"/>
+    <g transform="translate(552 268) scale(1.22)"><circle cx="-70" cy="20" r="78" fill="#8D5A9E"/><circle cx="40" cy="-42" r="74" fill="#9BC15B"/><circle cx="80" cy="58" r="70" fill="#7A4A8F"/><circle cx="-10" cy="86" r="62" fill="#B3D16B"/><circle cx="-2" cy="10" r="66" fill="#6B3F7F"/><circle cx="-88" cy="-6" r="16" fill="#fff" opacity=".25"/><circle cx="28" cy="-62" r="12" fill="#fff" opacity=".22"/>
+        <path d="M20 -106 C48 -150 100 -152 124 -122 C94 -98 52 -94 20 -106Z" fill="#2E7D4F"/>
+        <path d="M-24 -16 C-4 -38 26 -42 44 -28" stroke="#7B4B8D" stroke-width="5" fill="none" opacity=".55"/></g>
+    <rect x="0" y="300" width="800" height="300" fill="url(#shade)"/>
+    <rect x="48" y="44" rx="23" width="196" height="46" fill="#fff" opacity=".2"/>
+    <text x="146" y="75" text-anchor="middle" font-size="23" fill="#fff" letter-spacing="2">山池特产 · 助农</text>
+    <text x="52" y="508" font-size="74" font-weight="800" fill="#fff" letter-spacing="2">高山脆李</text>
+    <text x="55" y="554" font-size="26" fill="#fff" opacity=".92" letter-spacing="3">SHANCHI · 原产地直发</text>
+  </svg>

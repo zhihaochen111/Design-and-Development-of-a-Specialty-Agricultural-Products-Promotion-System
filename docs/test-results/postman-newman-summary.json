@@ -1,0 +1,294 @@
+{
+  "tool": "Newman",
+  "collection": "docs/shanchi-agri.postman_collection.json",
+  "note": "原始报告含演示账号登录 Token，已脱敏；仅保留请求名称、路径与断言名称，不含任何 Token 或密码。",
+  "stats": {
+    "iterations": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    },
+    "items": {
+      "total": 27,
+      "pending": 0,
+      "failed": 0
+    },
+    "scripts": {
+      "total": 28,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequests": {
+      "total": 27,
+      "pending": 0,
+      "failed": 0
+    },
+    "requests": {
+      "total": 27,
+      "pending": 0,
+      "failed": 0
+    },
+    "tests": {
+      "total": 27,
+      "pending": 0,
+      "failed": 0
+    },
+    "assertions": {
+      "total": 49,
+      "pending": 0,
+      "failed": 0
+    },
+    "testScripts": {
+      "total": 27,
+      "pending": 0,
+      "failed": 0
+    },
+    "prerequestScripts": {
+      "total": 1,
+      "pending": 0,
+      "failed": 0
+    }
+  },
+  "requests": [
+    {
+      "item": "管理员登录",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "assertions": [
+        "HTTP 200",
+        "业务 code = 0",
+        "返回 token 且用户角色正确",
+        "返回用户不包含密码字段"
+      ]
+    },
+    {
+      "item": "农户登录（farmer1）",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "assertions": [
+        "HTTP 200",
+        "业务 code = 0",
+        "返回 token 且用户角色正确",
+        "返回用户不包含密码字段"
+      ]
+    },
+    {
+      "item": "消费者登录（user1）",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "assertions": [
+        "HTTP 200",
+        "业务 code = 0",
+        "返回 token 且用户角色正确",
+        "返回用户不包含密码字段"
+      ]
+    },
+    {
+      "item": "错误密码登录应失败",
+      "method": "POST",
+      "path": "/api/auth/login",
+      "assertions": [
+        "业务 code = 400",
+        "不返回 token"
+      ]
+    },
+    {
+      "item": "未登录访问受保护接口返回 401",
+      "method": "GET",
+      "path": "/api/farmer/stats/overview",
+      "assertions": [
+        "业务 code = 401"
+      ]
+    },
+    {
+      "item": "消费者访问商家接口返回 403",
+      "method": "GET",
+      "path": "/api/farmer/stats/overview",
+      "assertions": [
+        "业务 code = 403"
+      ]
+    },
+    {
+      "item": "商品列表：分页与 JSON 结构",
+      "method": "GET",
+      "path": "/api/products",
+      "assertions": [
+        "HTTP 200",
+        "统一响应体 code=0、message=success、含 data",
+        "分页结构完整（list/total/page/size/pages）",
+        "分页返回 3 条、共 15 款在售商品",
+        "商品字段齐全且类型正确",
+        "仅展示审核通过且上架的商品"
+      ]
+    },
+    {
+      "item": "商品搜索：关键字「脐橙」",
+      "method": "GET",
+      "path": "/api/products",
+      "assertions": [
+        "搜索成功且命中脐橙"
+      ]
+    },
+    {
+      "item": "商品筛选：水产分类按价格升序",
+      "method": "GET",
+      "path": "/api/products",
+      "assertions": [
+        "全部为水产分类",
+        "价格升序有效"
+      ]
+    },
+    {
+      "item": "商品详情：产品/店铺/溯源/评分",
+      "method": "GET",
+      "path": "/api/products/1",
+      "assertions": [
+        "详情返回完整结构",
+        "包含店铺信息与溯源档案",
+        "包含评价统计（数字）",
+        "农户对象不暴露密码"
+      ]
+    },
+    {
+      "item": "商品溯源档案查询",
+      "method": "GET",
+      "path": "/api/products/1/trace",
+      "assertions": [
+        "返回产地、生长环境、施肥记录与质检报告"
+      ]
+    },
+    {
+      "item": "商品评价仅公开审核通过的内容",
+      "method": "GET",
+      "path": "/api/products/1/reviews",
+      "assertions": [
+        "评价列表结构正确",
+        "所有公开评价均为 APPROVED"
+      ]
+    },
+    {
+      "item": "商家发布农产品（进入待审核）",
+      "method": "POST",
+      "path": "/api/farmer/products",
+      "assertions": [
+        "发布成功且默认待审核",
+        "溯源档案随商品保存"
+      ]
+    },
+    {
+      "item": "待审核期间用户端搜索不到",
+      "method": "GET",
+      "path": "/api/products",
+      "assertions": [
+        "用户端 total = 0"
+      ]
+    },
+    {
+      "item": "管理员审核通过该商品",
+      "method": "PUT",
+      "path": "/api/admin/products/21/audit",
+      "assertions": [
+        "审核通过成功"
+      ]
+    },
+    {
+      "item": "用户端刷新即可搜索到该商品",
+      "method": "GET",
+      "path": "/api/products",
+      "assertions": [
+        "用户端可见且与发布信息一致"
+      ]
+    },
+    {
+      "item": "商家修改库存为 77",
+      "method": "PUT",
+      "path": "/api/farmer/products/21/stock",
+      "assertions": [
+        "库存修改成功"
+      ]
+    },
+    {
+      "item": "用户端刷新看到最新库存",
+      "method": "GET",
+      "path": "/api/products/21",
+      "assertions": [
+        "用户端库存为 77，数据一致"
+      ]
+    },
+    {
+      "item": "清理：删除测试商品",
+      "method": "DELETE",
+      "path": "/api/farmer/products/21",
+      "assertions": [
+        "删除成功"
+      ]
+    },
+    {
+      "item": "删除后商品详情返回 404",
+      "method": "GET",
+      "path": "/api/products/21",
+      "assertions": [
+        "商品已不可访问"
+      ]
+    },
+    {
+      "item": "消费者提交采购意向",
+      "method": "POST",
+      "path": "/api/orders",
+      "assertions": [
+        "生成待确认订单"
+      ]
+    },
+    {
+      "item": "查询订单详情",
+      "method": "GET",
+      "path": "/api/orders/25",
+      "assertions": [
+        "订单详情可查询"
+      ]
+    },
+    {
+      "item": "消费者取消采购意向",
+      "method": "PUT",
+      "path": "/api/orders/25/cancel",
+      "assertions": [
+        "取消成功"
+      ]
+    },
+    {
+      "item": "取消后状态为 CANCELLED",
+      "method": "GET",
+      "path": "/api/orders/25",
+      "assertions": [
+        "订单状态为 CANCELLED"
+      ]
+    },
+    {
+      "item": "农户统计概览",
+      "method": "GET",
+      "path": "/api/farmer/stats/overview",
+      "assertions": [
+        "返回浏览量、订单成交量、在售商品等统计"
+      ]
+    },
+    {
+      "item": "农户近 7 日趋势",
+      "method": "GET",
+      "path": "/api/farmer/stats/trend",
+      "assertions": [
+        "返回 7 天 labels/views/orders 数组"
+      ]
+    },
+    {
+      "item": "管理员数据大屏",
+      "method": "GET",
+      "path": "/api/admin/stats",
+      "assertions": [
+        "包含平台概览、分类占比饼图与月度订单趋势",
+        "分类占比项包含 name/value"
+      ]
+    }
+  ],
+  "failedAssertions": [],
+  "failures": []
+}

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Helvetica Neue',Arial,sans-serif">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E3AC72"/><stop offset="1" stop-color="#8C5A2B"/></linearGradient>
+      <linearGradient id="shade" x1="0" y1="300" x2="0" y2="600" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".46"/></linearGradient>
+    </defs>
+    <rect width="800" height="600" fill="url(#bg)"/>
+    <circle cx="690" cy="70" r="190" fill="#fff" opacity=".08"/>
+    <circle cx="80" cy="560" r="240" fill="#fff" opacity=".06"/>
+    <path d="M0 470 Q190 360 410 456 T800 420 V600 H0Z" fill="#fff" opacity=".1"/>
+    <path d="M0 520 Q220 420 470 510 T800 486 V600 H0Z" fill="#fff" opacity=".07"/>
+    <g transform="translate(552 268) scale(1.22)">
+        <ellipse cx="0" cy="10" rx="154" ry="42" fill="#FBF3E3"/>
+        <path d="M-154 10 H154 C146 106 78 160 0 160 C-78 160 -146 106 -154 10Z" fill="#F1E5CC"/>
+        <path d="M-138 40 C-80 78 80 78 138 40" stroke="#D8C5A3" stroke-width="14" fill="none" opacity=".55"/>
+        <path d="M-118 46 C-80 22 -124 78 -70 104 C-20 132 30 96 96 104" stroke="#FFF6CE" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-106 46 C-66 22 -102 78 -56 104 C-6 132 44 96 106 104" stroke="#FFF6CE" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-94 46 C-52 22 -80 78 -42 104 C8 132 58 96 116 104" stroke="#FFF6CE" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-82 46 C-38 22 -58 78 -28 104 C22 132 72 96 126 104" stroke="#FFF6CE" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-70 46 C-24 22 -36 78 -14 104 C36 132 86 96 136 104" stroke="#FFF6CE" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M-58 46 C-10 22 -14 78 0 104 C50 132 100 96 146 104" stroke="#FFF6CE" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <path d="M-180 -140 L-20 -10 M-150 -164 L20 -20" stroke="#8A5A2B" stroke-width="9" stroke-linecap="round"/></g>
+    <rect x="0" y="300" width="800" height="300" fill="url(#shade)"/>
+    <rect x="48" y="44" rx="23" width="196" height="46" fill="#fff" opacity=".2"/>
+    <text x="146" y="75" text-anchor="middle" font-size="23" fill="#fff" letter-spacing="2">山池特产 · 助农</text>
+    <text x="52" y="508" font-size="74" font-weight="800" fill="#fff" letter-spacing="2">农家红薯粉</text>
+    <text x="55" y="554" font-size="26" fill="#fff" opacity=".92" letter-spacing="3">SHANCHI · 原产地直发</text>
+  </svg>

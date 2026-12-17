@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Helvetica Neue',Arial,sans-serif">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB39B"/><stop offset="1" stop-color="#E96A5C"/></linearGradient>
+      <linearGradient id="shade" x1="0" y1="300" x2="0" y2="600" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".46"/></linearGradient>
+    </defs>
+    <rect width="800" height="600" fill="url(#bg)"/>
+    <circle cx="690" cy="70" r="190" fill="#fff" opacity=".08"/>
+    <circle cx="80" cy="560" r="240" fill="#fff" opacity=".06"/>
+    <path d="M0 470 Q190 360 410 456 T800 420 V600 H0Z" fill="#fff" opacity=".1"/>
+    <path d="M0 520 Q220 420 470 510 T800 486 V600 H0Z" fill="#fff" opacity=".07"/>
+    <g transform="translate(552 268) scale(1.22)">
+        <circle cx="-56" cy="20" r="100" fill="#FFB199"/>
+        <circle cx="64" cy="36" r="106" fill="#FF9E88"/>
+        <circle cx="52" cy="20" r="88" fill="#FFD0B8" opacity=".55"/>
+        <path d="M56 -70 C60 -2 60 66 64 140" stroke="#E96F5A" stroke-width="7" fill="none" opacity=".55"/>
+        <path d="M52 -72 C82 -128 142 -134 170 -96 C136 -64 92 -58 52 -72Z" fill="#2E8B57"/>
+        <path d="M96 -96 C108 -140 132 -154 158 -154" stroke="#2E8B57" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <ellipse cx="-94" cy="-22" rx="22" ry="16" fill="#fff" opacity=".35"/></g>
+    <rect x="0" y="300" width="800" height="300" fill="url(#shade)"/>
+    <rect x="48" y="44" rx="23" width="196" height="46" fill="#fff" opacity=".2"/>
+    <text x="146" y="75" text-anchor="middle" font-size="23" fill="#fff" letter-spacing="2">山池特产 · 助农</text>
+    <text x="52" y="508" font-size="74" font-weight="800" fill="#fff" letter-spacing="2">高山黄桃</text>
+    <text x="55" y="554" font-size="26" fill="#fff" opacity=".92" letter-spacing="3">SHANCHI · 原产地直发</text>
+  </svg>

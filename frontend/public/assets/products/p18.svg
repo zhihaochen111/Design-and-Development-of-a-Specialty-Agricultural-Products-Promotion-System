@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Helvetica Neue',Arial,sans-serif">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#66BFA5"/><stop offset="1" stop-color="#1E6E6A"/></linearGradient>
+      <linearGradient id="shade" x1="0" y1="300" x2="0" y2="600" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".46"/></linearGradient>
+    </defs>
+    <rect width="800" height="600" fill="url(#bg)"/>
+    <circle cx="690" cy="70" r="190" fill="#fff" opacity=".08"/>
+    <circle cx="80" cy="560" r="240" fill="#fff" opacity=".06"/>
+    <path d="M0 470 Q190 360 410 456 T800 420 V600 H0Z" fill="#fff" opacity=".1"/>
+    <path d="M0 520 Q220 420 470 510 T800 486 V600 H0Z" fill="#fff" opacity=".07"/>
+    <g transform="translate(552 268) scale(1.22)">
+        <ellipse cx="12" cy="24" rx="144" ry="112" fill="#1F6E5A"/>
+        <ellipse cx="12" cy="6" rx="136" ry="106" fill="#3F9C78"/>
+        <ellipse cx="12" cy="6" rx="108" ry="80" fill="#57B58C"/>
+        <g stroke="#1F6E5A" stroke-width="6" fill="none" opacity=".7">
+          <path d="M12 -70 l30 18 v36 l-30 18 l-30 -18 v-36Z" transform="translate(0 34)"/>
+          <path d="M-80 -22 l26 15 v30 l-26 15 l-26 -15 v-30Z"/>
+          <path d="M104 -22 l26 15 v30 l-26 15 l-26 -15 v-30Z"/>
+        </g>
+        <ellipse cx="158" cy="-58" rx="38" ry="32" fill="#77C9A3"/>
+        <circle cx="170" cy="-64" r="7" fill="#123B31"/>
+        <ellipse cx="-98" cy="-54" rx="28" ry="20" fill="#57B58C" transform="rotate(-30 -98 -54)"/>
+        <ellipse cx="-92" cy="96" rx="30" ry="20" fill="#57B58C" transform="rotate(30 -92 96)"/>
+        <ellipse cx="110" cy="104" rx="30" ry="20" fill="#57B58C" transform="rotate(-24 110 104)"/>
+        <path d="M-120 36 L-176 64 L-122 68Z" fill="#57B58C"/></g>
+    <rect x="0" y="300" width="800" height="300" fill="url(#shade)"/>
+    <rect x="48" y="44" rx="23" width="196" height="46" fill="#fff" opacity=".2"/>
+    <text x="146" y="75" text-anchor="middle" font-size="23" fill="#fff" letter-spacing="2">山池特产 · 助农</text>
+    <text x="52" y="508" font-size="74" font-weight="800" fill="#fff" letter-spacing="2">水库生态甲鱼</text>
+    <text x="55" y="554" font-size="26" fill="#fff" opacity=".92" letter-spacing="3">SHANCHI · 原产地直发</text>
+  </svg>

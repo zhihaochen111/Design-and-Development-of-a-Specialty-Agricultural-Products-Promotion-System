@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Helvetica Neue',Arial,sans-serif">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD166"/><stop offset="1" stop-color="#EC8B16"/></linearGradient>
+      <linearGradient id="shade" x1="0" y1="300" x2="0" y2="600" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".46"/></linearGradient>
+    </defs>
+    <rect width="800" height="600" fill="url(#bg)"/>
+    <circle cx="690" cy="70" r="190" fill="#fff" opacity=".08"/>
+    <circle cx="80" cy="560" r="240" fill="#fff" opacity=".06"/>
+    <path d="M0 470 Q190 360 410 456 T800 420 V600 H0Z" fill="#fff" opacity=".1"/>
+    <path d="M0 520 Q220 420 470 510 T800 486 V600 H0Z" fill="#fff" opacity=".07"/>
+    <g transform="translate(552 268) scale(1.22)">
+        <circle cx="-88" cy="30" r="96" fill="#FFB84D"/>
+        <circle cx="70" cy="74" r="108" fill="#FF9A1F"/>
+        <circle cx="62" cy="-58" r="82" fill="#FFC15E"/>
+        <path d="M46 -124 C76 -166 126 -172 150 -140 C120 -112 78 -108 46 -124Z" fill="#2E8B57"/>
+        <path d="M92 -150 C102 -186 126 -200 154 -200" stroke="#2E8B57" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <circle cx="-112" cy="-8" r="20" fill="#FFE5B4" opacity=".65"/>
+        <circle cx="46" cy="42" r="18" fill="#FFE5B4" opacity=".55"/>
+        <circle cx="85" cy="-80" r="15" fill="#FFE5B4" opacity=".55"/>
+        <g fill="#D97706" opacity=".45"><circle cx="-58" cy="72" r="4"/><circle cx="-30" cy="94" r="3"/><circle cx="158" cy="122" r="4"/><circle cx="115" cy="152" r="3"/></g></g>
+    <rect x="0" y="300" width="800" height="300" fill="url(#shade)"/>
+    <rect x="48" y="44" rx="23" width="196" height="46" fill="#fff" opacity=".2"/>
+    <text x="146" y="75" text-anchor="middle" font-size="23" fill="#fff" letter-spacing="2">山池特产 · 助农</text>
+    <text x="52" y="508" font-size="74" font-weight="800" fill="#fff" letter-spacing="2">生态沃柑</text>
+    <text x="55" y="554" font-size="26" fill="#fff" opacity=".92" letter-spacing="3">SHANCHI · 原产地直发</text>
+  </svg>

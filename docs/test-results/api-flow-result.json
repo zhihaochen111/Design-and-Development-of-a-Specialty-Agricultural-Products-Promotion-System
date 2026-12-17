@@ -1,0 +1,609 @@
+{
+  "time": "2026-12-17T08:12:48.006Z",
+  "base": "http://127.0.0.1:8080/api",
+  "total": 100,
+  "passed": 100,
+  "failed": 0,
+  "results": [
+    {
+      "section": "1. 登录认证与角色权限",
+      "name": "未登录访问农户统计接口返回 401",
+      "passed": true,
+      "detail": "code=401"
+    },
+    {
+      "section": "1. 登录认证与角色权限",
+      "name": "管理员登录成功",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "1. 登录认证与角色权限",
+      "name": "农户登录成功",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "1. 登录认证与角色权限",
+      "name": "消费者登录成功",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "1. 登录认证与角色权限",
+      "name": "消费者 /auth/me 返回 CONSUMER 角色",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "1. 登录认证与角色权限",
+      "name": "/auth/me 响应不包含密码字段",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "1. 登录认证与角色权限",
+      "name": "消费者访问农户接口被拒绝（403）",
+      "passed": true,
+      "detail": "code=403"
+    },
+    {
+      "section": "1. 登录认证与角色权限",
+      "name": "农户访问管理员接口被拒绝（403）",
+      "passed": true,
+      "detail": "code=403"
+    },
+    {
+      "section": "1. 登录认证与角色权限",
+      "name": "错误密码登录失败",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "2. 商品查询接口 JSON 格式（Postman 接口测试重点）",
+      "name": "HTTP 200 且业务 code=0",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "2. 商品查询接口 JSON 格式（Postman 接口测试重点）",
+      "name": "返回统一结构 { code, message, data }",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "2. 商品查询接口 JSON 格式（Postman 接口测试重点）",
+      "name": "分页结构包含 list/total/page/size/pages",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "2. 商品查询接口 JSON 格式（Postman 接口测试重点）",
+      "name": "默认查询返回 3 条商品",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "2. 商品查询接口 JSON 格式（Postman 接口测试重点）",
+      "name": "审核通过且上架的商品共 15 款",
+      "passed": true,
+      "detail": "total=15"
+    },
+    {
+      "section": "2. 商品查询接口 JSON 格式（Postman 接口测试重点）",
+      "name": "商品对象字段齐全且类型正确（16 个字段）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "2. 商品查询接口 JSON 格式（Postman 接口测试重点）",
+      "name": "列表仅包含审核通过+已上架商品",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "2. 商品查询接口 JSON 格式（Postman 接口测试重点）",
+      "name": "价格为数值而非字符串",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "2. 商品查询接口 JSON 格式（Postman 接口测试重点）",
+      "name": "images 为数组",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "2. 商品查询接口 JSON 格式（Postman 接口测试重点）",
+      "name": "关键字搜索「脐橙」可命中",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "2. 商品查询接口 JSON 格式（Postman 接口测试重点）",
+      "name": "分类筛选 categoryId=1 全部为水产",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "2. 商品查询接口 JSON 格式（Postman 接口测试重点）",
+      "name": "价格升序排序有效",
+      "passed": true,
+      "detail": "36, 42, 49.9, 58, 68"
+    },
+    {
+      "section": "2. 商品查询接口 JSON 格式（Postman 接口测试重点）",
+      "name": "商品详情返回产品、店铺、溯源、评价统计",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "2. 商品查询接口 JSON 格式（Postman 接口测试重点）",
+      "name": "商品详情溯源字段完整（产地/环境/施肥/质检）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "2. 商品查询接口 JSON 格式（Postman 接口测试重点）",
+      "name": "详情中的农户信息不包含密码",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "2. 商品查询接口 JSON 格式（Postman 接口测试重点）",
+      "name": "溯源查看接口返回档案",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "2. 商品查询接口 JSON 格式（Postman 接口测试重点）",
+      "name": "商品评价接口只返回审核通过的评价",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "3. 数据一致性测试：商家发布产品 -> 审核 -> 用户端刷新可见",
+      "name": "商家发布商品成功返回新商品",
+      "passed": true,
+      "detail": "id=19"
+    },
+    {
+      "section": "3. 数据一致性测试：商家发布产品 -> 审核 -> 用户端刷新可见",
+      "name": "新商品默认进入待审核（PENDING）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "3. 数据一致性测试：商家发布产品 -> 审核 -> 用户端刷新可见",
+      "name": "新商品溯源档案随商品一并保存",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "3. 数据一致性测试：商家发布产品 -> 审核 -> 用户端刷新可见",
+      "name": "待审核期间用户端搜索不到该商品（total=0）",
+      "passed": true,
+      "detail": "total=0"
+    },
+    {
+      "section": "3. 数据一致性测试：商家发布产品 -> 审核 -> 用户端刷新可见",
+      "name": "待审核商品用户端直接访问详情被拒绝（404）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "3. 数据一致性测试：商家发布产品 -> 审核 -> 用户端刷新可见",
+      "name": "管理员审核通过",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "3. 数据一致性测试：商家发布产品 -> 审核 -> 用户端刷新可见",
+      "name": "审核通过后用户端刷新即可搜索到该商品",
+      "passed": true,
+      "detail": "total=1"
+    },
+    {
+      "section": "3. 数据一致性测试：商家发布产品 -> 审核 -> 用户端刷新可见",
+      "name": "用户端展示的商品名称/价格/分类/主图与发布一致",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "3. 数据一致性测试：商家发布产品 -> 审核 -> 用户端刷新可见",
+      "name": "用户端展示的库存与发布一致（66）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "3. 数据一致性测试：商家发布产品 -> 审核 -> 用户端刷新可见",
+      "name": "商家修改库存成功",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "3. 数据一致性测试：商家发布产品 -> 审核 -> 用户端刷新可见",
+      "name": "商家改库存后用户端刷新看到最新库存 77",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "3. 数据一致性测试：商家发布产品 -> 审核 -> 用户端刷新可见",
+      "name": "商家下架后用户端立即不可见",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "3. 数据一致性测试：商家发布产品 -> 审核 -> 用户端刷新可见",
+      "name": "商家重新上架后用户端恢复可见",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 采购意向业务闭环（消费者/农户/管理员）",
+      "name": "消费者提交采购意向成功生成订单",
+      "passed": true,
+      "detail": "id=21"
+    },
+    {
+      "section": "4. 采购意向业务闭环（消费者/农户/管理员）",
+      "name": "意向订单状态为待确认（PENDING）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 采购意向业务闭环（消费者/农户/管理员）",
+      "name": "订单金额=单价×数量（32.80×2=65.60）",
+      "passed": true,
+      "detail": "total=65.6"
+    },
+    {
+      "section": "4. 采购意向业务闭环（消费者/农户/管理员）",
+      "name": "订单带出商品与店铺信息",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 采购意向业务闭环（消费者/农户/管理员）",
+      "name": "非本店农户不能接单（404）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 采购意向业务闭环（消费者/农户/管理员）",
+      "name": "所属农户接单成功",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 采购意向业务闭环（消费者/农户/管理员）",
+      "name": "接单后自动扣减库存（150 -> 148）",
+      "passed": true,
+      "detail": "stock=148"
+    },
+    {
+      "section": "4. 采购意向业务闭环（消费者/农户/管理员）",
+      "name": "接单后累计销量增加 2（87 -> 89）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 采购意向业务闭环（消费者/农户/管理员）",
+      "name": "买家确认完成订单",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 采购意向业务闭环（消费者/农户/管理员）",
+      "name": "订单状态更新为已完成（COMPLETED）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 采购意向业务闭环（消费者/农户/管理员）",
+      "name": "已完成订单可提交图文评价，进入待审核",
+      "passed": true,
+      "detail": "id=11"
+    },
+    {
+      "section": "4. 采购意向业务闭环（消费者/农户/管理员）",
+      "name": "同一订单不能重复评价",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 采购意向业务闭环（消费者/农户/管理员）",
+      "name": "待审核评价不会出现在用户端",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 采购意向业务闭环（消费者/农户/管理员）",
+      "name": "管理员审核通过评价",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 采购意向业务闭环（消费者/农户/管理员）",
+      "name": "审核通过后评价在商品详情评价区可见",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 采购意向业务闭环（消费者/农户/管理员）",
+      "name": "评价返回图片数组与用户信息",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 采购意向业务闭环（消费者/农户/管理员）",
+      "name": "商家回复买家评价成功",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "4. 采购意向业务闭环（消费者/农户/管理员）",
+      "name": "我的评价中可看到商家文字回复",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 其它互动功能",
+      "name": "消费者可再次提交采购意向",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 其它互动功能",
+      "name": "农户可拒绝采购意向",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 其它互动功能",
+      "name": "拒绝后状态为 REJECTED 且带拒绝原因",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 其它互动功能",
+      "name": "拒绝订单不会扣减库存（仍为 90）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 其它互动功能",
+      "name": "买家可取消待确认的采购意向",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 其它互动功能",
+      "name": "取消后订单状态为 CANCELLED",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 其它互动功能",
+      "name": "消费者可针对商品发起在线咨询留言",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 其它互动功能",
+      "name": "农户可回复在线咨询留言",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 其它互动功能",
+      "name": "我的留言可看到商家回复",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 其它互动功能",
+      "name": "新增收货地址成功",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 其它互动功能",
+      "name": "设为默认地址生效",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 其它互动功能",
+      "name": "删除收货地址成功",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 其它互动功能",
+      "name": "消费者提交意见反馈成功",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 其它互动功能",
+      "name": "管理员回复意见反馈成功",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 其它互动功能",
+      "name": "我的反馈中可看到平台回复",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 其它互动功能",
+      "name": "农户可发布店铺公告",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 其它互动功能",
+      "name": "店铺主页公开显示新公告",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "5. 其它互动功能",
+      "name": "农户可删除店铺公告",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "6. 管理端数据统计",
+      "name": "管理员数据大屏接口返回 overview/categoryPie/monthlyOrders",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "6. 管理端数据统计",
+      "name": "分类占比饼图数据非空且包含 name/value",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "6. 管理端数据统计",
+      "name": "月度订单趋势返回近 6 个月数据",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "6. 管理端数据统计",
+      "name": "平台统计指标为数值（消费者/农户/商品/订单）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "7. 测试收尾",
+      "name": "商家可删除无订单的测试商品",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "7. 测试收尾",
+      "name": "删除后商品不再可访问（404）",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "name": "管理员可封禁普通用户",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "name": "被封禁用户无法登录（403）",
+      "passed": true,
+      "detail": "code=403"
+    },
+    {
+      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "name": "管理员可解封用户",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "name": "解封后用户可以正常登录",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "name": "消费者可点赞商品",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "name": "再次点赞可取消，点赞数恢复",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "name": "消费者可收藏商品",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "name": "再次收藏可取消收藏",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "name": "管理员可新增分类",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "name": "管理员可编辑分类",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "name": "管理员可删除空分类",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "name": "管理员可新增轮播图",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "name": "管理员可编辑轮播图",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "name": "管理员可删除轮播图",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "name": "管理员可新增资讯",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "name": "新增资讯可被用户端查看",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "name": "管理员可编辑资讯",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "name": "管理员可删除资讯",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "section": "8. 管理端内容管理、封禁解封与点赞收藏",
+      "name": "删除后资讯不再可访问（404）",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

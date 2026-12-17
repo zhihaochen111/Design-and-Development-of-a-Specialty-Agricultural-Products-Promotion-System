@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Helvetica Neue',Arial,sans-serif">
+  <rect width="64" height="64" rx="16" fill="#2F7D4F"/>
+  <path d="M16 42 C16 24 30 14 48 14 C48 34 36 46 20 46Z" fill="#FFF4D6"/>
+  <path d="M16 46 C24 38 34 30 46 18" stroke="#2F7D4F" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M20 48 C28 40 36 34 46 30" stroke="#FFD166" stroke-width="4" fill="none" stroke-linecap="round"/>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC','Helvetica Neue',Arial,sans-serif">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A7D06E"/><stop offset="1" stop-color="#4A943F"/></linearGradient>
+      <linearGradient id="shade" x1="0" y1="300" x2="0" y2="600" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".46"/></linearGradient>
+    </defs>
+    <rect width="800" height="600" fill="url(#bg)"/>
+    <circle cx="690" cy="70" r="190" fill="#fff" opacity=".08"/>
+    <circle cx="80" cy="560" r="240" fill="#fff" opacity=".06"/>
+    <path d="M0 470 Q190 360 410 456 T800 420 V600 H0Z" fill="#fff" opacity=".1"/>
+    <path d="M0 520 Q220 420 470 510 T800 486 V600 H0Z" fill="#fff" opacity=".07"/>
+    <g transform="translate(552 268) scale(1.22)">
+        <ellipse cx="-14" cy="30" rx="150" ry="122" fill="#A87445"/>
+        <ellipse cx="-14" cy="30" rx="128" ry="104" fill="#C28A55"/>
+        <circle cx="20" cy="22" r="122" fill="#8CA83D"/>
+        <circle cx="20" cy="22" r="106" fill="#A9C95A"/>
+        <circle cx="20" cy="22" r="78" fill="#CDE08E"/>
+        <circle cx="20" cy="22" r="32" fill="#F4F7DC"/>
+        <g transform="translate(20 22)"><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(0)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(22.5)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(45)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(67.5)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(90)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(112.5)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(135)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(157.5)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(180)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(202.5)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(225)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(247.5)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(270)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(292.5)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(315)"/><ellipse cx="0" cy="-48" rx="5" ry="11" fill="#2F3B1A" transform="rotate(337.5)"/></g>
+        <path d="M-86 -102 C-50 -152 24 -156 62 -120 C24 -94 -38 -86 -86 -102Z" fill="#3F8F4F"/></g>
+    <rect x="0" y="300" width="800" height="300" fill="url(#shade)"/>
+    <rect x="48" y="44" rx="23" width="196" height="46" fill="#fff" opacity=".2"/>
+    <text x="146" y="75" text-anchor="middle" font-size="23" fill="#fff" letter-spacing="2">山池特产 · 助农</text>
+    <text x="52" y="508" font-size="58" font-weight="800" fill="#fff" letter-spacing="2">云岭红心猕猴桃</text>
+    <text x="55" y="554" font-size="26" fill="#fff" opacity=".92" letter-spacing="3">SHANCHI · 原产地直发</text>
+  </svg>
